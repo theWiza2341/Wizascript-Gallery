@@ -37,7 +37,7 @@ a { color: #8ec5ff; }
 .wz-site-main { flex: 1 1 auto; min-height: 0; position: relative; }
 .wz-gl-panel.wz-site-panel { padding: 12px 18px; }
 /* Browse's and Contest's bottom bars start after the key button */
-.wz-site-panel .wz-gl-foot { padding-left: 32px; }
+.wz-site-panel .wz-gl-foot { padding-left: 82px; }
 .wz-site-editors { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .wz-site-ebar { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: #1a1a1a; border-bottom: 1px solid #444; }
 .wz-site-etabs { display: flex; gap: 4px; }

@@ -1,4 +1,4 @@
-// Wizascript Card Gallery website 0.1.0-dev3 (gallery code from Wizascript 1.8.0). Built by build.mjs from src/; edit src/, not this file.
+// Wizascript Card Gallery website 0.1.0-dev3 (gallery code from Wizascript 1.8.2). Built by build.mjs from src/; edit src/, not this file.
 (() => {
   // ../wz/packages/core/privacy.js
   var PRIVACY_URL = "https://github.com/theWiza2341/Wizascript/blob/main/legal/PRIVACY.md";
@@ -2051,9 +2051,9 @@
     const foot = h(
       "div",
       { class: "wz-gl-foot" },
-      ctx.onRefresh ? h("button", { type: "button", class: "wz-gl-refresh", title: "Load the latest posts and votes", text: "\u21BB", onclick: () => ctx.onRefresh() }) : null,
       h("span", { class: "note", text: ctx.note || "" }),
       h("span", { class: "grow" }),
+      ctx.onRefresh ? h("button", { type: "button", class: "wz-gl-refresh", title: "Load the latest posts and votes", text: "\u21BB", onclick: () => ctx.onRefresh() }) : null,
       h("div", { class: "wz-gl-pager" }, prev, count, next)
     );
     const el = h("div", { class: "wz-gl-browse" }, h("div", { class: "wz-gl-listbar" }, segBar(ctx, dir), filterButtons(ctx)), area, foot);
@@ -3149,6 +3149,8 @@
 .wz-key-status { min-height: 1.2em; margin-top: 8px !important; }
 .wz-cm-btn.wz-key-danger { background: #6b2f2f; border-color: #bf6f6f; }
 .wz-key-btn.wz-dev-btn { left: 44px; font-size: 15px; }
+/* 1.8.2: keep Browse's bottom bar clear of \u26BF and \u{1F4F1} */
+.wz-gl-foot { padding-left: 82px; }
 .wz-dev-choices { display: flex; gap: 8px; margin: 0 0 10px; }
 .wz-key-box .wz-dev-choices .wz-cm-btn { flex: 1; height: 40px; font-size: 15px; }
 .wz-dev-code { font: 24px "DTM-Mono", "DTM Mono", monospace; letter-spacing: 2px; text-align: center; padding: 8px; margin: 0 0 8px; background: #000; border: 1px solid #666; user-select: all; }
@@ -4930,7 +4932,7 @@ a { color: #8ec5ff; }
 .wz-site-main { flex: 1 1 auto; min-height: 0; position: relative; }
 .wz-gl-panel.wz-site-panel { padding: 12px 18px; }
 /* Browse's and Contest's bottom bars start after the key button */
-.wz-site-panel .wz-gl-foot { padding-left: 32px; }
+.wz-site-panel .wz-gl-foot { padding-left: 82px; }
 .wz-site-editors { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .wz-site-ebar { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: #1a1a1a; border-bottom: 1px solid #444; }
 .wz-site-etabs { display: flex; gap: 4px; }
