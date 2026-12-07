@@ -179,22 +179,35 @@
     gameNames = [...new Set(list.map((c) => String(c && c.name || "").replace(/[​-‍⁠﻿]/g, "").trim()).filter((n) => /\S\s+\S/.test(n) && n.length >= 5 && !/[<>{}[\]_\\]/.test(n)))];
     return gameNames;
   }
-  function highlightNames(seg, names) {
-    if (!names.length) return seg;
-    const sorted = [...new Set(names)].sort((a, b) => b.length - a.length);
+  var refHtml = (text, underline) => underline ? `<span class="uc-card-ref" style="text-decoration:underline;">${text}</span>` : `<span class="uc-card-ref" style="color:${REF};">${text}</span>`;
+  var nameOf = (n) => typeof n === "string" ? n : n && n.name ? String(n.name) : "";
+  function highlightNames(seg, names, put) {
+    const list = names.map((n) => ({ name: nameOf(n), underline: typeof n === "object" && !!n.underline })).filter((n) => n.name);
+    if (!list.length) return seg;
+    const byName = /* @__PURE__ */ new Map();
+    for (const n of list) {
+      const k = escapeHtml(n.name).toLowerCase();
+      if (!byName.has(k)) byName.set(k, n);
+    }
+    const sorted = [...byName.values()].map((n) => n.name).sort((a, b) => b.length - a.length);
     const re = new RegExp(`(^|[^\\p{L}\\p{N}_])(${sorted.map((n) => escapeRegExp(escapeHtml(n))).join("|")})(s?)(?=[^\\p{L}\\p{N}_]|$)`, "gu");
-    return seg.replace(re, (m, pre, name, plural2) => `${pre}<span class="uc-card-ref" style="color:${REF};">${name}${plural2}</span>`);
+    return seg.replace(re, (m, pre, name, plural2) => {
+      const n = byName.get(name.toLowerCase());
+      return pre + put(refHtml(name + plural2, n && n.underline));
+    });
   }
-  function plain(text, names) {
+  function plain(text, names, opts = {}) {
+    const hold = [];
+    const put = (html) => `<wzh ${hold.push(html) - 1}>`;
     let seg = escapeHtml(text);
     const steps = [
-      (s) => highlightNames(s, names),
-      (s) => s.replace(UNDERLINE_RE, (m, pre, w) => pre + U(w)),
+      (s) => opts.refs === false ? s : highlightNames(s, names, put),
+      (s) => opts.underline === false ? s : s.replace(UNDERLINE_RE, (m, pre, w) => pre + U(w)),
       (s) => applyColorWords(s, COLORS),
       (s) => applyStatFormatting(s, COLORS)
     ];
     for (const step of steps) seg = seg.split(/(<[^>]+>)/).map((part, i) => i % 2 ? part : step(part)).join("");
-    return seg;
+    return seg.replace(/<wzh (\d+)>/g, (m, i) => hold[Number(i)] || "");
   }
   function inline(text, names) {
     const out = [];
@@ -202,8 +215,8 @@
     let last = 0, m;
     while ((m = re.exec(text)) !== null) {
       if (m.index > last) out.push(plain(text.slice(last, m.index), names));
-      if (m[1] !== void 0) out.push(`<span class="uc-card-ref" style="color:${REF};">${escapeHtml(m[1].trim())}</span>`);
-      else out.push(U(plain(m[2], names)));
+      if (m[1] !== void 0) out.push(refHtml(escapeHtml(m[1].trim()), false));
+      else out.push(U(plain(m[2], names, { refs: false, underline: false })));
       last = m.index + m[0].length;
     }
     if (last < text.length) out.push(plain(text.slice(last), names));
@@ -214,7 +227,7 @@
     const hold = [];
     const put = (html2) => `\0${hold.push(html2) - 1}`;
     let t = String(desc).replace(/\\([A-Za-z0-9-]+|[^\sA-Za-z0-9])/g, (m, w) => put(escapeHtml(w))).replace(/\{\{stats:([^}]*)\}\}/gi, (m, a) => a.split("|").join("/")).replace(/\{\{[^}]*\}\}/g, "");
-    const refs = names.filter(Boolean).concat(gameCardNames());
+    const refs = names.filter((n) => nameOf(n)).concat(gameCardNames());
     t = t.replace(/\{(#?[A-Za-z0-9]+)[;|]([^{}]*)\}/g, (m, c, inner) => put(`<span style="color:${/^#?[A-Za-z0-9]+$/.test(c) ? c : "inherit"}">${inline(inner, refs)}</span>`));
     let sw = 0;
     t = t.replace(/\[\[([^\]]+)\]\]/g, (m, inner) => put(`<span style="background-color:${SWITCH_BG[sw++ % 2]};">${inline(inner, refs)}</span>`));
@@ -223,6 +236,77 @@
       return parts.map((p, i) => i % 2 ? p : inline(p, refs)).join("");
     }).join("<br>");
     return html.replace(/\u0000(\d+)\u0001/g, (m, i) => hold[Number(i)] || "");
+  }
+
+  // ../../wizascript/packages/card-maker/gallery/powers.js
+  var POWERS = [
+    { word: "Charge", icon: "charge" },
+    { word: "Haste", icon: "haste" },
+    { word: "Armor", icon: "armor" },
+    { word: "Disarmed", icon: "disarmed", game: "Disarmed" },
+    { word: "Candy", icon: "candy" },
+    { word: "Transparency", icon: "transparency" },
+    { word: "Invulnerable", icon: "invulnerable" },
+    { word: "Taunt", icon: "taunt" },
+    { word: "Dodge", icon: "dodge", counter: true },
+    { word: "Loop", icon: "loop", counter: true },
+    { word: "Program", icon: "program", counter: true },
+    { word: "Wanted", icon: "wanted" },
+    { word: "Darkspawn", icon: "darkspawn" },
+    { word: "KR", icon: "kr", game: "KR" }
+  ];
+  var TRIGGERS = [
+    { word: "Support", icon: "support" },
+    { word: "Shock", icon: "shock" },
+    { word: "Bullseye", icon: "bullseye" }
+  ];
+  var BY_WORD = new Map(POWERS.map((p) => [p.word.toLowerCase(), p]));
+  function plainText(desc) {
+    return String(desc || "").replace(/\{\{stats:([^}]*)\}\}/gi, (m, a) => a.split("|").join("/")).replace(/\{\{[^}]*\}\}/g, "").replace(/\{#?[A-Za-z0-9]+[;|]([^{}]*)\}/g, "$1").replace(/\{([^{}]+)\}/g, "$1").replace(/\[\[([^\]]+)\]\]/g, "$1").replace(/_(.+?)_/g, "$1").replace(/\\(.)/g, "$1");
+  }
+  function sentencePowers(sentence) {
+    const s = sentence.trim();
+    if (!s) return [];
+    if (/^can[’']?t attack$/i.test(s)) return [{ ...BY_WORD.get("disarmed") }];
+    const out = [];
+    for (const piece of s.split(/\s*(?:,|\band\b)\s*/)) {
+      if (!piece) continue;
+      const m = /^([A-Z][A-Za-z]*)(?:\s*\((\d+)\))?$/.exec(piece.trim());
+      const p = m && BY_WORD.get(m[1].toLowerCase());
+      if (!p || m[1][0] !== p.word[0]) return null;
+      out.push({ ...p, count: p.counter && m[2] ? Number(m[2]) : null });
+    }
+    return out;
+  }
+  function powersFor(part) {
+    if (!part || part.type !== "Monster" || part.picture) return [];
+    const text = plainText(part.desc);
+    const found = [];
+    const seen = /* @__PURE__ */ new Set();
+    const add = (p) => {
+      if (!seen.has(p.icon)) {
+        seen.add(p.icon);
+        found.push(p);
+      }
+    };
+    if (/DETERMINATION$/i.test(part.rarity || "")) add({ icon: "determination", game: "Determination" });
+    const head = text.split(":")[0];
+    const hasColon = text.includes(":");
+    const sentences = head.split(/[.\n]/);
+    if (hasColon) sentences.pop();
+    for (const s of sentences) {
+      const ps = sentencePowers(s);
+      if (ps === null) break;
+      ps.forEach(add);
+    }
+    for (const t of TRIGGERS) {
+      if (new RegExp(`(^|[.\\n]\\s*)${t.word}\\s*:`).test(text)) add({ ...t });
+    }
+    return found;
+  }
+  function powerSources(p, { uce, uc }) {
+    const game = p.game || p.icon.charAt(0).toUpperCase() + p.icon.slice(1);
+    return [`${uce}images/powers/${p.icon}.png`, `${uc}/images/powers/${game}.png`];
   }
 
   // ../../wizascript/packages/card-maker/gallery/artpic.js
@@ -568,6 +652,23 @@
     checking = tryBase(0).then((found) => frameImages = found);
     return checking;
   }
+  function powerIcons(p) {
+    const list = powersFor(p);
+    if (!list.length) return null;
+    return h("div", { class: "wz-gl-powers" }, list.map((pw, i) => {
+      const tries = powerSources(pw, { uce: UCE, uc: UC });
+      if (!UC) tries.reverse();
+      const img = h("img", { alt: "", title: pw.word || "" });
+      let n = 0;
+      const box = h("span", { style: { right: i * 20 + "px" } }, img, pw.count ? h("b", { text: String(pw.count) }) : null);
+      img.addEventListener("error", () => {
+        if (++n < tries.length) img.src = tries[n];
+        else box.remove();
+      });
+      img.src = tries[0];
+      return box;
+    }));
+  }
   function rarityImage(name) {
     if (!/^[A-Za-z0-9_]{1,40}$/.test(String(name || ""))) return null;
     const tries = [assetBase, ...ASSET_BASES.filter((b) => b !== assetBase)].filter(Boolean).map((b) => `${b}rarity/${name}.png`);
@@ -581,7 +682,7 @@
     return img;
   }
   function tile(p, parts = null) {
-    const names = (parts || []).filter((x) => x !== p && x && x.name).map((x) => String(x.name));
+    const names = (parts || []).filter((x) => x !== p && x && x.name).map((x) => x.type === "Artifact" ? { name: String(x.name), underline: true } : String(x.name));
     if (p.picture && p.type === "Artifact") return artPicTile(h, p.picture);
     if (p.picture) return h("div", { class: "wz-gl-card wz-gl-pic" }, h("img", { src: p.picture, alt: "" }));
     if (p.type === "Artifact") {
@@ -625,6 +726,7 @@
       name,
       h("div", { class: "wz-gl-cost", text: p.type === "Enchantment" ? "" : String(p.cost ?? "") }),
       tribes,
+      p.type === "Monster" ? powerIcons(p) : null,
       h("div", { class: "wz-gl-text" }, h("div", { html: formatText(p.desc, names) })),
       p.type === "Monster" ? h("div", { class: "wz-gl-atk", text: String(p.atk ?? "") }) : null,
       rarity,
@@ -754,6 +856,10 @@
 .wz-gl-cost { left: 128px; top: 9px; width: 40px; height: 24px; line-height: 24px; font-size: 20px; color: #00d0ff; z-index: 5; }
 .wz-gl-tribes { right: 12px; top: 106px; height: 16px; width: 80px; z-index: 6; }
 .wz-gl-tribes img { position: absolute; top: 0; max-width: 16px; max-height: 16px; }
+.wz-gl-powers { left: 164px; top: 40px; width: 0; height: 16px; z-index: 6; }
+.wz-gl-powers > span { position: absolute; top: 0; width: 16px; height: 16px; }
+.wz-gl-powers img { position: absolute; top: 0; right: 0; max-width: 16px; max-height: 16px; image-rendering: pixelated; }
+.wz-gl-powers b { position: absolute; right: -3px; top: 8px; width: 10px; height: 10px; font: 10px/10px "Segoe UI", sans-serif; text-align: center; background: rgba(0, 0, 0, .5); border-radius: 5px; color: #fff; }
 .wz-gl-text { left: 8px; top: 129px; width: 160px; height: 80px; display: table; z-index: 5; font-size: 12px; }
 .t-enchant .wz-gl-text { top: 54px; height: 183px; }
 .wz-gl-text > div { display: table-cell; vertical-align: middle; }
