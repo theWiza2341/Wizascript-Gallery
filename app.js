@@ -1,4 +1,4 @@
-// Wizascript Card Gallery website 0.1.0-dev3 (gallery code from Wizascript 1.9.0). Built by build.mjs from src/; edit src/, not this file.
+// Wizascript Card Gallery website 0.1.0-dev3 (gallery code from Wizascript 1.9.1). Built by build.mjs from src/; edit src/, not this file.
 (() => {
   // ../../wizascript/packages/core/privacy.js
   var PRIVACY_URL = "https://github.com/theWiza2341/Wizascript/blob/main/legal/PRIVACY.md";
@@ -2179,6 +2179,167 @@
   }
   var alertText = (fresh) => fresh.length === 1 ? `New message on "${fresh[0].title}"` : `New messages on ${fresh.length} of your posts`;
 
+  // ../../wizascript/packages/card-maker/gallery/share.js
+  var SHARE_BASE = "https://thewiza2341.github.io/Wizascript/s/";
+  var SHARE_RAW = "https://raw.githubusercontent.com/theWiza2341/Wizascript/gallery-share/";
+  var ID_RE = /^[0-9a-z]{3,8}$/;
+  function shareSpec(e, n = null) {
+    if (!e || !ID_RE.test(e.id || "")) return null;
+    const multi = (e.parts || []).length > 1;
+    return multi && n !== null ? `${e.id}-${n}` : e.id;
+  }
+  var shareUrl = (spec) => `${SHARE_BASE}${spec}.html`;
+  function parseSpec(spec) {
+    const m = /^([0-9a-z]{3,8})(?:-(\d{1,2}))?$/.exec(spec || "");
+    return m ? { id: m[1], n: m[2] === void 0 ? null : Number(m[2]) } : null;
+  }
+  var styled = false;
+  function addStyle() {
+    if (styled) return;
+    styled = true;
+    const s = document.createElement("style");
+    s.textContent = `
+.wz-sh-menu { position: fixed; z-index: 2147483000; min-width: 150px; background: #000; border: 2px solid #fff; padding: 3px 0; font: 14px/1.3 "DTM-Mono", "WZ DTM Mono", monospace; color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.wz-sh-menu button { display: block; width: 100%; padding: 5px 12px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.wz-sh-menu button:hover, .wz-sh-menu button:focus { background: #333; outline: none; }
+.wz-sh-menu .wz-sh-msg { padding: 5px 12px; color: #9f9; max-width: 260px; white-space: normal; }
+.wz-sh-menu .wz-sh-msg.later { color: #ffd34d; }
+.wz-pv { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.wz-pv-shot { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 16px 16px; background: #000; color: #fff; font-family: "DTM-Mono", "WZ DTM Mono", monospace; }
+.wz-pv-title { font-size: 20px; text-align: center; max-width: 900px; }
+.wz-pv-by { font-size: 13px; color: #aaa; }
+.wz-pv-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; zoom: 1.5; max-width: 760px; }
+.wz-pv-foot { display: flex; gap: 10px; }
+.wz-pv-missing { color: #ccc; font-size: 15px; padding: 30px; }
+`;
+    document.head.appendChild(s);
+  }
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+    }
+    try {
+      const ta = h("textarea", { style: { position: "fixed", left: "-9999px" } });
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+  async function ready2(spec) {
+    try {
+      const r = await fetch(`${SHARE_RAW}img/${spec}.png`, { method: "GET", cache: "no-store" });
+      return r.ok;
+    } catch (e) {
+      return null;
+    }
+  }
+  var openMenu = null;
+  function closeMenu() {
+    if (openMenu) {
+      openMenu.remove();
+      openMenu = null;
+    }
+  }
+  function showMenu(x, y, items) {
+    closeMenu();
+    addStyle();
+    const menu = h("div", { class: "wz-sh-menu", role: "menu" });
+    const msg = (text, later) => {
+      menu.replaceChildren(h("div", { class: `wz-sh-msg${later ? " later" : ""}`, text }));
+      setTimeout(() => {
+        if (openMenu === menu) closeMenu();
+      }, later ? 4500 : 1400);
+    };
+    for (const it of items) {
+      menu.append(h("button", { type: "button", role: "menuitem", text: it.label, onclick: async (ev) => {
+        ev.stopPropagation();
+        const ok = await copy(shareUrl(it.spec));
+        if (!ok) {
+          msg(`Couldn't copy. The link: ${shareUrl(it.spec)}`, true);
+          return;
+        }
+        const isReady = await ready2(it.spec);
+        msg(isReady === false ? "Link copied. Its picture shows up within about half an hour (new posts)." : "Link copied!", isReady === false);
+      } }));
+    }
+    document.body.appendChild(menu);
+    const r = menu.getBoundingClientRect();
+    menu.style.left = `${Math.max(4, Math.min(x, innerWidth - r.width - 4))}px`;
+    menu.style.top = `${Math.max(4, Math.min(y, innerHeight - r.height - 4))}px`;
+    openMenu = menu;
+    menu.querySelector("button").focus();
+  }
+  if (typeof document !== "undefined") {
+    document.addEventListener("mousedown", (e) => {
+      if (openMenu && !openMenu.contains(e.target)) closeMenu();
+    }, true);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenu();
+    }, true);
+    addEventListener("blur", closeMenu);
+    addEventListener("scroll", closeMenu, true);
+  }
+  function attachShare(el, e, n) {
+    if (!e || e.status !== "approved" || e.sample || !ID_RE.test(e.id || "")) return el;
+    el.addEventListener("contextmenu", (ev) => {
+      ev.preventDefault();
+      const multi = (e.parts || []).length > 1;
+      const items = [{ label: "Share card", spec: shareSpec(e, n) }];
+      if (multi) items.push({ label: e.kind === "set" ? "Share set" : "Share post", spec: shareSpec(e) });
+      showMenu(ev.clientX, ev.clientY, items);
+    });
+    return el;
+  }
+  async function postView(spec, opts = {}) {
+    addStyle();
+    const root = h("div", { class: "wz-pv" });
+    const p = parseSpec(spec);
+    const posts = opts.posts || await getIndex().catch(() => []);
+    const post = p && posts.find((x) => x.id === p.id);
+    const parts = post ? p.n === null ? post.parts : post.parts.filter((_, i) => i === p.n) : [];
+    if (!post || !parts.length) {
+      root.append(h("div", { class: "wz-pv-missing", text: "* This post isn't in the gallery (any more)." }), opts.foot || null);
+      root.dataset.wzReady = "missing";
+      return root;
+    }
+    await checkFrameImages();
+    const one = parts.length === 1;
+    const title = one ? parts[0].name || post.title || "" : post.title || "(no name)";
+    const shot = h(
+      "div",
+      { class: "wz-pv-shot" },
+      one && p.n === null ? null : h("div", { class: "wz-pv-title", text: title }),
+      h("div", { class: "wz-pv-row" }, parts.map((c) => tile(c, post.parts))),
+      h("div", { class: "wz-pv-by", text: `by ${post.author || "?"} \xB7 Wizascript Card Gallery` })
+    );
+    root.append(shot, opts.foot || null);
+    root.whenShown = async () => {
+      requestAnimationFrame(() => fitText(shot));
+      try {
+        await document.fonts.ready;
+      } catch (e) {
+      }
+      await Promise.all([...shot.querySelectorAll("img")].map((img) => img.complete ? null : new Promise((ok) => {
+        img.onload = img.onerror = ok;
+        setTimeout(ok, 8e3);
+      })));
+      await new Promise((ok) => requestAnimationFrame(() => {
+        fitText(shot);
+        requestAnimationFrame(ok);
+      }));
+      root.dataset.wzReady = "1";
+    };
+    root.meta = { title, author: post.author || "", kind: post.kind, count: parts.length };
+    return root;
+  }
+
   // ../../wizascript/packages/card-maker/gallery/browse.js
   function scrollMode() {
     try {
@@ -2472,7 +2633,7 @@
       "div",
       { class: `wz-gl-item${isSet ? " set" : ""}`, "data-key": e.key },
       isSet ? h("div", { class: "wz-gl-sethead" }, h("div", { class: "wz-gl-setname", text: e.title || "(no name)", title: e.title || "" }), tag) : null,
-      h("div", { class: "wz-gl-row" }, e.parts.map((p) => ctx.hoverable(h("div", { class: "wz-gl-zoom" }, tile(p, e.parts)), p, e))),
+      h("div", { class: "wz-gl-row" }, e.parts.map((p, i) => attachShare(ctx.hoverable(h("div", { class: "wz-gl-zoom" }, tile(p, e.parts)), p, e), e, i))),
       h(
         "div",
         { class: "wz-gl-votes" },
@@ -5305,13 +5466,13 @@ ${NOTES_CSS}
   var UC_URL = "https://undercards.net/";
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
   var isMobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || "");
-  function copy(text) {
+  function copy2(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true, () => false);
     return Promise.resolve(false);
   }
   function linkSteps({ line, say }) {
     const lineEl = h("code", { class: "wz-gl-line", text: line });
-    const copyBtn = button("Copy", () => copy(line).then((ok) => say(ok ? "Copied. Paste it in void's chat box." : "Select the line and copy it (Ctrl+C).")), { primary: true, title: "Copy the line" });
+    const copyBtn = button("Copy", () => copy2(line).then((ok) => say(ok ? "Copied. Paste it in void's chat box." : "Select the line and copy it (Ctrl+C).")), { primary: true, title: "Copy the line" });
     const keys = isMac ? "\u2318 + Option + J" : "F12 (or Ctrl + Shift + J)";
     return [
       h(
@@ -5428,6 +5589,12 @@ a { color: #8ec5ff; }
   .wz-site-brand span { display: none; }
   .wz-site-credit { display: none; }
 }
+
+/* A shared card or set (#post=\u2026), over the gallery. */
+.wz-site-post { position: fixed; inset: 0; z-index: 5000; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; overflow: auto; padding: 20px; }
+.wz-site-post.shot { background: #000; align-items: flex-start; justify-content: flex-start; padding: 0; }
+.wz-site-post .wz-pv-shot { border: 2px solid #fff; }
+.wz-site-post.shot .wz-pv-shot { border: 0; }
 `;
 
   // src/main.js
@@ -5642,13 +5809,13 @@ a { color: #8ec5ff; }
     count.style.display = n ? "" : "none";
   }
   var current = null;
-  function go(view, { replace = false } = {}) {
+  function go(view, { replace = false, keepHash = false } = {}) {
     if (!VIEWS.some(([v]) => v === view) && view !== "notes") view = "browse";
     if (view === "review" && !gallery.isReviewer()) view = "browse";
     if (view === current) return;
     current = view;
     const hash = "#" + view;
-    if (location.hash !== hash) history[replace ? "replaceState" : "pushState"](null, "", hash);
+    if (!keepHash && location.hash !== hash) history[replace ? "replaceState" : "pushState"](null, "", hash);
     document.body.dataset.view = view;
     if (view === "editor") {
       gallery.setView("editor");
@@ -5656,13 +5823,49 @@ a { color: #8ec5ff; }
     } else gallery.setView(view);
     syncNav();
   }
-  window.addEventListener("popstate", () => go(location.hash.slice(1)));
+  var postLayer = null;
+  async function showPost(hash) {
+    const m = /^post=([0-9a-z-]{3,12})(&shot=1)?$/.exec(hash);
+    if (!m) return false;
+    if (postLayer) postLayer.remove();
+    const shot = !!m[2];
+    const close = () => {
+      if (postLayer) {
+        postLayer.remove();
+        postLayer = null;
+      }
+      history.replaceState(null, "", "#browse");
+      go("browse", { replace: true });
+    };
+    const foot = shot ? null : h("div", { class: "wz-pv-foot" }, button("Browse the Card Gallery", close, { primary: true }));
+    postLayer = h("div", { class: `wz-site-post${shot ? " shot" : ""}`, onclick: (e) => {
+      if (e.target === postLayer && !shot) close();
+    } });
+    document.body.appendChild(postLayer);
+    const view = await postView(m[1], { foot });
+    postLayer.append(view);
+    if (view.whenShown) await view.whenShown();
+    return true;
+  }
+  function route(hash, opts) {
+    if (/^post=/.test(hash)) {
+      showPost(hash);
+      if (!current) go("browse", { replace: true, keepHash: true });
+      return;
+    }
+    if (postLayer) {
+      postLayer.remove();
+      postLayer = null;
+    }
+    go(hash, opts);
+  }
+  window.addEventListener("popstate", () => route(location.hash.slice(1)));
   window.addEventListener("pagehide", () => gallery.flush());
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") gallery.flush();
   });
   checkFrameImages();
-  go(location.hash.slice(1) || "browse", { replace: true });
+  route(location.hash.slice(1) || "browse", { replace: true });
   gallery.opened();
   recheckKey(toast);
   var notePop = h("div", { class: "wz-site-notepop", role: "status" });

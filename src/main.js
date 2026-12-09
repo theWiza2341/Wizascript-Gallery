@@ -22,6 +22,7 @@ import { reviewerKey, reviewerWho, keyLabel, keyBox, forgetKey as dropKey, reche
 import { newNoteAlerts, alertText } from "@wz/card-maker/gallery/notes.js";
 import { checkFrameImages, CARD_FONT } from "@wz/card-maker/gallery/render.js";
 import { h, button } from "@wz/card-maker/gallery/dom.js";
+import { postView } from "@wz/card-maker/gallery/share.js";
 import { EDITORS, FRAME_MESSAGE } from "@wz/card-maker/editors.js";
 import { linkSteps } from "./link-steps.js";
 import { SITE_CSS } from "./style.js";
@@ -211,26 +212,49 @@ function syncNav() {
 
 // ---- views, kept in the address (#browse, #contest, …) so links and Back work ----
 let current = null;
-function go(view, { replace = false } = {}) {
+function go(view, { replace = false, keepHash = false } = {}) {
   // "notes" (an author's notes from the staff) has no button in the top bar.
   if (!VIEWS.some(([v]) => v === view) && view !== "notes") view = "browse";
   if (view === "review" && !gallery.isReviewer()) view = "browse";
   if (view === current) return;
   current = view;
   const hash = "#" + view;
-  if (location.hash !== hash) history[replace ? "replaceState" : "pushState"](null, "", hash);
+  if (!keepHash && location.hash !== hash) history[replace ? "replaceState" : "pushState"](null, "", hash);
   document.body.dataset.view = view;
   if (view === "editor") { gallery.setView("editor"); showEditor(editorKey); }
   else gallery.setView(view);
   syncNav();
 }
-window.addEventListener("popstate", () => go(location.hash.slice(1)));
+// ---- a shared card or set (#post=<id> or #post=<id>-<n>, from a Share link) ----
+// Shown over the gallery; closing it (or Browse the Card Gallery) leaves the gallery as usual.
+// "&shot=1" (the share Action) shows only the card(s) on black, for the PNG.
+let postLayer = null;
+async function showPost(hash) {
+  const m = /^post=([0-9a-z-]{3,12})(&shot=1)?$/.exec(hash);
+  if (!m) return false;
+  if (postLayer) postLayer.remove();
+  const shot = !!m[2];
+  const close = () => { if (postLayer) { postLayer.remove(); postLayer = null; } history.replaceState(null, "", "#browse"); go("browse", { replace: true }); };
+  const foot = shot ? null : h("div", { class: "wz-pv-foot" }, button("Browse the Card Gallery", close, { primary: true }));
+  postLayer = h("div", { class: `wz-site-post${shot ? " shot" : ""}`, onclick: (e) => { if (e.target === postLayer && !shot) close(); } });
+  document.body.appendChild(postLayer);
+  const view = await postView(m[1], { foot });
+  postLayer.append(view);
+  if (view.whenShown) await view.whenShown();
+  return true;
+}
+function route(hash, opts) {
+  if (/^post=/.test(hash)) { showPost(hash); if (!current) go("browse", { replace: true, keepHash: true }); return; }
+  if (postLayer) { postLayer.remove(); postLayer = null; }
+  go(hash, opts);
+}
+window.addEventListener("popstate", () => route(location.hash.slice(1)));
 // Votes still queued when the page is left are sent on the way out.
 window.addEventListener("pagehide", () => gallery.flush());
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") gallery.flush(); });
 
 checkFrameImages();
-go(location.hash.slice(1) || "browse", { replace: true });
+route(location.hash.slice(1) || "browse", { replace: true });
 gallery.opened();
 // A stored key is checked once per visit, so a revoked one is forgotten.
 recheckKey(toast);

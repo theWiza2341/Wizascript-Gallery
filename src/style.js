@@ -98,4 +98,10 @@ a { color: #8ec5ff; }
   .wz-site-brand span { display: none; }
   .wz-site-credit { display: none; }
 }
+
+/* A shared card or set (#post=…), over the gallery. */
+.wz-site-post { position: fixed; inset: 0; z-index: 5000; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; overflow: auto; padding: 20px; }
+.wz-site-post.shot { background: #000; align-items: flex-start; justify-content: flex-start; padding: 0; }
+.wz-site-post .wz-pv-shot { border: 2px solid #fff; }
+.wz-site-post.shot .wz-pv-shot { border: 0; }
 `;
