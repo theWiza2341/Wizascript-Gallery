@@ -1,6 +1,6 @@
 // Wizascript Card Gallery website 0.1.0-dev3 (gallery code from Wizascript 1.9.2). Built by build.mjs from src/; edit src/, not this file.
 (() => {
-  // ../../wizascript/packages/core/privacy.js
+  // ../wizascript/packages/core/privacy.js
   var PRIVACY_URL = "https://github.com/theWiza2341/Wizascript/blob/main/legal/PRIVACY.md";
 
   // src/setup.js
@@ -67,7 +67,7 @@
   };
   window.WZ_ASSET_ORIGIN = "https://undercards.net";
 
-  // ../../wizascript/packages/card-maker/gallery/dom.js
+  // ../wizascript/packages/card-maker/gallery/dom.js
   function h(tag, props = {}, ...kids) {
     const el = document.createElement(tag);
     for (const [k, v] of Object.entries(props || {})) {
@@ -90,7 +90,7 @@
     return h("button", { type: "button", class: `wz-cm-btn${primary ? " wz-gl-primary" : ""}${cls ? " " + cls : ""}`, title, onclick }, label);
   }
 
-  // ../../wizascript/packages/patch-maker/formatting.js
+  // ../wizascript/packages/patch-maker/formatting.js
   var BASE_WORD_COLORS = {
     ATK: "#f0003c",
     HP: "#0dd000",
@@ -154,7 +154,7 @@
     });
   }
 
-  // ../../wizascript/packages/card-maker/gallery/format.js
+  // ../wizascript/packages/card-maker/gallery/format.js
   var KEYWORDS = ["Flowery Power", "Turn start", "Turn end", "Magic", "Dust", "Charge", "Haste", "Armor", "Disarmed", "Candy", "Fatigue", "Turbo", "Support", "Paralyze", "Silence", "Transparency", "Invulnerable", "Taunt", "Dodge", "Burn", "Synergy", "Shock", "Delay", "Generated", "Need", "Loop", "Program", "Switch", "Catch", "Bullseye", "Wanted", "Erase", "Darkspawn", "Goal", "Reward", "Quest", "Cycle", "Kill", "Overflow"];
   var TRIBES = ["Tem", "Dog", "Amalgamate", "G Follower", "Lost Soul", "Frog", "Mold", "Snail", "Bomb", "Plant", "Royal Guard", "Chaos Weapon", "Piece", "Arachnid", "Royal Invention", "Plug", "Thrashing Part", "Bargain", "Dance", "Giga Attack", "Round", "Pack"];
   var TRIBE_WORDS = TRIBES.concat(TRIBES.map((t) => t + "s"));
@@ -238,7 +238,7 @@
     return html.replace(/\u0000(\d+)\u0001/g, (m, i) => hold[Number(i)] || "");
   }
 
-  // ../../wizascript/packages/card-maker/gallery/powers.js
+  // ../wizascript/packages/card-maker/gallery/powers.js
   var POWERS = [
     { word: "Charge", icon: "charge" },
     { word: "Haste", icon: "haste" },
@@ -309,7 +309,7 @@
     return [`${uce}images/powers/${p.icon}.png`, `${uc}/images/powers/${game}.png`];
   }
 
-  // ../../wizascript/packages/card-maker/gallery/artpic.js
+  // ../wizascript/packages/card-maker/gallery/artpic.js
   var ONE = 176;
   var TWO = 176 * 2 + 3;
   var H = 246;
@@ -623,7 +623,7 @@
     return img;
   }
 
-  // ../../wizascript/packages/card-maker/gallery/render.js
+  // ../wizascript/packages/card-maker/gallery/render.js
   var CARD_W = 176;
   var CARD_H = 246;
   var UCE = "https://sernon158.github.io/uc-editor/";
@@ -881,7 +881,7 @@
 .wz-gl-arttext { flex: 1 1 auto; min-height: 0; overflow: hidden; }
 `;
 
-  // ../../wizascript/packages/card-maker/gallery/feild.js
+  // ../wizascript/packages/card-maker/gallery/feild.js
   var isUuid = (v) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v || "");
   async function feildPart(e, ctx) {
     if (!e) return null;
@@ -931,12 +931,12 @@
     return groups;
   }
 
-  // ../../wizascript/packages/core/page-window.js
+  // ../wizascript/packages/core/page-window.js
   function getPageWindow() {
     return typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
   }
 
-  // ../../wizascript/packages/core/uc-report.js
+  // ../wizascript/packages/core/uc-report.js
   var TAG = "WZ";
   var VERSION = 1;
   var HEADER = `#${TAG}${VERSION} `;
@@ -986,7 +986,7 @@
     return true;
   }
 
-  // ../../wizascript/packages/core/http.js
+  // ../wizascript/packages/core/http.js
   function gmRequest() {
     if (typeof GM_xmlhttpRequest === "function") return GM_xmlhttpRequest;
     if (typeof GM !== "undefined" && GM && typeof GM.xmlHttpRequest === "function") return GM.xmlHttpRequest.bind(GM);
@@ -1028,7 +1028,7 @@
     }).finally(() => clearTimeout(timer));
   }
 
-  // ../../wizascript/packages/core/account.js
+  // ../wizascript/packages/core/account.js
   var DEFAULT_WORKER = "https://wizascript-gallery.thewiza2341.workers.dev";
   var WORKER_HOSTS = ["wizascript-gallery.thewiza2341.workers.dev"];
   var SERVER_FILE = "https://raw.githubusercontent.com/theWiza2341/Wizascript/sounds/server.json";
@@ -1223,7 +1223,7 @@
     });
   }
 
-  // ../../wizascript/packages/card-maker/gallery/parts.js
+  // ../wizascript/packages/card-maker/gallery/parts.js
   var ART = { Monster: [160, 90], Spell: [160, 90], Enchantment: [160, 183], Artifact: [64, 64] };
   var ARTIFACT_MAX_W = 704;
   var UCE2 = "https://sernon158.github.io/uc-editor/";
@@ -1526,7 +1526,7 @@
     return { w, h: h2, bg: bg.join(","), parts: out };
   }
 
-  // ../../wizascript/packages/card-maker/gallery/draft.js
+  // ../wizascript/packages/card-maker/gallery/draft.js
   var KEY = "wizascript.cardMaker.gallery";
   var draft = null;
   var saveTimer = null;
@@ -1622,7 +1622,7 @@
     return out;
   }
 
-  // ../../wizascript/packages/card-maker/gallery/api.js
+  // ../wizascript/packages/card-maker/gallery/api.js
   var GALLERY_RAW = "https://raw.githubusercontent.com/theWiza2341/Wizascript/gallery/";
   var UPLOAD_MAX_ENTRIES = 10;
   var UPLOAD_MAX_PICTURES = 40;
@@ -1847,7 +1847,7 @@
     }, fallback);
   }
 
-  // ../../wizascript/packages/card-maker/gallery/notes.js
+  // ../wizascript/packages/card-maker/gallery/notes.js
   var NOTES_CSS = `
 .wz-nt-list { display: flex; flex-direction: column; gap: 6px; }
 .wz-nt-row { display: flex; align-items: center; gap: 8px; text-align: left; background: #111; border: 1px solid #444; border-radius: 3px; color: #ddd; padding: 8px 10px; font: 13px Arial, sans-serif; cursor: pointer; }
@@ -2179,7 +2179,7 @@
   }
   var alertText = (fresh) => fresh.length === 1 ? `New message on "${fresh[0].title}"` : `New messages on ${fresh.length} of your posts`;
 
-  // ../../wizascript/packages/card-maker/gallery/share.js
+  // ../wizascript/packages/card-maker/gallery/share.js
   var SHARE_BASE = "https://thewiza2341.github.io/Wizascript/s/";
   var SHARE_RAW = "https://raw.githubusercontent.com/theWiza2341/Wizascript/gallery-share/";
   var ID_RE = /^[0-9a-z]{3,8}$/;
@@ -2340,7 +2340,7 @@
     return root;
   }
 
-  // ../../wizascript/packages/card-maker/gallery/browse.js
+  // ../wizascript/packages/card-maker/gallery/browse.js
   function scrollMode() {
     try {
       return window.matchMedia("(max-width: 700px), (pointer: coarse)").matches;
@@ -2755,7 +2755,7 @@
     return { area, pager, layout };
   }
 
-  // ../../wizascript/packages/card-maker/gallery/contest.js
+  // ../wizascript/packages/card-maker/gallery/contest.js
   var DT2 = `"DTM-Mono", "DTM Mono", "WZ DTM Mono", monospace`;
   var PLACES = ["1st", "2nd", "3rd"];
   var CONTEST_CSS = `
@@ -3314,7 +3314,7 @@
     return { state: cs, refresh, active, shownActive, slots, view, layout, judgingView, manageView, loadJudging, unscored, judgeContestId };
   }
 
-  // ../../wizascript/packages/card-maker/gallery/keybox.js
+  // ../wizascript/packages/card-maker/gallery/keybox.js
   var REVIEW_KEY = "wizascript.cardMaker.galleryReview";
   var REVIEW_WHO = "wizascript.cardMaker.galleryReviewWho";
   var ROLE_NAMES = { owner: "owner", reviewer: "reviewer", judge: "judge" };
@@ -3592,7 +3592,7 @@
 .wz-dev-carry { display: block; margin: 0 0 10px; font-size: 13px; cursor: pointer; }
 `;
 
-  // ../../wizascript/packages/card-maker/gallery/boss-pool.js
+  // ../wizascript/packages/card-maker/gallery/boss-pool.js
   var BOSS_POOL_CSS = `
 .wz-gl-boss-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 4px 0 8px; }
 .wz-gl-boss-bar input[type=text] { width: 180px; }
@@ -3748,7 +3748,7 @@
     return { view, load: load2 };
   }
 
-  // ../../wizascript/packages/card-maker/gallery/panel.js
+  // ../wizascript/packages/card-maker/gallery/panel.js
   var STYLE_ID = "wizascript-cardgallery-style";
   var TYPES2 = ["Monster", "Spell", "Enchantment", "Artifact"];
   var COLORS2 = ["#e6b422", "#4aa3df", "#e05a5a", "#5cc46a", "#b07de0", "#e08a3c", "#3cc8c0", "#d65ca8"];
@@ -4613,6 +4613,7 @@ ${NOTES_CSS}
         h("p", { class: "wz-gl-note", text: "Stop the server answering players, one area at a time. Your key keeps working, so you can switch it back from here. Browsing approved posts still works (they're on GitHub)." }),
         row("gallery", "Card Gallery", "Uploads, votes, totals, notes, contests, and review for every key but yours."),
         row("stats", "Usage Statistics", "Statistics, sending games, Profile and History extras. Games wait on players' devices; Download / Delete My Data still work."),
+        row("watch", "Live matches", "Watching Boss Mode matches: new rooms, watching, the home page list. Live ones are closed."),
         h("div", { class: "wz-gl-bar", style: { marginTop: "8px" } }, note),
         h("p", { class: "dim", text: rev.pause.at ? `Last changed ${ago2(rev.pause.at)}${rev.pause.by ? ` by ${rev.pause.by}` : ""}. A flood of traffic needs Cloudflare's own switch (see the handbook).` : "A flood of traffic needs Cloudflare's own switch (see the handbook)." })
       );
@@ -5594,7 +5595,7 @@ ${NOTES_CSS}
     };
   }
 
-  // ../../wizascript/packages/card-maker/editors.js
+  // ../wizascript/packages/card-maker/editors.js
   var EDITORS = {
     feildmaster: {
       label: "feildmaster's Template Editor",
