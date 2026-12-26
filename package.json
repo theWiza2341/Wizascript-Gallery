@@ -1,6 +1,6 @@
 {
   "name": "wizascript-gallery",
-  "version": "0.1.0-dev20",
+  "version": "0.1.0-dev21",
   "private": true,
   "description": "The Wizascript Card Gallery as a website (GitHub Pages).",
   "type": "module",

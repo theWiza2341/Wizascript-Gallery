@@ -1,4 +1,4 @@
-// Wizascript Card Gallery website 0.1.0-dev20 (gallery code from Wizascript 1.10.0). Built by build.mjs from src/; edit src/, not this file.
+// Wizascript Card Gallery website 0.1.0-dev21 (gallery code from Wizascript 1.10.0). Built by build.mjs from src/; edit src/, not this file.
 (() => {
   // ../wizascript/packages/core/privacy.js
   var PRIVACY_URL = "https://github.com/theWiza2341/Wizascript/blob/main/legal/PRIVACY.md";
@@ -2154,6 +2154,8 @@
   var manageContest = (key2, body) => admin("POST", "/v1/admin/contests", key2, body);
   var pauseGet = (key2) => admin("GET", "/v1/admin/pause", key2);
   var pauseSet = (key2, body) => admin("POST", "/v1/admin/pause", key2, body);
+  var duelsGet = (key2) => admin("GET", "/v1/admin/duel", key2);
+  var duelClose = (key2, id) => admin("POST", "/v1/admin/duel", key2, { close: id });
   var bossTags = (key2, full) => admin("GET", "/v1/admin/boss" + (full ? "?full=1" : ""), key2);
   var bossTag = (key2, post, part, tag) => admin("POST", "/v1/admin/boss", key2, { post, part, tag: !!tag });
   var BOSS_REGISTRY = "https://raw.githubusercontent.com/theWiza2341/Wizascript/boss/gallery-boss/pool.json";
@@ -5373,7 +5375,10 @@ ${NOTES_CSS}
         loadReviewers();
         contests.refresh();
       }
-      if (k === "switches") loadPause();
+      if (k === "switches") {
+        loadPause();
+        loadDuels();
+      }
       if (k === "boss") bossPool.load(true);
       if (k === "judging") contests.loadJudging(true);
       if (k === "contests") contests.refresh(true);
@@ -5426,6 +5431,7 @@ ${NOTES_CSS}
       add_reviewer: "added reviewer",
       add_judge: "added judge",
       revoke_reviewer: "revoked key of",
+      close_room: "closed",
       contest_create: "started contest",
       contest_edit: "edited contest",
       contest_archive: "published the results of",
@@ -5604,11 +5610,48 @@ ${NOTES_CSS}
       try {
         rev.pause = await pauseSet(reviewerKey2(), { ...change, note: rev.pauseNote.trim() });
         say("Saved. Every player sees it within about 15 seconds.");
+        loadDuels();
       } catch (e) {
         say(`Couldn't change it: ${errText(e)}`);
       }
       rev.pausing = false;
       render();
+    }
+    async function loadDuels() {
+      try {
+        rev.duels = (await duelsGet(reviewerKey2())).games;
+        rev.duelsError = "";
+      } catch (e) {
+        rev.duelsError = errText(e);
+      }
+      if (open && tab === "review") render();
+    }
+    async function closeRoom(g) {
+      try {
+        rev.duels = (await duelClose(reviewerKey2(), g.id)).games;
+        rev.duelsError = "";
+        say("Closed. Both players were told.");
+      } catch (e) {
+        say(`Couldn't close it: ${errText(e)}`);
+      }
+      render();
+    }
+    function duelsView() {
+      const list = rev.duels || [];
+      const line = (g) => h(
+        "div",
+        { class: "wz-gl-bar" },
+        h("b", { text: g.title || "Match by link" }),
+        h("span", { class: "dim", text: `${g.names.join(" vs ")} \xB7 ${g.live ? "playing" : g.names.length > 1 ? "in the room" : "waiting"} \xB7 ${ago2(g.at)}` }),
+        h("span", { class: "wz-gl-grow" }),
+        removeButton({ rerender: render }, g, { label: "Close", confirm: "Close it?", title: "Close this for both players", run: closeRoom })
+      );
+      return h(
+        "div",
+        { class: "wz-gl-rev", style: { padding: "10px" } },
+        h("div", { class: "wz-gl-bar" }, h("b", { text: "Rooms and matches" }), h("span", { class: "wz-gl-grow" }), button("Refresh", loadDuels)),
+        rev.duelsError ? h("div", { class: "wz-gl-issues", text: rev.duelsError }) : !rev.duels ? h("p", { class: "wz-gl-note", text: "Loading\u2026" }) : list.length ? h("div", { class: "wz-gl-revlog" }, list.map(line)) : h("p", { class: "wz-gl-note", text: "Nobody is playing right now." })
+      );
     }
     function switchesView() {
       if (rev.sectionError) return h("div", { class: "wz-gl-issues", text: rev.sectionError });
@@ -5657,6 +5700,8 @@ ${NOTES_CSS}
         row("gallery", "Card Gallery", "Uploads, votes, totals, notes, contests, and review for every key but yours."),
         row("stats", "Usage Statistics", "Statistics, sending games, Profile and History extras. Games wait on players' devices; Download / Delete My Data still work."),
         row("watch", "Live matches", "Watching Boss Mode matches: new rooms, watching, the home page list. Live ones are closed."),
+        row("duel", "Multiplayer", "Deltacards matches between players: new rooms, joining, the list. Open rooms and running matches are closed."),
+        duelsView(),
         h("div", { class: "wz-gl-bar", style: { marginTop: "8px" } }, note),
         h("p", { class: "dim", text: rev.pause.at ? `Last changed ${ago2(rev.pause.at)}${rev.pause.by ? ` by ${rev.pause.by}` : ""}. A flood of traffic needs Cloudflare's own switch (see the handbook).` : "A flood of traffic needs Cloudflare's own switch (see the handbook)." })
       );
