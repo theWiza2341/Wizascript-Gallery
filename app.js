@@ -1,4 +1,4 @@
-// Wizascript Card Gallery website 0.1.0-dev19 (gallery code from Wizascript 1.10.0). Built by build.mjs from src/; edit src/, not this file.
+// Wizascript Card Gallery website 0.1.0-dev20 (gallery code from Wizascript 1.10.0). Built by build.mjs from src/; edit src/, not this file.
 (() => {
   // ../wizascript/packages/core/privacy.js
   var PRIVACY_URL = "https://github.com/theWiza2341/Wizascript/blob/main/legal/PRIVACY.md";
@@ -4094,11 +4094,26 @@
     choose();
     return wrap;
   }
+  function deviceButton(onClick) {
+    return h("button", { type: "button", class: "wz-key-btn wz-dev-btn", title: DEVICE_TITLE, "aria-label": DEVICE_TITLE, onclick: onClick }, h("span", { text: "\u{1F4F1}" }));
+  }
+  function keyButton(onClick) {
+    const b = h("button", { type: "button", class: "wz-key-btn", "aria-label": "Redeem Key", onclick: onClick }, h("span", { text: "\u26BF" }));
+    const sync = () => {
+      const who = reviewerKey() && reviewerWho();
+      b.title = keyLabel();
+      b.classList.toggle("on", !!who);
+    };
+    onKeyChange(sync);
+    sync();
+    return b;
+  }
   var KEYBOX_CSS = `
-.wz-key-btn { position: absolute; left: 8px; bottom: 8px; z-index: 30; width: 30px; height: 30px; border-radius: 15px; padding: 0;
-  background: #000; color: #bbb; border: 1px solid #666; font-size: 16px; line-height: 28px; cursor: pointer; opacity: .55; }
-.wz-key-btn:hover, .wz-key-btn:focus-visible { opacity: 1; color: #fff; border-color: #fff; }
-.wz-key-btn.on { color: #ffd84a; border-color: #ffd84a; opacity: .9; }
+/* \u26BF and \u{1F4F1} are part of the gallery's top row (panel.js, tools): they take their own room, so they never cover anything */
+.wz-gl-tools { display: inline-flex; gap: 6px; flex: none; margin-left: 6px; }
+.wz-key-btn { width: 26px; height: 26px; border-radius: 13px; padding: 0; background: #000; color: #bbb; border: 1px solid #666; font-size: 15px; line-height: 24px; text-align: center; cursor: pointer; }
+.wz-key-btn:hover, .wz-key-btn:focus-visible { color: #fff; border-color: #fff; }
+.wz-key-btn.on { color: #ffd84a; border-color: #ffd84a; }
 .wz-key-back { position: absolute; inset: 0; z-index: 40; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .wz-key-dialog { width: min(440px, 100%); background: #0d0d0d; border: 2px solid #fff; border-radius: 4px; box-shadow: 0 6px 24px rgba(0,0,0,.8); font-size: 14px; color: #fff; }
 .wz-key-dhead { padding: 10px 14px; border-bottom: 1px solid #444; font-size: 18px; }
@@ -4112,9 +4127,7 @@
 .wz-key-box .wz-cm-btn, .wz-key-dfoot .wz-cm-btn { height: 28px; padding: 0 14px; }
 .wz-key-status { min-height: 1.2em; margin-top: 8px !important; }
 .wz-cm-btn.wz-key-danger { background: #6b2f2f; border-color: #bf6f6f; }
-.wz-key-btn.wz-dev-btn { left: 44px; font-size: 15px; }
-/* 1.8.2: keep Browse's bottom bar clear of \u26BF and \u{1F4F1} */
-.wz-gl-foot { padding-left: 82px; }
+.wz-key-btn.wz-dev-btn { font-size: 13px; }
 .wz-dev-choices { display: flex; gap: 8px; margin: 0 0 10px; }
 .wz-key-box .wz-dev-choices .wz-cm-btn { flex: 1; height: 40px; font-size: 15px; }
 .wz-dev-code { font: 24px "DTM-Mono", "DTM Mono", monospace; letter-spacing: 2px; text-align: center; padding: 8px; margin: 0 0 8px; background: #000; border: 1px solid #666; user-select: all; }
@@ -4919,7 +4932,7 @@ ${NOTES_CSS}
     h("a", { href: PRIVACY_URL, target: "_blank", rel: "noopener", text: "Privacy" })
   );
   function buildGalleryPanel({ requestRead, editorLabel, wheelPages, reviewerKey: reviewerKey2 = () => "", onKeyRejected = () => {
-  }, linkSteps: linkSteps2 = null, watchLink = false, submitNote = null }) {
+  }, linkSteps: linkSteps2 = null, watchLink = false, submitNote = null, tools = [] }) {
     injectStyle();
     const draft2 = getDraft();
     let tab = draft2.parts.length ? "browse" : "submit";
@@ -5558,7 +5571,7 @@ ${NOTES_CSS}
               render();
             })
           ),
-          h("div", { class: "dim", text: "Send it to them privately (a DM, not a channel). They enter it with the key button (\u26BF) at the bottom left of the gallery, in the Card Maker or on the gallery website." })
+          h("div", { class: "dim", text: "Send it to them privately (a DM, not a channel). They enter it with the key button (\u26BF) at the top right of the gallery, in the Card Maker or on the gallery website." })
         ));
       }
       if (rev.sectionError) parts.push(h("div", { class: "wz-gl-issues", text: rev.sectionError }));
@@ -6017,7 +6030,7 @@ ${NOTES_CSS}
         tab = "browse";
         notify();
       }
-      tabs.replaceChildren(...[accountBox(), notesButton(), viewAsBadge(), status, h("span", { class: "wz-gl-grow" }), sizeButtons()].filter(Boolean));
+      tabs.replaceChildren(...[accountBox(), notesButton(), viewAsBadge(), status, h("span", { class: "wz-gl-grow" }), sizeButtons(), tools.length ? h("span", { class: "wz-gl-tools" }, tools) : null].filter(Boolean));
       panel.classList.toggle("browse", tab === "browse" || tab === "contest");
       applyZoom();
       if (tab === "browse") {
@@ -6709,8 +6722,6 @@ a { color: #8ec5ff; }
 /* the gallery and the editors share the space under the top bar */
 .wz-site-main { flex: 1 1 auto; min-height: 0; position: relative; }
 .wz-gl-panel.wz-site-panel { padding: 12px 18px; }
-/* Browse's and Contest's bottom bars start after the key button */
-.wz-site-panel .wz-gl-foot { padding-left: 82px; }
 .wz-site-editors { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .wz-site-ebar { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: #1a1a1a; border-bottom: 1px solid #444; }
 .wz-site-etabs { display: flex; gap: 4px; }
@@ -6724,13 +6735,6 @@ a { color: #8ec5ff; }
 
 .wz-site-privacy { color: #aaa; font-size: 13px; margin-right: 10px; text-decoration: none; }
 .wz-site-privacy:hover { color: #fff; text-decoration: underline; }
-
-/* key button, bottom left */
-.wz-site-keybtn { position: fixed; left: 10px; bottom: 10px; z-index: 40; width: 30px; height: 30px; border-radius: 15px; padding: 0;
-  background: #000; color: #bbb; border: 1px solid #666; font-size: 16px; line-height: 28px; cursor: pointer; opacity: .55; }
-.wz-site-keybtn:hover, .wz-site-keybtn:focus-visible { opacity: 1; color: #fff; border-color: #fff; }
-.wz-site-keybtn.on { color: #ffd84a; border-color: #ffd84a; opacity: .9; }
-.wz-site-keybtn.wz-site-devbtn { left: 46px; font-size: 15px; }
 
 /* post notes: "new message" popup, bottom right */
 .wz-site-notepop { position: fixed; right: 14px; bottom: 14px; z-index: 45; display: none; align-items: stretch; background: #000; border: 2px solid #ffd84a; border-radius: 4px; box-shadow: 0 4px 18px rgba(0,0,0,.7); max-width: calc(100vw - 100px); }
@@ -6789,7 +6793,6 @@ a { color: #8ec5ff; }
   document.head.appendChild(style);
   var gallery = null;
   function keyChanged() {
-    syncKeyButton();
     if (gallery) gallery.reviewerChanged();
     syncNav();
   }
@@ -6881,14 +6884,7 @@ a { color: #8ec5ff; }
   );
   var editorPane = h("section", { class: "wz-site-editors" });
   var main = h("main", { class: "wz-site-main" }, editorPane);
-  var keyBtn = h("button", { type: "button", class: "wz-site-keybtn", onclick: openKeyDialog, "aria-label": "Redeem Key" }, h("span", { text: "\u26BF" }));
-  function syncKeyButton() {
-    keyBtn.title = keyLabel();
-    keyBtn.classList.toggle("on", !!(reviewerKey() && reviewerWho()));
-  }
-  var devBtn = h("button", { type: "button", class: "wz-site-keybtn wz-site-devbtn", onclick: openDeviceDialog, title: DEVICE_TITLE, "aria-label": DEVICE_TITLE }, h("span", { text: "\u{1F4F1}" }));
-  document.body.append(top, main, keyBtn, devBtn, toastEl);
-  syncKeyButton();
+  document.body.append(top, main, toastEl);
   var frames = {};
   var editorKey = EDITORS[GM_getValue(EDITOR_KEY, "")] ? GM_getValue(EDITOR_KEY, "") : "sernon";
   var editorTabs = h("div", { class: "wz-site-etabs" });
@@ -6953,6 +6949,7 @@ a { color: #8ec5ff; }
     }
   });
   gallery = buildGalleryPanel({
+    tools: [keyButton(openKeyDialog), deviceButton(openDeviceDialog)],
     requestRead: () => {
       const f = frames[editorKey];
       if (!f) return "Open an editor first (Editor, in the top bar).";

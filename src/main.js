@@ -10,7 +10,7 @@
 // What this file adds around it (the page itself):
 //  - the top bar: Editor | Browse | Contest | Submit | Review, and ? (help);
 //  - the editors, framed like the Card Maker does (with their authors' OK);
-//  - the key button at the bottom left (Redeem Key, Wizascript's own box from
+//  - the key button in the gallery's top row (Redeem Key, Wizascript's own box from
 //    gallery/keybox.js: gallery keys, and device codes WZL-… that link this
 //    browser to an account linked elsewhere);
 //  - linking through the console (link-steps.js), checked automatically.
@@ -18,7 +18,7 @@
 import { PRIVACY_URL } from "@wz/core/privacy.js";
 import "./setup.js"; // must stay first: storage + asset origin for the code below
 import { buildGalleryPanel } from "@wz/card-maker/gallery/panel.js";
-import { reviewerKey, reviewerWho, keyLabel, keyBox, forgetKey as dropKey, recheckKey, onKeyChange, deviceBox, DEVICE_TITLE } from "@wz/card-maker/gallery/keybox.js";
+import { reviewerKey, reviewerWho, keyBox, keyButton, deviceButton, forgetKey as dropKey, recheckKey, onKeyChange, deviceBox, DEVICE_TITLE } from "@wz/card-maker/gallery/keybox.js";
 import { newNoteAlerts, alertText } from "@wz/card-maker/gallery/notes.js";
 import { checkFrameImages, CARD_FONT } from "@wz/card-maker/gallery/render.js";
 import { h, button } from "@wz/card-maker/gallery/dom.js";
@@ -42,7 +42,6 @@ document.head.appendChild(style);
 // forgotten here. It also takes device codes (WZL-…), which link this browser.
 let gallery = null;
 function keyChanged() {
-  syncKeyButton();
   if (gallery) gallery.reviewerChanged();
   syncNav();
 }
@@ -106,14 +105,7 @@ const top = h("header", { class: "wz-site-top" },
   button("?", openHelp, { cls: "wz-site-help-btn", title: "What is this?" }));
 const editorPane = h("section", { class: "wz-site-editors" });
 const main = h("main", { class: "wz-site-main" }, editorPane);
-const keyBtn = h("button", { type: "button", class: "wz-site-keybtn", onclick: openKeyDialog, "aria-label": "Redeem Key" }, h("span", { text: "⚿" }));
-function syncKeyButton() {
-  keyBtn.title = keyLabel();
-  keyBtn.classList.toggle("on", !!(reviewerKey() && reviewerWho()));
-}
-const devBtn = h("button", { type: "button", class: "wz-site-keybtn wz-site-devbtn", onclick: openDeviceDialog, title: DEVICE_TITLE, "aria-label": DEVICE_TITLE }, h("span", { text: "📱" }));
-document.body.append(top, main, keyBtn, devBtn, toastEl);
-syncKeyButton();
+document.body.append(top, main, toastEl);
 
 // ---- editors ---------------------------------------------------------------------------------
 // Framed like the Card Maker frames them. Each loads the first time it's
@@ -169,6 +161,7 @@ window.addEventListener("message", (e) => {
 
 // ---- the gallery (Wizascript's own panel) ------------------------------------------------------
 gallery = buildGalleryPanel({
+  tools: [keyButton(openKeyDialog), deviceButton(openDeviceDialog)],
   requestRead: () => {
     const f = frames[editorKey];
     if (!f) return "Open an editor first (Editor, in the top bar).";

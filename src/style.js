@@ -36,8 +36,6 @@ a { color: #8ec5ff; }
 /* the gallery and the editors share the space under the top bar */
 .wz-site-main { flex: 1 1 auto; min-height: 0; position: relative; }
 .wz-gl-panel.wz-site-panel { padding: 12px 18px; }
-/* Browse's and Contest's bottom bars start after the key button */
-.wz-site-panel .wz-gl-foot { padding-left: 82px; }
 .wz-site-editors { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .wz-site-ebar { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: #1a1a1a; border-bottom: 1px solid #444; }
 .wz-site-etabs { display: flex; gap: 4px; }
@@ -51,13 +49,6 @@ a { color: #8ec5ff; }
 
 .wz-site-privacy { color: #aaa; font-size: 13px; margin-right: 10px; text-decoration: none; }
 .wz-site-privacy:hover { color: #fff; text-decoration: underline; }
-
-/* key button, bottom left */
-.wz-site-keybtn { position: fixed; left: 10px; bottom: 10px; z-index: 40; width: 30px; height: 30px; border-radius: 15px; padding: 0;
-  background: #000; color: #bbb; border: 1px solid #666; font-size: 16px; line-height: 28px; cursor: pointer; opacity: .55; }
-.wz-site-keybtn:hover, .wz-site-keybtn:focus-visible { opacity: 1; color: #fff; border-color: #fff; }
-.wz-site-keybtn.on { color: #ffd84a; border-color: #ffd84a; opacity: .9; }
-.wz-site-keybtn.wz-site-devbtn { left: 46px; font-size: 15px; }
 
 /* post notes: "new message" popup, bottom right */
 .wz-site-notepop { position: fixed; right: 14px; bottom: 14px; z-index: 45; display: none; align-items: stretch; background: #000; border: 2px solid #ffd84a; border-radius: 4px; box-shadow: 0 4px 18px rgba(0,0,0,.7); max-width: calc(100vw - 100px); }
