@@ -1,6 +1,6 @@
-// Wizascript Card Gallery website 0.1.0-dev18 (gallery code from Wizascript 1.10.0). Built by build.mjs from src/; edit src/, not this file.
+// Wizascript Card Gallery website 0.1.0-dev19 (gallery code from Wizascript 1.10.0). Built by build.mjs from src/; edit src/, not this file.
 (() => {
-  // ../../wizascript/packages/core/privacy.js
+  // ../wizascript/packages/core/privacy.js
   var PRIVACY_URL = "https://github.com/theWiza2341/Wizascript/blob/main/legal/PRIVACY.md";
 
   // src/setup.js
@@ -67,30 +67,30 @@
   };
   window.WZ_ASSET_ORIGIN = "https://undercards.net";
 
-  // ../../wizascript/packages/card-maker/gallery/dom.js
+  // ../wizascript/packages/card-maker/gallery/dom.js
   function h(tag, props = {}, ...kids) {
-    const el = document.createElement(tag);
+    const el2 = document.createElement(tag);
     for (const [k, v] of Object.entries(props || {})) {
       if (v === null || v === void 0 || v === false) continue;
-      if (k === "class") el.className = v;
-      else if (k === "text") el.textContent = v;
-      else if (k === "html") el.innerHTML = v;
-      else if (k === "style" && typeof v === "object") Object.assign(el.style, v);
-      else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
-      else if (k in el && typeof v !== "string") el[k] = v;
-      else el.setAttribute(k, v === true ? "" : String(v));
+      if (k === "class") el2.className = v;
+      else if (k === "text") el2.textContent = v;
+      else if (k === "html") el2.innerHTML = v;
+      else if (k === "style" && typeof v === "object") Object.assign(el2.style, v);
+      else if (k.startsWith("on") && typeof v === "function") el2.addEventListener(k.slice(2), v);
+      else if (k in el2 && typeof v !== "string") el2[k] = v;
+      else el2.setAttribute(k, v === true ? "" : String(v));
     }
     kids.flat(Infinity).forEach((c) => {
-      if (c !== null && c !== void 0 && c !== false) el.append(c);
+      if (c !== null && c !== void 0 && c !== false) el2.append(c);
     });
-    return el;
+    return el2;
   }
   var esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   function button(label, onclick, { title, primary, cls } = {}) {
     return h("button", { type: "button", class: `wz-cm-btn${primary ? " wz-gl-primary" : ""}${cls ? " " + cls : ""}`, title, onclick }, label);
   }
 
-  // ../../wizascript/packages/patch-maker/formatting.js
+  // ../wizascript/packages/patch-maker/formatting.js
   var BASE_WORD_COLORS = {
     ATK: "#f0003c",
     HP: "#0dd000",
@@ -154,7 +154,7 @@
     });
   }
 
-  // ../../wizascript/packages/card-maker/gallery/format.js
+  // ../wizascript/packages/card-maker/gallery/format.js
   var KEYWORDS = ["Flowery Power", "Turn start", "Turn end", "Turn Start", "Turn End", "Magic", "Dust", "Charge", "Haste", "Armor", "Disarmed", "Candy", "Fatigue", "Turbo", "Support", "Paralyze", "Silence", "Transparency", "Invulnerable", "Taunt", "Dodge", "Burn", "Synergy", "Shock", "Delay", "Generated", "Need", "Loop", "Program", "Switch", "Catch", "Bullseye", "Wanted", "Erase", "Darkspawn", "Goal", "Reward", "Quest", "Cycle", "Kill", "Overflow"];
   var TRIBES = ["Tem", "Temmie", "Dog", "Amalgamate", "G Follower", "Lost Soul", "Frog", "Mold", "Snail", "Bomb", "Plant", "Royal Guard", "Chaos Weapon", "Piece", "Arachnid", "Royal Invention", "Plug", "Thrashing Part", "Bargain", "Dance", "Giga Attack", "Round", "Pack"];
   var TRIBE_WORDS = TRIBES.concat(TRIBES.map((t) => t + "s"));
@@ -235,12 +235,12 @@
     t = t.replace(/\[\[([^\]]+)\]\]/g, (m, inner) => put(`<span style="background-color:${SWITCH_BG[sw++ % 2]};">${inline(inner, refs)}</span>`));
     const html = t.split("\n").map((line) => {
       const parts = line.split(/(\u0000\d+\u0001)/);
-      return parts.map((p2, i) => i % 2 ? p2 : inline(p2, refs)).join("");
+      return parts.map((p, i) => i % 2 ? p : inline(p, refs)).join("");
     }).join("<br>");
     return html.replace(/\u0000(\d+)\u0001/g, (m, i) => hold[Number(i)] || "");
   }
 
-  // ../../wizascript/packages/card-maker/gallery/powers.js
+  // ../wizascript/packages/card-maker/gallery/powers.js
   var POWERS = [
     { word: "Charge", icon: "charge" },
     { word: "Haste", icon: "haste" },
@@ -262,7 +262,7 @@
     { word: "Shock", icon: "shock" },
     { word: "Bullseye", icon: "bullseye" }
   ];
-  var BY_WORD = new Map(POWERS.map((p2) => [p2.word.toLowerCase(), p2]));
+  var BY_WORD = new Map(POWERS.map((p) => [p.word.toLowerCase(), p]));
   function plainText(desc) {
     return String(desc || "").replace(/\{\{stats:([^}]*)\}\}/gi, (m, a) => a.split("|").join("/")).replace(/\{\{[^}]*\}\}/g, "").replace(/\{#?[A-Za-z0-9]+[;|]([^{}]*)\}/g, "$1").replace(/\{([^{}]+)\}/g, "$1").replace(/\[\[([^\]]+)\]\]/g, "$1").replace(/_(.+?)_/g, "$1").replace(/\\(.)/g, "$1");
   }
@@ -271,12 +271,12 @@
     if (!s) return [];
     if (/^can[’']?t attack$/i.test(s)) return [{ ...BY_WORD.get("disarmed") }];
     const out = [];
-    for (const piece of s.split(/\s*(?:,|\band\b)\s*/)) {
-      if (!piece) continue;
-      const m = /^([A-Z][A-Za-z]*)(?:\s*\((\d+)\))?$/.exec(piece.trim());
-      const p2 = m && BY_WORD.get(m[1].toLowerCase());
-      if (!p2 || m[1][0] !== p2.word[0]) return null;
-      out.push({ ...p2, count: p2.counter && m[2] ? Number(m[2]) : null });
+    for (const piece2 of s.split(/\s*(?:,|\band\b)\s*/)) {
+      if (!piece2) continue;
+      const m = /^([A-Z][A-Za-z]*)(?:\s*\((\d+)\))?$/.exec(piece2.trim());
+      const p = m && BY_WORD.get(m[1].toLowerCase());
+      if (!p || m[1][0] !== p.word[0]) return null;
+      out.push({ ...p, count: p.counter && m[2] ? Number(m[2]) : null });
     }
     return out;
   }
@@ -285,10 +285,10 @@
     const text = plainText(part.desc);
     const found = [];
     const seen = /* @__PURE__ */ new Set();
-    const add = (p2) => {
-      if (!seen.has(p2.icon)) {
-        seen.add(p2.icon);
-        found.push(p2);
+    const add = (p) => {
+      if (!seen.has(p.icon)) {
+        seen.add(p.icon);
+        found.push(p);
       }
     };
     if (/DETERMINATION$/i.test(part.rarity || "")) add({ icon: "determination", game: "Determination" });
@@ -307,12 +307,12 @@
     if (program) add({ ...BY_WORD.get("program"), count: Number(program[1]) });
     return found;
   }
-  function powerSources(p2, { uce, uc }) {
-    const game = p2.game || p2.icon.charAt(0).toUpperCase() + p2.icon.slice(1);
-    return [`${uce}images/powers/${p2.icon}.png`, `${uc}/images/powers/${game}.png`];
+  function powerSources(p, { uce, uc }) {
+    const game = p.game || p.icon.charAt(0).toUpperCase() + p.icon.slice(1);
+    return [`${uce}images/powers/${p.icon}.png`, `${uc}/images/powers/${game}.png`];
   }
 
-  // ../../wizascript/packages/card-maker/gallery/artpic.js
+  // ../wizascript/packages/card-maker/gallery/artpic.js
   var ONE = 176;
   var TWO = 176 * 2 + 3;
   var H = 246;
@@ -363,8 +363,8 @@
       }
     }
     const ink = new Uint8Array(w * h2);
-    for (let p2 = 0, i = 0; p2 < ink.length; p2++, i += 4) {
-      if (px[i + 3] >= 40 && Math.abs(px[i] - bg[0]) + Math.abs(px[i + 1] - bg[1]) + Math.abs(px[i + 2] - bg[2]) > 60) ink[p2] = 1;
+    for (let p = 0, i = 0; p < ink.length; p++, i += 4) {
+      if (px[i + 3] >= 40 && Math.abs(px[i] - bg[0]) + Math.abs(px[i + 1] - bg[1]) + Math.abs(px[i + 2] - bg[2]) > 60) ink[p] = 1;
     }
     const colShare = (x, y0, y1) => {
       let n = 0;
@@ -519,13 +519,13 @@
     const bottom = Math.max(0, ...out.map((o) => o.y + o.src[3] - o.src[2] + 1));
     return { words: out, height: Math.max(bottom, y + text.pitch) };
   }
-  function layoutStrip(p2) {
-    if (!p2.lines) return null;
+  function layoutStrip(p) {
+    if (!p.lines) return null;
     for (const tw of [ONE, TWO]) {
       const inner = tw - 2 * (BORDER + PAD);
       const heads = [];
       let x = 0, y = 0, rowH = 0, fits = true;
-      for (const b of p2.head) {
+      for (const b of p.head) {
         const bw = b.x1 - b.x0 + 1, bh = b.y1 - b.y0 + 1;
         if (bw > inner) {
           fits = false;
@@ -547,7 +547,7 @@
         hd.dy = Math.floor((tall - (hd.b.y1 - hd.b.y0 + 1)) / 2);
       });
       const headH = y + rowH;
-      const text = flow(p2.lines, inner);
+      const text = flow(p.lines, inner);
       if (!text) continue;
       const need = BORDER + PAD + headH + 9 + text.height + PAD + BORDER;
       if (tw === ONE && need > H) continue;
@@ -555,15 +555,15 @@
     }
     return null;
   }
-  function draw(img, p2, lay) {
+  function draw(img, p, lay) {
     const c = document.createElement("canvas");
     c.width = lay.w;
     c.height = lay.h;
     const g = c.getContext("2d");
     g.imageSmoothingEnabled = false;
-    g.fillStyle = `rgb(${p2.bg.join(",")})`;
+    g.fillStyle = `rgb(${p.bg.join(",")})`;
     g.fillRect(0, 0, lay.w, lay.h);
-    g.fillStyle = `rgb(${p2.border.join(",")})`;
+    g.fillStyle = `rgb(${p.border.join(",")})`;
     g.fillRect(0, 0, lay.w, BORDER);
     g.fillRect(0, lay.h - BORDER, lay.w, BORDER);
     g.fillRect(0, 0, BORDER, lay.h);
@@ -626,7 +626,469 @@
     return img;
   }
 
-  // ../../wizascript/packages/card-maker/gallery/render.js
+  // ../wizascript/packages/deltacards/theme.js
+  var THEME_SECONDS = 10;
+  var MIN_SECONDS = 0.5;
+  var MAX_FILE = 80 * 1024 * 1024;
+  var MAX_SOURCE_SECONDS = 20 * 60;
+  var RATE = 48e3;
+  var canHaveTheme = (kind, rarity) => String(kind).toLowerCase() === "monster" && /(^|_)(LEGENDARY|DETERMINATION)$/.test(rarity || "");
+  var isTheme = (t) => !!(t && typeof t.data === "string" && t.data.length < 24e5 && /^data:audio\/(ogg|wav);base64,[A-Za-z0-9+/]+=*$/.test(t.data));
+  function themeBlob(theme) {
+    const [head, body] = theme.data.split(",");
+    return new Blob([Uint8Array.from(atob(body), (c) => c.charCodeAt(0))], { type: head.slice(5, head.indexOf(";")) });
+  }
+  var toData = (bytes2, type) => {
+    let t = "";
+    for (let i = 0; i < bytes2.length; i += 8192) t += String.fromCharCode(...bytes2.subarray(i, i + 8192));
+    return `data:${type};base64,${btoa(t)}`;
+  };
+  var THEMES_RAW = "https://raw.githubusercontent.com/theWiza2341/Wizascript/sounds/themes/";
+  var readThemes = (index) => Object.fromEntries(Object.entries(index && index.themes || {}).filter(([k, t]) => /^[0-9a-z]{3,8}-\d{1,2}$/.test(k) && t && /^[0-9a-z-]{8,40}\.(ogg|wav)$/.test(t.f)).map(([k, t]) => [k, { url: THEMES_RAW + t.f, seconds: Number(t.s) || 0 }]));
+  var fetched = /* @__PURE__ */ new Map();
+  function hostedSound(url) {
+    if (!fetched.has(url)) fetched.set(url, fetch(url, { cache: "force-cache" }).then(async (r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return URL.createObjectURL(await r.blob());
+    }).catch((e) => {
+      fetched.delete(url);
+      throw e;
+    }));
+    return fetched.get(url);
+  }
+  var isHosted = (t) => !!(t && typeof t.url === "string" && t.url.startsWith(THEMES_RAW));
+  var CRC = Array.from({ length: 256 }, (_, i) => {
+    let r = i << 24;
+    for (let k = 0; k < 8; k++) r = r & 2147483648 ? r << 1 ^ 79764919 : r << 1;
+    return r >>> 0;
+  });
+  function oggOpus(packets, channels, preSkip, frames2) {
+    const serial = 22362;
+    const pages = [];
+    let seq = 0;
+    const page = (list2, granule2, flags) => {
+      const lacing = [];
+      for (const p of list2) {
+        let n = p.length;
+        while (n >= 255) {
+          lacing.push(255);
+          n -= 255;
+        }
+        lacing.push(n);
+      }
+      const head = 27 + lacing.length;
+      const out2 = new Uint8Array(head + list2.reduce((n, p) => n + p.length, 0));
+      const d = new DataView(out2.buffer);
+      out2.set([79, 103, 103, 83, 0, flags]);
+      d.setUint32(6, granule2 >>> 0, true);
+      d.setUint32(10, Math.floor(granule2 / 2 ** 32), true);
+      d.setUint32(14, serial, true);
+      d.setUint32(18, seq++, true);
+      out2[26] = lacing.length;
+      out2.set(lacing, 27);
+      let at2 = head;
+      for (const p of list2) {
+        out2.set(p, at2);
+        at2 += p.length;
+      }
+      let c = 0;
+      for (const b of out2) c = (c << 8 ^ CRC[(c >>> 24 ^ b) & 255]) >>> 0;
+      d.setUint32(22, c, true);
+      pages.push(out2);
+    };
+    const id = new Uint8Array(19);
+    const v = new DataView(id.buffer);
+    id.set(new TextEncoder().encode("OpusHead"));
+    id[8] = 1;
+    id[9] = channels;
+    v.setUint16(10, preSkip, true);
+    v.setUint32(12, RATE, true);
+    const tags = new Uint8Array(26);
+    tags.set(new TextEncoder().encode("OpusTags"));
+    tags[8] = 10;
+    tags.set(new TextEncoder().encode("Wizascript"), 12);
+    page([id], 0, 2);
+    page([tags], 0, 0);
+    let list = [], segments = 0, granule = 0;
+    packets.forEach((p, i) => {
+      const s = Math.floor(p.bytes.length / 255) + 1;
+      if (segments + s > 255 || list.length >= 50) {
+        page(list, granule, 0);
+        list = [];
+        segments = 0;
+      }
+      list.push(p.bytes);
+      segments += s;
+      granule += p.frames;
+      if (i === packets.length - 1) page(list, Math.min(granule, preSkip + frames2), 4);
+    });
+    const out = new Uint8Array(pages.reduce((n, p) => n + p.length, 0));
+    let at = 0;
+    for (const p of pages) {
+      out.set(p, at);
+      at += p.length;
+    }
+    return out;
+  }
+  async function encodeOpus(buf) {
+    const Enc = window.AudioEncoder, Data = window.AudioData;
+    if (!Enc || !Data) return null;
+    const ch = buf.numberOfChannels;
+    const config = { codec: "opus", sampleRate: RATE, numberOfChannels: ch, bitrate: ch === 2 ? 128e3 : 8e4 };
+    if (!(await Enc.isConfigSupported(config)).supported) return null;
+    const packets = [];
+    let head = null, failed = null;
+    const enc = new Enc({ error: (e) => {
+      failed = e;
+    }, output: (c, meta) => {
+      const bytes2 = new Uint8Array(c.byteLength);
+      c.copyTo(bytes2);
+      packets.push({ bytes: bytes2, frames: Math.round((c.duration || 2e4) * RATE / 1e6) });
+      const d = meta && meta.decoderConfig && meta.decoderConfig.description;
+      if (d && !head) head = new Uint8Array(ArrayBuffer.isView(d) ? d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength) : d.slice(0));
+    } });
+    enc.configure(config);
+    const total = Math.ceil((buf.length + 1920) / 960) * 960;
+    for (let at = 0; at < total; at += 9600) {
+      const n = Math.min(9600, total - at);
+      const data = new Float32Array(n * ch);
+      for (let c = 0; c < ch; c++) data.set(buf.getChannelData(c).subarray(at, Math.min(buf.length, at + n)), c * n);
+      const a = new Data({ format: "f32-planar", sampleRate: RATE, numberOfFrames: n, numberOfChannels: ch, timestamp: Math.round(at / RATE * 1e6), data });
+      enc.encode(a);
+      a.close();
+    }
+    await enc.flush();
+    enc.close();
+    if (failed || !packets.length) return null;
+    const preSkip = head && head.length >= 12 ? head[10] | head[11] << 8 : 312;
+    return oggOpus(packets, ch, preSkip, buf.length);
+  }
+  function wav(buf) {
+    const n = buf.length, x = buf.getChannelData(0);
+    const out = new Uint8Array(44 + n * 2), d = new DataView(out.buffer);
+    const word = (o, s) => out.set(new TextEncoder().encode(s), o);
+    word(0, "RIFF");
+    d.setUint32(4, 36 + n * 2, true);
+    word(8, "WAVEfmt ");
+    d.setUint32(16, 16, true);
+    d.setUint16(20, 1, true);
+    d.setUint16(22, 1, true);
+    d.setUint32(24, buf.sampleRate, true);
+    d.setUint32(28, buf.sampleRate * 2, true);
+    d.setUint16(32, 2, true);
+    d.setUint16(34, 16, true);
+    word(36, "data");
+    d.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) d.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true);
+    return out;
+  }
+  async function piece(buf, start, seconds, rate, channels) {
+    const c = new OfflineAudioContext(channels, Math.max(1, Math.round(seconds * rate)), rate);
+    const s = c.createBufferSource();
+    s.buffer = buf;
+    const g = c.createGain();
+    const out = start + seconds < buf.duration - 0.05 ? Math.min(0.35, seconds / 4) : 0.01;
+    g.gain.setValueAtTime(start > 0.05 ? 0 : 1, 0);
+    g.gain.linearRampToValueAtTime(1, 0.01);
+    g.gain.setValueAtTime(1, seconds - out);
+    g.gain.linearRampToValueAtTime(0, seconds);
+    s.connect(g);
+    g.connect(c.destination);
+    s.start(0, start, seconds);
+    return c.startRendering();
+  }
+  async function makeTheme(buf, start, seconds, name) {
+    seconds = Math.min(THEME_SECONDS, seconds, buf.duration - start);
+    let bytes2 = null;
+    try {
+      bytes2 = await encodeOpus(await piece(buf, start, seconds, RATE, Math.min(2, buf.numberOfChannels)));
+    } catch (e) {
+      console.warn("[Wizascript] No Opus here, the theme is saved as WAV.", e);
+    }
+    const type = bytes2 ? "audio/ogg" : "audio/wav";
+    if (!bytes2) bytes2 = wav(await piece(buf, start, seconds, 24e3, 1));
+    return { data: toData(bytes2, type), name: String(name || "theme").slice(0, 80), seconds: Math.round(seconds * 10) / 10 };
+  }
+  async function decode(file) {
+    if (file.size > MAX_FILE) throw new Error("That file is over 80 MB. Use a shorter one.");
+    const url = URL.createObjectURL(file);
+    const long = await new Promise((ok) => {
+      const a = document.createElement("video");
+      a.preload = "metadata";
+      a.onloadedmetadata = () => ok(a.duration);
+      a.onerror = () => ok(0);
+      setTimeout(() => ok(0), 5e3);
+      a.src = url;
+    });
+    URL.revokeObjectURL(url);
+    if (Number.isFinite(long) && long > MAX_SOURCE_SECONDS) throw new Error("That's over 20 minutes long. Use a shorter file.");
+    try {
+      return await new OfflineAudioContext(2, 1, RATE).decodeAudioData(await file.arrayBuffer());
+    } catch (e) {
+      throw new Error("Your browser can't read the sound in that file. Try an MP3, OGG, WAV or MP4.");
+    }
+  }
+  var playing = null;
+  var playingTheme = () => playing ? playing.key : null;
+  function stopTheme() {
+    const p = playing;
+    playing = null;
+    if (p) {
+      p.audio.pause();
+      if (p.url) URL.revokeObjectURL(p.url);
+      if (p.done) p.done();
+    }
+  }
+  function playTheme(theme, key2, done) {
+    const again = playing && playing.key === key2;
+    stopTheme();
+    if (again || !(isTheme(theme) || isHosted(theme))) return false;
+    const audio = new Audio();
+    audio.volume = previewVolume();
+    const me = { key: key2, audio, done };
+    playing = me;
+    const end = () => {
+      if (playing === me) stopTheme();
+    };
+    audio.addEventListener("ended", end);
+    const start = (url) => {
+      if (playing !== me) return;
+      audio.src = url;
+      audio.play().catch(end);
+    };
+    if (isTheme(theme)) {
+      me.url = URL.createObjectURL(themeBlob(theme));
+      start(me.url);
+    } else hostedSound(theme.url).then(start, end);
+    return true;
+  }
+  function previewVolume() {
+    const W = typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
+    try {
+      const v = W.UCAudio && W.UCAudio.getJingleVolume();
+      if (typeof v === "number" && v >= 0 && v <= 1) return v * 0.5;
+    } catch (e) {
+    }
+    return 0.3;
+  }
+  var CSS = `
+.wz-th-back { position: fixed; inset: 0; z-index: 2147482000; background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center; }
+.wz-th-box { width: min(680px, 94vw); background: #171923; color: #e9e9ef; border: 1px solid #3a3e50; border-radius: 12px; padding: 16px 18px; font: 14px/1.45 system-ui, sans-serif; text-align: left; box-shadow: 0 14px 50px rgba(0,0,0,.6); }
+.wz-th-box * { box-sizing: border-box; }
+.wz-th-box b.t { font-size: 17px; display: block; margin-bottom: 2px; }
+.wz-th-box .note { color: #b4b8c9; font-size: 13px; }
+.wz-th-wave { position: relative; height: 110px; margin: 12px 0 6px; background: #0b0c11; border: 1px solid #2a2d3a; border-radius: 8px; overflow: hidden; touch-action: none; cursor: pointer; user-select: none; }
+.wz-th-wave canvas { width: 100%; height: 100%; display: block; }
+.wz-th-win { position: absolute; top: 0; bottom: 0; background: rgba(255,204,51,.2); border: 2px solid #ffcc33; border-radius: 4px; cursor: grab; min-width: 6px; }
+.wz-th-win.drag { cursor: grabbing; }
+.wz-th-win i { position: absolute; top: 0; bottom: 0; width: 10px; cursor: ew-resize; }
+.wz-th-win i.l { left: -6px; } .wz-th-win i.r { right: -6px; }
+.wz-th-head { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; pointer-events: none; display: none; }
+.wz-th-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; }
+.wz-th-row label { margin: 0; font-weight: 400; display: flex; gap: 6px; align-items: center; }
+.wz-th-row input { width: 76px; background: #0b0c11; color: #e9e9ef; border: 1px solid #3a3e50; border-radius: 6px; padding: 4px 6px; font: inherit; }
+.wz-th-box button { background: #23263a; color: #e9e9ef; border: 1px solid #3a3e50; border-radius: 8px; padding: 6px 12px; font: 700 14px system-ui, sans-serif; cursor: pointer; }
+.wz-th-box button:hover { border-color: #8a90ad; }
+.wz-th-box button.go { background: #ffcc33; border-color: #ffcc33; color: #1a1300; margin-left: auto; }
+.wz-th-box button:disabled { opacity: .5; cursor: default; }`;
+  var el = (tag, props, ...kids) => {
+    const e = Object.assign(document.createElement(tag), props);
+    e.append(...kids);
+    return e;
+  };
+  var clock = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
+  function pickTheme() {
+    return new Promise((ok) => {
+      const input = el("input", { type: "file", accept: "audio/*,video/mp4,video/webm,.mp3,.ogg,.opus,.wav,.m4a,.flac" });
+      input.addEventListener("change", () => {
+        const f = input.files && input.files[0];
+        ok(f ? cropTheme(f) : null);
+      });
+      input.addEventListener("cancel", () => ok(null));
+      input.click();
+    });
+  }
+  async function cropTheme(file) {
+    if (!document.getElementById("wz-th-css")) document.head.append(el("style", { id: "wz-th-css", textContent: CSS }));
+    stopTheme();
+    const box = el("div", { className: "wz-th-box" }, el("b", { className: "t", textContent: "Card theme" }), el("div", { className: "note", textContent: "Reading the file\u2026" }));
+    const back = el("div", { className: "wz-th-back", id: "wz-theme-crop" }, box);
+    document.body.append(back);
+    for (const ev of ["keydown", "keyup", "keypress"]) back.addEventListener(ev, (e) => e.stopPropagation());
+    let finish;
+    const result = new Promise((r) => {
+      finish = r;
+    });
+    let ctx = null, src = null, timer = 0;
+    const silence = () => {
+      clearInterval(timer);
+      if (src) {
+        src.onended = null;
+        try {
+          src.stop();
+        } catch (e) {
+        }
+        src = null;
+      }
+    };
+    const close = (theme) => {
+      silence();
+      if (ctx) ctx.close().catch(() => {
+      });
+      back.remove();
+      finish(theme || null);
+    };
+    const esc2 = (e) => {
+      if (e.key !== "Escape") return;
+      if (!back.isConnected) {
+        window.removeEventListener("keydown", esc2, true);
+        return;
+      }
+      e.stopPropagation();
+      window.removeEventListener("keydown", esc2, true);
+      close(null);
+    };
+    window.addEventListener("keydown", esc2, true);
+    const fail = (text) => {
+      box.replaceChildren(el("b", { className: "t", textContent: "Card theme" }), el("div", { className: "note", id: "wz-th-error", textContent: text }), el("div", { className: "wz-th-row" }, el("button", { textContent: "Close", onclick: () => close(null) })));
+    };
+    let buf;
+    try {
+      buf = await decode(file);
+      if (buf.duration < MIN_SECONDS) throw new Error("That sound is too short.");
+    } catch (e) {
+      fail(e.message);
+      return result;
+    }
+    if (!back.isConnected) return result;
+    const D = buf.duration;
+    let start = 0, len = Math.min(THEME_SECONDS, D);
+    const canvas = el("canvas", {});
+    const win = el("div", { className: "wz-th-win", title: "Drag to move, or drag an edge" }, el("i", { className: "l" }), el("i", { className: "r" }));
+    const head = el("div", { className: "wz-th-head" });
+    const wave = el("div", { className: "wz-th-wave" }, canvas, win, head);
+    const num = (id, label) => el("input", { id, type: "number", step: "0.1", min: "0", ariaLabel: label });
+    const from = num("wz-th-from", "Start in seconds"), size = num("wz-th-len", "Length in seconds");
+    const said = el("span", { className: "note" });
+    const play = el("button", { id: "wz-th-play", textContent: "\u25B6 Listen" });
+    const use = el("button", { className: "go", id: "wz-th-use", textContent: "Use this part" });
+    box.replaceChildren(
+      el("b", { className: "t", textContent: "Card theme" }),
+      el("div", { className: "note", textContent: D > THEME_SECONDS ? `A theme can be up to ${THEME_SECONDS} seconds. Drag the yellow window over the part you want.` : "Drag the edges if you want it shorter." }),
+      wave,
+      el("div", { className: "wz-th-row" }, el("label", {}, "Start", from, "s"), el("label", {}, "Length", size, "s"), said),
+      el("div", { className: "wz-th-row" }, play, el("button", { textContent: "Cancel", id: "wz-th-cancel", onclick: () => close(null) }), use)
+    );
+    const draw2 = () => {
+      win.style.left = `${start / D * 100}%`;
+      win.style.width = `${len / D * 100}%`;
+      said.textContent = `${clock(start)} to ${clock(start + len)} of ${clock(D)}`;
+      if (document.activeElement !== from) from.value = start.toFixed(1);
+      if (document.activeElement !== size) size.value = len.toFixed(1);
+    };
+    const set = (s, l) => {
+      len = Math.max(Math.min(MIN_SECONDS, D), Math.min(THEME_SECONDS, D, l));
+      start = Math.max(0, Math.min(D - len, s));
+      draw2();
+    };
+    {
+      const w = canvas.width = 1280, hh = canvas.height = 220, g = canvas.getContext("2d"), x = buf.getChannelData(0), k = x.length / w;
+      g.fillStyle = "#7f88b8";
+      const tops = [];
+      for (let i = 0; i < w; i++) {
+        let m = 0;
+        const a = Math.floor(i * k), b = Math.floor((i + 1) * k), step = Math.max(1, Math.floor((b - a) / 60));
+        for (let j = a; j < b; j += step) m = Math.max(m, Math.abs(x[j]));
+        tops.push(m);
+      }
+      const max = Math.max(...tops) || 1;
+      tops.forEach((m, i) => {
+        const y = Math.max(2, m / max * hh * 0.92);
+        g.fillRect(i, (hh - y) / 2, 1, y);
+      });
+    }
+    const stop = () => {
+      silence();
+      play.textContent = "\u25B6 Listen";
+      head.style.display = "none";
+    };
+    const listen = async () => {
+      silence();
+      ctx = ctx || new AudioContext();
+      await ctx.resume();
+      const cut = await piece(buf, start, len, ctx.sampleRate, Math.min(2, buf.numberOfChannels));
+      if (!back.isConnected) return;
+      silence();
+      src = ctx.createBufferSource();
+      src.buffer = cut;
+      const g = ctx.createGain();
+      g.gain.value = previewVolume();
+      src.connect(g);
+      g.connect(ctx.destination);
+      src.onended = stop;
+      src.start();
+      const t0 = ctx.currentTime, s0 = start;
+      play.textContent = "\u25A0 Stop";
+      head.style.display = "block";
+      timer = setInterval(() => {
+        head.style.left = `${(s0 + ctx.currentTime - t0) / D * 100}%`;
+      }, 40);
+    };
+    play.addEventListener("click", () => {
+      if (src) stop();
+      else listen();
+    });
+    from.addEventListener("input", () => {
+      stop();
+      if (from.value !== "") set(Number(from.value), len);
+    });
+    size.addEventListener("input", () => {
+      stop();
+      if (size.value !== "") set(start, Number(size.value));
+    });
+    for (const i of [from, size]) i.addEventListener("blur", draw2);
+    wave.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      stop();
+      const r = wave.getBoundingClientRect();
+      const at = (ev) => (ev.clientX - r.left) / r.width * D;
+      const mode = e.target.className === "l" ? "l" : e.target.className === "r" ? "r" : "m";
+      if (e.target !== win && mode === "m") set(at(e) - len / 2, len);
+      const p0 = at(e), s0 = start, l0 = len;
+      wave.setPointerCapture(e.pointerId);
+      win.classList.add("drag");
+      const move = (ev) => {
+        const d = at(ev) - p0;
+        if (mode === "m") set(s0 + d, l0);
+        else if (mode === "r") set(s0, Math.min(l0 + d, D - s0));
+        else {
+          const s = Math.max(0, s0 + l0 - THEME_SECONDS, Math.min(s0 + l0 - MIN_SECONDS, s0 + d));
+          set(s, s0 + l0 - s);
+        }
+      };
+      const up = () => {
+        wave.removeEventListener("pointermove", move);
+        win.classList.remove("drag");
+      };
+      wave.addEventListener("pointermove", move);
+      wave.addEventListener("pointerup", up, { once: true });
+      wave.addEventListener("pointercancel", up, { once: true });
+    });
+    use.addEventListener("click", async () => {
+      stop();
+      use.disabled = true;
+      use.textContent = "Saving\u2026";
+      try {
+        close(await makeTheme(buf, start, len, String(file.name || "").replace(/\.[a-z0-9]+$/i, "")));
+      } catch (e) {
+        fail("That didn't work: " + (e.message || e));
+      }
+    });
+    draw2();
+    return result;
+  }
+
+  // ../wizascript/packages/card-maker/gallery/render.js
   var CARD_W = 176;
   var CARD_H = 246;
   var UCE = "https://sernon158.github.io/uc-editor/";
@@ -638,6 +1100,19 @@
   var rarityColor = (r) => SPECIAL[(r || "").split("_").pop()] || "#fff";
   var isSwitchSoul = (s) => String(s || "").toUpperCase() === "SWITCH";
   var soulColor = (s) => SPECIAL[s] || (/^#[0-9a-f]{3,8}$/i.test(s || "") ? s : "");
+  function pic(props, gone) {
+    const img = h("img", props);
+    let n = 0;
+    img.addEventListener("error", () => {
+      if (n < 2 && /^https:/.test(props.src)) {
+        n++;
+        setTimeout(() => {
+          img.src = `${props.src}?again=${n}`;
+        }, n * 4e3);
+      } else if (gone) gone(img);
+    });
+    return img;
+  }
   var frameImages = null;
   var checking = null;
   function checkFrameImages() {
@@ -656,8 +1131,8 @@
     checking = tryBase(0).then((found) => frameImages = found);
     return checking;
   }
-  function powerIcons(p2) {
-    const list = powersFor(p2);
+  function powerIcons(p) {
+    const list = powersFor(p);
     if (!list.length) return null;
     return h("div", { class: "wz-gl-powers" }, list.map((pw, i) => {
       const tries = powerSources(pw, { uce: UCE, uc: UC });
@@ -673,6 +1148,23 @@
       return box;
     }));
   }
+  function themeSpot(p) {
+    const t = p.theme;
+    if (!t || !t.url || !canHaveTheme(p.type, p.rarity)) return null;
+    const mark = (on) => document.querySelectorAll(".wz-gl-theme").forEach((x) => {
+      if (x.dataset.theme === t.url) x.classList.toggle("on", on);
+    });
+    return h("div", {
+      class: `wz-gl-theme${playingTheme() === t.url ? " on" : ""}`,
+      "data-theme": t.url,
+      role: "button",
+      title: "Click to play its theme",
+      onclick: (e) => {
+        e.stopPropagation();
+        if (playTheme(t, t.url, () => mark(false))) mark(true);
+      }
+    }, h("span", { text: "\u266A" }));
+  }
   function rarityImage(name) {
     if (!/^[A-Za-z0-9_]{1,40}$/.test(String(name || ""))) return null;
     const tries = [assetBase, ...ASSET_BASES.filter((b) => b !== assetBase)].filter(Boolean).map((b) => `${b}rarity/${name}.png`);
@@ -685,16 +1177,15 @@
     img.src = tries[0];
     return img;
   }
-  function tile(p2, parts = null) {
-    const names = (parts || []).filter((x) => x !== p2 && x && x.name).map((x) => x.type === "Artifact" ? { name: String(x.name), underline: true } : String(x.name));
-    if (p2.picture && p2.type === "Artifact") return artPicTile(h, p2.picture);
-    if (p2.picture) return h("div", { class: "wz-gl-card wz-gl-pic" }, h("img", { src: p2.picture, alt: "" }));
-    if (p2.type === "Artifact") {
-      const colour = rarityColor(p2.rarity);
-      const icon = h("img", { class: "wz-gl-icon", src: p2.art || "", alt: "" });
-      icon.addEventListener("error", () => {
-        icon.style.visibility = "hidden";
-      }, { once: true });
+  function tile(p, parts = null) {
+    const names = (parts || []).filter((x) => x !== p && x && x.name).map((x) => x.type === "Artifact" ? { name: String(x.name), underline: true } : String(x.name));
+    if (p.picture && p.type === "Artifact") return artPicTile(h, p.picture);
+    if (p.picture) return h("div", { class: "wz-gl-card wz-gl-pic" }, pic({ src: p.picture, alt: "" }));
+    if (p.type === "Artifact") {
+      const colour = rarityColor(p.rarity);
+      const icon = pic({ class: "wz-gl-icon", src: p.art || "", alt: "" }, (n) => {
+        n.style.visibility = "hidden";
+      });
       return h(
         "div",
         { class: "wz-gl-artifact", style: { borderColor: colour } },
@@ -702,39 +1193,40 @@
           "div",
           { class: "wz-gl-arthead" },
           icon,
-          h("div", { class: "wz-gl-artname", style: { color: colour } }, h("span", { text: p2.name || "(no name)" }))
+          h("div", { class: "wz-gl-artname", style: { color: colour } }, h("span", { text: p.name || "(no name)" }))
         ),
-        h("div", { class: "wz-gl-rarity", text: (p2.rarity || "").split("_").pop(), style: { color: colour } }),
-        h("div", { class: "wz-gl-arttext" }, h("div", { html: formatText(p2.desc, names) }))
+        h("div", { class: "wz-gl-rarity", text: (p.rarity || "").split("_").pop(), style: { color: colour } }),
+        h("div", { class: "wz-gl-arttext" }, h("div", { html: formatText(p.desc, names) }))
       );
     }
-    const kind = p2.type === "Enchantment" ? "enchant" : p2.type.toLowerCase();
-    const name = h("div", { class: "wz-gl-name" }, p2.type === "Spell" && isSwitchSoul(p2.soul) ? h("span", {}, h("b", { class: "wz-gl-switch", text: p2.name || "(no name)" })) : h("span", { text: p2.name || "(no name)", style: { color: p2.type === "Spell" ? soulColor(p2.soul) : "" } }));
-    const tribes = h("div", { class: "wz-gl-tribes" }, (p2.tribes || []).map((t, i) => h("img", { src: t.icon, title: t.name || "", alt: "", style: { right: i * 17 + "px" } })));
+    const kind = p.type === "Enchantment" ? "enchant" : p.type.toLowerCase();
+    const name = h("div", { class: "wz-gl-name" }, p.type === "Spell" && isSwitchSoul(p.soul) ? h("span", {}, h("b", { class: "wz-gl-switch", text: p.name || "(no name)" })) : h("span", { text: p.name || "(no name)", style: { color: p.type === "Spell" ? soulColor(p.soul) : "" } }));
+    const tribes = h("div", { class: "wz-gl-tribes" }, (p.tribes || []).map((t, i) => h("img", { src: t.icon, title: t.name || "", alt: "", style: { right: i * 17 + "px" } })));
     let rarity = null;
-    if (p2.type !== "Enchantment") {
-      if (p2.rarityIcon) {
-        rarity = h("img", { class: "wz-gl-rar", src: p2.rarityIcon, alt: "" });
+    if (p.type !== "Enchantment") {
+      if (p.rarityIcon) {
+        rarity = h("img", { class: "wz-gl-rar", src: p.rarityIcon, alt: "" });
         rarity.addEventListener("error", () => rarity.remove(), { once: true });
-      } else if (p2.rarity) rarity = rarityImage(p2.rarity);
+      } else if (p.rarity) rarity = rarityImage(p.rarity);
     }
     const framed = frameImages && kind !== "enchant";
     return h(
       "div",
       { class: `wz-gl-card t-${kind}${framed ? " framed" : ""}` },
       h("div", { class: "wz-gl-bg" }),
-      p2.art ? h("img", { class: "wz-gl-art", src: p2.art, alt: "" }) : null,
+      p.art ? pic({ class: "wz-gl-art", src: p.art, alt: "" }) : null,
       h("div", { class: "wz-gl-shade" }),
       h("div", { class: "wz-gl-frame", style: framed ? { backgroundImage: `url(${FRAME(kind)})` } : {} }),
       ["l1", "l2", "l3", "v1", "v2", "v3"].map((c) => h("i", { class: c })),
       name,
-      h("div", { class: "wz-gl-cost", text: p2.type === "Enchantment" ? "" : String(p2.cost ?? "") }),
+      h("div", { class: "wz-gl-cost", text: p.type === "Enchantment" ? "" : String(p.cost ?? "") }),
       tribes,
-      p2.type === "Monster" ? powerIcons(p2) : null,
-      h("div", { class: "wz-gl-text" }, h("div", { html: formatText(p2.desc, names) })),
-      p2.type === "Monster" ? h("div", { class: "wz-gl-atk", text: String(p2.atk ?? "") }) : null,
+      p.type === "Monster" ? powerIcons(p) : null,
+      themeSpot(p),
+      h("div", { class: "wz-gl-text" }, h("div", { html: formatText(p.desc, names) })),
+      p.type === "Monster" ? h("div", { class: "wz-gl-atk", text: String(p.atk ?? "") }) : null,
       rarity,
-      p2.type === "Monster" ? h("div", { class: "wz-gl-hp", text: String(p2.hp ?? "") }) : null
+      p.type === "Monster" ? h("div", { class: "wz-gl-hp", text: String(p.hp ?? "") }) : null
     );
   }
   var FIT_STEPS = 12;
@@ -771,7 +1263,7 @@
   }
   function whenFontsReady() {
     if (fontsReady || !document.fonts) return Promise.resolve();
-    return Promise.all([document.fonts.load('12px "DTM-Mono"'), document.fonts.load('12px "WZ DTM Mono"')].map((p2) => p2.catch(() => null))).then(() => document.fonts.ready).then(() => {
+    return Promise.all([document.fonts.load('12px "DTM-Mono"'), document.fonts.load('12px "WZ DTM Mono"')].map((p) => p.catch(() => null))).then(() => document.fonts.ready).then(() => {
       fontsReady = true;
       fitCache.clear();
     });
@@ -818,12 +1310,12 @@
       if (art && r.art) art.style.fontSize = r.art + "px";
     }
   }
-  function shrinkBox(el, start, min) {
+  function shrinkBox(el2, start, min) {
     let size = start;
-    el.style.fontSize = size + "px";
-    while (size > min && el.scrollHeight > el.clientHeight + 1) {
+    el2.style.fontSize = size + "px";
+    while (size > min && el2.scrollHeight > el2.clientHeight + 1) {
       size -= 0.5;
-      el.style.fontSize = size + "px";
+      el2.style.fontSize = size + "px";
     }
     return size;
   }
@@ -861,6 +1353,11 @@
 .wz-gl-cost { left: 128px; top: 9px; width: 40px; height: 24px; line-height: 24px; font-size: 20px; color: #00d0ff; z-index: 5; }
 .wz-gl-tribes { right: 12px; top: 106px; height: 16px; width: 80px; z-index: 6; }
 .wz-gl-tribes img { position: absolute; top: 0; max-width: 16px; max-height: 16px; }
+.wz-gl-theme { left: 8px; top: 36px; width: 160px; height: 90px; z-index: 5; cursor: pointer; }
+.wz-gl-theme span { position: absolute; left: 3px; bottom: 3px; width: 18px; height: 18px; border-radius: 9px; background: rgba(0, 0, 0, .7); color: #ffd84a; font: 13px/18px "Segoe UI", Arial, sans-serif; }
+.wz-gl-theme:hover span, .wz-gl-theme.on span { background: #ffd84a; color: #000; }
+.wz-gl-theme.on { box-shadow: inset 0 0 0 2px #ffd84a; }
+.shot .wz-gl-theme { display: none; }
 .wz-gl-powers { left: 164px; top: 40px; width: 0; height: 16px; z-index: 6; }
 .wz-gl-powers > span { position: absolute; top: 0; width: 16px; height: 16px; }
 .wz-gl-powers img { position: absolute; top: 0; right: 0; max-width: 16px; max-height: 16px; image-rendering: pixelated; }
@@ -886,7 +1383,7 @@
 .wz-gl-arttext { flex: 1 1 auto; min-height: 0; overflow: hidden; }
 `;
 
-  // ../../wizascript/packages/card-maker/gallery/feild.js
+  // ../wizascript/packages/card-maker/gallery/feild.js
   var isUuid = (v) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v || "");
   async function feildPart(e, ctx) {
     if (!e) return null;
@@ -911,37 +1408,37 @@
       imageType: "standard"
     };
   }
-  async function feildGroups({ el, groupIds, allIds }, ctx, looseName = "Not in a group") {
+  async function feildGroups({ el: el2, groupIds, allIds }, ctx, looseName = "Not in a group") {
     const groups = [];
     const seen = /* @__PURE__ */ new Set();
     for (const gid of groupIds) {
-      const g = el(gid);
+      const g = el2(gid);
       if (!g) continue;
       const parts = [];
       for (const cid of g.content || []) {
         seen.add(cid);
-        const p2 = await feildPart(el(cid), ctx);
-        if (p2) parts.push(p2);
+        const p = await feildPart(el2(cid), ctx);
+        if (p) parts.push(p);
       }
       groups.push({ name: g.name || "Group", parts });
     }
     const loose = [];
     for (const id of allIds) {
-      const e = el(id);
+      const e = el2(id);
       if (seen.has(id) || groupIds.includes(id) || !e || e.type === "group") continue;
-      const p2 = await feildPart(e, ctx);
-      if (p2) loose.push(p2);
+      const p = await feildPart(e, ctx);
+      if (p) loose.push(p);
     }
     if (loose.length) groups.push({ name: looseName, parts: loose });
     return groups;
   }
 
-  // ../../wizascript/packages/core/page-window.js
+  // ../wizascript/packages/core/page-window.js
   function getPageWindow() {
     return typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
   }
 
-  // ../../wizascript/packages/core/uc-report.js
+  // ../wizascript/packages/core/uc-report.js
   var TAG = "WZ";
   var VERSION = 1;
   var HEADER = `#${TAG}${VERSION} `;
@@ -991,7 +1488,7 @@
     return true;
   }
 
-  // ../../wizascript/packages/core/http.js
+  // ../wizascript/packages/core/http.js
   function gmRequest() {
     if (typeof GM_xmlhttpRequest === "function") return GM_xmlhttpRequest;
     if (typeof GM !== "undefined" && GM && typeof GM.xmlHttpRequest === "function") return GM.xmlHttpRequest.bind(GM);
@@ -1033,7 +1530,7 @@
     }).finally(() => clearTimeout(timer));
   }
 
-  // ../../wizascript/packages/core/account.js
+  // ../wizascript/packages/core/account.js
   var DEFAULT_WORKER = "https://wizascript-gallery.thewiza2341.workers.dev";
   var WORKER_HOSTS = ["wizascript-gallery.thewiza2341.workers.dev"];
   var SERVER_FILE = "https://raw.githubusercontent.com/theWiza2341/Wizascript/sounds/server.json";
@@ -1228,7 +1725,7 @@
     });
   }
 
-  // ../../wizascript/packages/card-maker/gallery/parts.js
+  // ../wizascript/packages/card-maker/gallery/parts.js
   var ART = { Monster: [160, 90], Spell: [160, 90], Enchantment: [160, 183], Artifact: [64, 64] };
   var ARTIFACT_MAX_W = 704;
   var UCE2 = "https://sernon158.github.io/uc-editor/";
@@ -1377,18 +1874,18 @@
     const r = extractPicture(await loadImg(dataUrl));
     const single = r.parts.length === 1;
     const out = [];
-    for (const p2 of r.parts) {
+    for (const p of r.parts) {
       let art = null;
-      if (p2.type !== "Artifact") {
-        const [aw, ah] = ART[p2.type];
-        const top2 = p2.type === "Enchantment" ? 54 : 36;
+      if (p.type !== "Artifact") {
+        const [aw, ah] = ART[p.type];
+        const top2 = p.type === "Enchantment" ? 54 : 36;
         const c = document.createElement("canvas");
         c.width = aw;
         c.height = ah;
-        c.getContext("2d").drawImage(await loadImg(p2.src), 8, top2, aw, ah, 0, 0, aw, ah);
+        c.getContext("2d").drawImage(await loadImg(p.src), 8, top2, aw, ah, 0, 0, aw, ah);
         art = c.toDataURL();
       }
-      out.push({ type: p2.type, name: single ? editorGroup : "", picture: p2.src, art, artFrom: p2.from, note: "picture only", source: "picture", from, editorGroup, group: null });
+      out.push({ type: p.type, name: single ? editorGroup : "", picture: p.src, art, artFrom: p.from, note: "picture only", source: "picture", from, editorGroup, group: null });
     }
     return out;
   }
@@ -1413,8 +1910,8 @@
     }
     const bg = [(bgKey >> 8 & 15) * 16 + 8, (bgKey >> 4 & 15) * 16 + 8, (bgKey & 15) * 16 + 8];
     const on = new Uint8Array(w * h2);
-    for (let p2 = 0, i = 0; p2 < on.length; p2++, i += 4) {
-      if (px[i + 3] >= 40 && Math.abs(px[i] - bg[0]) + Math.abs(px[i + 1] - bg[1]) + Math.abs(px[i + 2] - bg[2]) > 60) on[p2] = 1;
+    for (let p = 0, i = 0; p < on.length; p++, i += 4) {
+      if (px[i + 3] >= 40 && Math.abs(px[i] - bg[0]) + Math.abs(px[i + 1] - bg[1]) + Math.abs(px[i + 2] - bg[2]) > 60) on[p] = 1;
     }
     const rowHas = (y, x0, x1) => {
       for (let x = x0; x <= x1; x++) if (on[y * w + x]) return true;
@@ -1531,7 +2028,7 @@
     return { w, h: h2, bg: bg.join(","), parts: out };
   }
 
-  // ../../wizascript/packages/card-maker/gallery/draft.js
+  // ../wizascript/packages/card-maker/gallery/draft.js
   var KEY = "wizascript.cardMaker.gallery";
   var draft = null;
   var saveTimer = null;
@@ -1548,8 +2045,8 @@
     draft.uploads = draft.uploads || {};
     delete draft.posted;
     delete draft.votes;
-    draft.parts.forEach((p2) => {
-      p2.sel = false;
+    draft.parts.forEach((p) => {
+      p.sel = false;
     });
     return draft;
   }
@@ -1557,7 +2054,7 @@
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
       try {
-        const clean = { ...draft, parts: draft.parts.map(({ sel, ...p2 }) => p2) };
+        const clean = { ...draft, parts: draft.parts.map(({ sel, ...p }) => p) };
         GM_setValue(KEY, JSON.stringify(clean));
       } catch (e) {
         console.warn("[Card Gallery] Couldn't save the draft", e);
@@ -1571,10 +2068,10 @@
   function tidySets() {
     const d = getDraft();
     for (let i = d.groups.length - 1; i >= 0; i--) {
-      const members = d.parts.filter((p2) => p2.group === d.groups[i].id);
+      const members = d.parts.filter((p) => p.group === d.groups[i].id);
       if (members.length < 2) {
-        members.forEach((p2) => {
-          p2.group = null;
+        members.forEach((p) => {
+          p.group = null;
         });
         d.groups.splice(i, 1);
       }
@@ -1589,9 +2086,9 @@
     while (used.has(letter)) letter = String.fromCharCode(letter.charCodeAt(0) + 1);
     const set = { id: nextId(), letter, name };
     d.groups.push(set);
-    members.forEach((p2) => {
-      p2.group = set.id;
-      p2.sel = false;
+    members.forEach((p) => {
+      p.group = set.id;
+      p.sel = false;
     });
     tidySets();
     return set;
@@ -1600,10 +2097,10 @@
     const d = getDraft();
     const gone = /* @__PURE__ */ new Set();
     sent.forEach(({ id, kind, title, local }) => {
-      d.uploads[id] = { kind, title, postedAt: Date.now(), parts: local.parts.map(({ sel, group, id: _, ...p2 }) => p2) };
-      local.parts.forEach((p2) => gone.add(p2));
+      d.uploads[id] = { kind, title, postedAt: Date.now(), parts: local.parts.map(({ sel, group, theme, id: _, ...p }) => p) };
+      local.parts.forEach((p) => gone.add(p));
     });
-    d.parts = d.parts.filter((p2) => !gone.has(p2));
+    d.parts = d.parts.filter((p) => !gone.has(p));
     tidySets();
     saveDraft();
   }
@@ -1622,19 +2119,25 @@
   }
   function entries() {
     const d = getDraft();
-    const out = d.groups.map((g) => ({ key: "g" + g.id, kind: "set", label: g.letter, title: g.name, parts: d.parts.filter((p2) => p2.group === g.id) }));
-    d.parts.filter((p2) => !p2.group).forEach((p2) => out.push({ key: "p" + p2.id, kind: "single", title: p2.name, parts: [p2] }));
+    const out = d.groups.map((g) => ({ key: "g" + g.id, kind: "set", label: g.letter, title: g.name, parts: d.parts.filter((p) => p.group === g.id) }));
+    d.parts.filter((p) => !p.group).forEach((p) => out.push({ key: "p" + p.id, kind: "single", title: p.name, parts: [p] }));
     return out;
   }
 
-  // ../../wizascript/packages/card-maker/gallery/api.js
+  // ../wizascript/packages/card-maker/gallery/api.js
   var GALLERY_RAW = "https://raw.githubusercontent.com/theWiza2341/Wizascript/gallery/";
   var UPLOAD_MAX_ENTRIES = 10;
   var UPLOAD_MAX_PICTURES = 40;
   var UPLOAD_MAX_BYTES = 1.4 * 1024 * 1024;
+  var UPLOAD_MAX_THEMES = 1.1 * 1024 * 1024;
   var PICTURE_MAX_BYTES = 150 * 1024;
   var sendVotes = (votes) => authed("POST", "/v1/votes", { votes });
   var deleteOwnPost = (id) => authed("POST", "/v1/posts/delete", { id });
+  var themeAdd = (post, part, t) => authed("POST", "/v1/themes", { post, part, theme: { data: t.data, name: t.name } });
+  var themeDelete = (id) => authed("POST", "/v1/themes/delete", { id });
+  var reviewTheme = (key2, id) => admin("GET", `/v1/admin/theme?id=${encodeURIComponent(id)}`, key2);
+  var reviewThemeDecide = (key2, id, action, reason) => admin("POST", "/v1/admin/theme", key2, { id, action, reason: reason || "" });
+  var reviewThemeDown = (key2, post, part, reason) => admin("POST", "/v1/admin/theme", key2, { post, part, action: "remove", reason: reason || "" });
   var getTotals = () => call("GET", "/v1/totals");
   var getHealth = () => call("GET", "/v1/health");
   var admin = (method, path, key2, body) => call(method, path, { body, adminKey: key2 });
@@ -1658,8 +2161,8 @@
     const r = await request("GET", `${BOSS_REGISTRY}?t=${Math.floor(Date.now() / 6e4)}`);
     return r && Array.isArray(r.cards) ? r : { cards: [] };
   }
-  async function bossSig(p2) {
-    const text = JSON.stringify([p2.type, p2.name, p2.cost ?? null, p2.atk ?? null, p2.hp ?? null, p2.desc || "", p2.rarity || ""]);
+  async function bossSig(p) {
+    const text = JSON.stringify([p.type, p.name, p.cost ?? null, p.atk ?? null, p.hp ?? null, p.desc || "", p.rarity || ""]);
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 12);
   }
@@ -1679,12 +2182,12 @@
   var myNoteReply = (id, text) => authed("POST", "/v1/thread/reply", { id, text });
   var myNoteClose = (id) => authed("POST", "/v1/thread/close", { id });
   var NOTE_MAX = 500;
-  var artUrl = (p2) => typeof p2 === "string" && /^art\/[a-z0-9-]{1,40}\.png$/.test(p2) ? GALLERY_RAW + p2 : "";
-  var validId = (p2) => p2 && /^[0-9a-z]{3,8}$/.test(p2.id);
-  function withArt(p2) {
+  var artUrl = (p) => typeof p === "string" && /^art\/[a-z0-9-]{1,40}\.png$/.test(p) ? GALLERY_RAW + p : "";
+  var validId = (p) => p && /^[0-9a-z]{3,8}$/.test(p.id);
+  function withArt(p) {
     return {
-      ...p2,
-      parts: (p2.parts || []).map((c) => ({
+      ...p,
+      parts: (p.parts || []).map((c) => ({
         ...c,
         art: artUrl(c.art),
         picture: c.picture ? artUrl(c.picture) || void 0 : void 0,
@@ -1692,60 +2195,80 @@
       }))
     };
   }
+  var themesAt = 0;
+  var themesGot = null;
+  function getThemes() {
+    if (!themesGot || Date.now() - themesAt > 6e4) {
+      themesAt = Date.now();
+      themesGot = request("GET", `${THEMES_RAW}index.json?t=${Math.floor(Date.now() / 6e4)}`).then(readThemes, () => ({}));
+    }
+    return themesGot;
+  }
+  var withThemes = (themes) => (p) => ({ ...p, parts: p.parts.map(({ theme: _, ...c }, i) => themes[`${p.id}-${i}`] && canHaveTheme(c.type, c.rarity) ? { ...c, theme: themes[`${p.id}-${i}`] } : c) });
   async function getIndex() {
-    const idx = await request("GET", `${GALLERY_RAW}index.json?t=${Math.floor(Date.now() / 6e4)}`);
-    return (idx && Array.isArray(idx.posts) ? idx.posts : []).filter(validId).map(withArt);
+    const [idx, themes] = await Promise.all([request("GET", `${GALLERY_RAW}index.json?t=${Math.floor(Date.now() / 6e4)}`), getThemes()]);
+    return (idx && Array.isArray(idx.posts) ? idx.posts : []).filter(validId).map(withArt).map(withThemes(themes));
   }
   async function getContestsFile() {
-    const f = await request("GET", `${GALLERY_RAW}contests.json?t=${Math.floor(Date.now() / 6e4)}`);
+    const [f, themes] = await Promise.all([request("GET", `${GALLERY_RAW}contests.json?t=${Math.floor(Date.now() / 6e4)}`), getThemes()]);
     return (f && Array.isArray(f.contests) ? f.contests : []).filter((c) => c && /^c[0-9a-z]{1,8}$/.test(c.id)).map((c) => ({
       ...c,
-      entries: (Array.isArray(c.entries) ? c.entries : []).filter(validId).map(withArt)
+      entries: (Array.isArray(c.entries) ? c.entries : []).filter(validId).map(withArt).map(withThemes(themes))
     }));
   }
   var dataBytes = (s) => typeof s === "string" && s.startsWith("data:") ? Math.floor((s.length - s.indexOf(",") - 1) * 3 / 4) : 0;
-  function toUploadPart(p2) {
-    const out = { type: p2.type, name: p2.name, desc: p2.desc || "" };
+  function toUploadPart(p) {
+    const out = { type: p.type, name: p.name, desc: p.desc || "" };
     ["cost", "atk", "hp"].forEach((k) => {
-      if (Number.isInteger(p2[k])) out[k] = p2[k];
+      if (Number.isInteger(p[k])) out[k] = p[k];
     });
-    if (p2.rarity) out.rarity = p2.rarity;
-    if (p2.soul) out.soul = p2.soul;
-    if (p2.picture) out.picture = p2.picture;
-    else if (p2.art) out.art = p2.art;
-    const tribes = (p2.tribes || []).filter((t) => t && typeof t.icon === "string" && t.icon.startsWith("data:image/png"));
+    if (p.rarity) out.rarity = p.rarity;
+    if (p.soul) out.soul = p.soul;
+    if (p.picture) out.picture = p.picture;
+    else if (p.art) out.art = p.art;
+    const tribes = (p.tribes || []).filter((t) => t && typeof t.icon === "string" && t.icon.startsWith("data:image/png"));
     if (tribes.length) out.tribes = tribes.map((t) => ({ name: t.name || "", icon: t.icon }));
+    if (canHaveTheme(p.type, p.rarity) && isTheme(p.theme)) out.theme = { data: p.theme.data, name: p.theme.name };
     return out;
   }
   var pictures = (u) => [u.art, u.picture, ...(u.tribes || []).map((t) => t.icon)].filter(Boolean);
   function uploadProblems(entries2) {
     const out = [];
-    entries2.forEach((e) => e.parts.forEach((p2) => {
-      const u = toUploadPart(p2);
-      pictures(u).forEach((pic) => {
-        if (!/^data:image\/png;base64,/.test(pic)) out.push(`${p2.name || "A card"}: its art isn't a PNG.`);
-        else if (dataBytes(pic) > PICTURE_MAX_BYTES) out.push(`${p2.name || "A card"}: its art is too big (over 150 KB).`);
+    entries2.forEach((e) => e.parts.forEach((p) => {
+      const u = toUploadPart(p);
+      pictures(u).forEach((pic2) => {
+        if (!/^data:image\/png;base64,/.test(pic2)) out.push(`${p.name || "A card"}: its art isn't a PNG.`);
+        else if (dataBytes(pic2) > PICTURE_MAX_BYTES) out.push(`${p.name || "A card"}: its art is too big (over 150 KB).`);
       });
-      if (!u.art && !u.picture && p2.type !== "Enchantment") out.push(`${p2.name || "A card"}: no art.`);
+      if (!u.art && !u.picture && p.type !== "Enchantment") out.push(`${p.name || "A card"}: no art.`);
     }));
+    entries2.forEach((e) => {
+      if (e.parts.reduce((n, p) => {
+        const u = toUploadPart(p);
+        return n + (u.theme ? dataBytes(u.theme.data) : 0);
+      }, 0) > UPLOAD_MAX_THEMES) out.push(`${e.title || "A set"}: its themes are too big together. Add some after it's uploaded (\u266A under it in Browse).`);
+    });
     return [...new Set(out)];
   }
   function splitUploads(entries2) {
     const batches2 = [];
-    let cur = [], pics2 = 0, bytes2 = 0;
+    let cur = [], pics2 = 0, bytes2 = 0, sounds = 0;
     for (const e of entries2) {
       const parts = e.parts.map(toUploadPart);
       const ePics = parts.reduce((n, u) => n + pictures(u).length, 0);
       const eBytes = parts.reduce((n, u) => n + pictures(u).reduce((m, s) => m + dataBytes(s), 0), 0);
-      if (cur.length && (cur.length >= UPLOAD_MAX_ENTRIES || pics2 + ePics > UPLOAD_MAX_PICTURES || bytes2 + eBytes > UPLOAD_MAX_BYTES)) {
+      const eSounds = parts.reduce((n, u) => n + (u.theme ? dataBytes(u.theme.data) : 0), 0);
+      if (cur.length && (cur.length >= UPLOAD_MAX_ENTRIES || pics2 + ePics > UPLOAD_MAX_PICTURES || bytes2 + eBytes > UPLOAD_MAX_BYTES || sounds + eSounds > UPLOAD_MAX_THEMES)) {
         batches2.push(cur);
         cur = [];
         pics2 = 0;
         bytes2 = 0;
+        sounds = 0;
       }
       cur.push({ kind: e.kind, title: e.title || "", parts, local: e });
       pics2 += ePics;
       bytes2 += eBytes;
+      sounds += eSounds;
     }
     if (cur.length) batches2.push(cur);
     return batches2;
@@ -1762,7 +2285,7 @@
         e.extra = { ...e.extra || {}, sent };
         throw e;
       }
-      res.posts.forEach((p2, k) => sent.push({ ...p2, local: batches2[i][k].local }));
+      res.posts.forEach((p, k) => sent.push({ ...p, local: batches2[i][k].local }));
     }
     if (onProgress) onProgress(batches2.length, batches2.length);
     return sent;
@@ -1853,7 +2376,7 @@
     }, fallback);
   }
 
-  // ../../wizascript/packages/card-maker/gallery/notes.js
+  // ../wizascript/packages/card-maker/gallery/notes.js
   var NOTES_CSS = `
 .wz-nt-list { display: flex; flex-direction: column; gap: 6px; }
 .wz-nt-row { display: flex; align-items: center; gap: 8px; text-align: left; background: #111; border: 1px solid #444; border-radius: 3px; color: #ddd; padding: 8px 10px; font: 13px Arial, sans-serif; cursor: pointer; }
@@ -2185,7 +2708,7 @@
   }
   var alertText = (fresh) => fresh.length === 1 ? `New message on "${fresh[0].title}"` : `New messages on ${fresh.length} of your posts`;
 
-  // ../../wizascript/packages/card-maker/gallery/share.js
+  // ../wizascript/packages/card-maker/gallery/share.js
   var SHARE_BASE = "https://thewiza2341.github.io/Wizascript/s/";
   var SHARE_RAW = "https://raw.githubusercontent.com/theWiza2341/Wizascript/gallery-share/";
   var ID_RE = /^[0-9a-z]{3,8}$/;
@@ -2292,24 +2815,24 @@
     addEventListener("blur", closeMenu);
     addEventListener("scroll", closeMenu, true);
   }
-  function attachShare(el, e, n) {
-    if (!e || e.status !== "approved" || e.sample || !ID_RE.test(e.id || "")) return el;
-    el.addEventListener("contextmenu", (ev) => {
+  function attachShare(el2, e, n) {
+    if (!e || e.status !== "approved" || e.sample || !ID_RE.test(e.id || "")) return el2;
+    el2.addEventListener("contextmenu", (ev) => {
       ev.preventDefault();
       const multi = (e.parts || []).length > 1;
       const items = [{ label: "Share card", spec: shareSpec(e, n) }];
       if (multi) items.push({ label: e.kind === "set" ? "Share set" : "Share post", spec: shareSpec(e) });
       showMenu(ev.clientX, ev.clientY, items);
     });
-    return el;
+    return el2;
   }
   async function postView(spec, opts = {}) {
     addStyle();
     const root = h("div", { class: "wz-pv" });
-    const p2 = parseSpec(spec);
+    const p = parseSpec(spec);
     const posts = opts.posts || await getIndex().catch(() => []);
-    const post = p2 && posts.find((x) => x.id === p2.id);
-    const parts = post ? p2.n === null ? post.parts : post.parts.filter((_, i) => i === p2.n) : [];
+    const post = p && posts.find((x) => x.id === p.id);
+    const parts = post ? p.n === null ? post.parts : post.parts.filter((_, i) => i === p.n) : [];
     if (!post || !parts.length) {
       root.append(h("div", { class: "wz-pv-missing", text: "* This post isn't in the gallery (any more)." }), opts.foot || null);
       root.dataset.wzReady = "missing";
@@ -2321,7 +2844,7 @@
     const shot = h(
       "div",
       { class: "wz-pv-shot" },
-      one && p2.n === null ? null : h("div", { class: "wz-pv-title", text: title }),
+      one && p.n === null ? null : h("div", { class: "wz-pv-title", text: title }),
       h("div", { class: "wz-pv-row" }, parts.map((c) => tile(c, post.parts))),
       h("div", { class: "wz-pv-by", text: `by ${post.author || "?"} \xB7 Wizascript Card Gallery` })
     );
@@ -2346,7 +2869,7 @@
     return root;
   }
 
-  // ../../wizascript/packages/card-maker/gallery/browse.js
+  // ../wizascript/packages/card-maker/gallery/browse.js
   function scrollMode() {
     try {
       return window.matchMedia("(max-width: 700px), (pointer: coarse)").matches;
@@ -2421,35 +2944,35 @@
   function allEntries({ approved, own, totals, baseVotes, current: current2, account }) {
     const now = Date.now();
     const days = (t) => Math.max(0, Math.floor((now - (t || now)) / 864e5));
-    const server2 = approved.map((p2) => {
-      const t = totals[p2.id] || [0, 0];
-      const vote = current2[p2.id] || 0;
+    const server2 = approved.map((p) => {
+      const t = totals[p.id] || [0, 0];
+      const vote = current2[p.id] || 0;
       return {
-        key: p2.id,
-        id: p2.id,
-        kind: p2.kind,
-        title: p2.title,
-        parts: p2.parts,
-        author: p2.author,
+        key: p.id,
+        id: p.id,
+        kind: p.kind,
+        title: p.title,
+        parts: p.parts,
+        author: p.author,
         status: "approved",
-        ...p2.contest ? { contest: p2.contest } : {},
-        mine: !!account && p2.author === account,
-        days: days(p2.approvedAt || p2.postedAt),
+        ...p.contest ? { contest: p.contest } : {},
+        mine: !!account && p.author === account,
+        days: days(p.approvedAt || p.postedAt),
         vote,
-        score: t[0] - t[1] - (baseVotes[p2.id] || 0) + vote
+        score: t[0] - t[1] - (baseVotes[p.id] || 0) + vote
       };
     });
-    const waiting = own.map((p2) => ({
-      key: p2.id,
-      id: p2.id,
-      kind: p2.kind,
-      title: p2.title,
-      parts: p2.parts,
+    const waiting = own.map((p) => ({
+      key: p.id,
+      id: p.id,
+      kind: p.kind,
+      title: p.title,
+      parts: p.parts,
       author: account,
-      status: p2.status,
-      reason: p2.reason,
+      status: p.status,
+      reason: p.reason,
       mine: true,
-      days: days(p2.postedAt),
+      days: days(p.postedAt),
       vote: 0,
       score: 0
     }));
@@ -2481,7 +3004,7 @@
       ctx.onRefresh ? h("button", { type: "button", class: "wz-gl-refresh", title: "Load the latest posts and votes", text: "\u21BB", onclick: () => ctx.onRefresh() }) : null,
       pagerEl
     );
-    const el = h("div", { class: "wz-gl-browse" }, h("div", { class: "wz-gl-listbar" }, segBar(ctx, dir), filterButtons(ctx)), area, foot);
+    const el2 = h("div", { class: "wz-gl-browse" }, h("div", { class: "wz-gl-listbar" }, segBar(ctx, dir), filterButtons(ctx)), area, foot);
     const items = list.map((e, i) => item(ctx, e, i + 1, state2.list));
     let pages = [[]];
     let animate = dir;
@@ -2565,7 +3088,7 @@
       if (now < wheelLock || Math.abs(e.deltaY) < 4) return;
       if (turn(e.deltaY > 0 ? 1 : -1)) wheelLock = now + 280;
     }, { passive: false });
-    return { el, layout };
+    return { el: el2, layout };
   }
   function filterButtons(ctx) {
     const { state: state2 } = ctx;
@@ -2639,7 +3162,7 @@
       "div",
       { class: `wz-gl-item${isSet ? " set" : ""}`, "data-key": e.key },
       isSet ? h("div", { class: "wz-gl-sethead" }, h("div", { class: "wz-gl-setname", text: e.title || "(no name)", title: e.title || "" }), tag) : null,
-      h("div", { class: "wz-gl-row" }, e.parts.map((p2, i) => attachShare(ctx.hoverable(h("div", { class: "wz-gl-zoom" }, tile(p2, e.parts)), p2, e), e, i))),
+      h("div", { class: "wz-gl-row" }, e.parts.map((p, i) => attachShare(ctx.hoverable(h("div", { class: "wz-gl-zoom" }, tile(p, e.parts)), p, e), e, i))),
       h(
         "div",
         { class: "wz-gl-votes" },
@@ -2652,6 +3175,7 @@
         ] : null,
         ctx.onRemove && e.status === "approved" ? removeButton(ctx, e) : null,
         noteButton(ctx, e),
+        ctx.themeButton ? ctx.themeButton(e) : null,
         ctx.onDelete && e.mine ? ownButton(ctx, e) : null
       )
     );
@@ -2761,7 +3285,7 @@
     return { area, pager, layout };
   }
 
-  // ../../wizascript/packages/card-maker/gallery/contest.js
+  // ../wizascript/packages/card-maker/gallery/contest.js
   var DT2 = `"DTM-Mono", "DTM Mono", "WZ DTM Mono", monospace`;
   var PLACES = ["1st", "2nd", "3rd"];
   var CONTEST_CSS = `
@@ -2896,7 +3420,7 @@
       return s && s.contest.id === c.id ? s : null;
     }
     function ownEntries(c) {
-      return ctx.acct.posts.filter((p2) => p2.contest === c.id && ctx.draft.uploads[p2.id]).map((p2) => ({ ...ctx.draft.uploads[p2.id], id: p2.id, status: p2.status, reason: p2.reason, author: ctx.acct.account, postedAt: p2.postedAt }));
+      return ctx.acct.posts.filter((p) => p.contest === c.id && ctx.draft.uploads[p.id]).map((p) => ({ ...ctx.draft.uploads[p.id], id: p.id, status: p.status, reason: p.reason, author: ctx.acct.account, postedAt: p.postedAt }));
     }
     function ranked(f) {
       const res = f.results || { order: [], scores: {} };
@@ -2914,7 +3438,7 @@
         "div",
         { class: `wz-gl-item${isSet ? " set" : ""}${cls ? " " + cls : ""}`, "data-key": e.id, style: style2 },
         isSet ? h("div", { class: "wz-gl-sethead" }, h("div", { class: "wz-gl-setname", text: e.title || "(no name)", title: e.title || "" })) : null,
-        h("div", { class: "wz-gl-row" }, e.parts.map((p2) => ctx.hoverable(h("div", { class: "wz-gl-zoom" }, tile(p2, e.parts)), p2, info))),
+        h("div", { class: "wz-gl-row" }, e.parts.map((p) => ctx.hoverable(h("div", { class: "wz-gl-zoom" }, tile(p, e.parts)), p, info))),
         place || below ? h("div", { class: "wz-gl-votes" }, place || null, below || null) : null
       );
     }
@@ -3208,7 +3732,7 @@
                 js.top = js.top.slice(0, 3);
               }
               ctx.render();
-            } }, h("option", { value: "0", text: "place: by score", selected: at < 0 }), PLACES.map((p2, i) => h("option", { value: String(i + 1), text: p2, selected: at === i }))));
+            } }, h("option", { value: "0", text: "place: by score", selected: at < 0 }), PLACES.map((p, i) => h("option", { value: String(i + 1), text: p, selected: at === i }))));
           }
         }
         return parts;
@@ -3320,7 +3844,7 @@
     return { state: cs, refresh, active, shownActive, slots, view, layout, judgingView, manageView, loadJudging, unscored, judgeContestId };
   }
 
-  // ../../wizascript/packages/card-maker/gallery/keybox.js
+  // ../wizascript/packages/card-maker/gallery/keybox.js
   var REVIEW_KEY = "wizascript.cardMaker.galleryReview";
   var REVIEW_WHO = "wizascript.cardMaker.galleryReviewWho";
   var ROLE_NAMES = { owner: "owner", reviewer: "reviewer", judge: "judge" };
@@ -3598,7 +4122,7 @@
 .wz-dev-carry { display: block; margin: 0 0 10px; font-size: 13px; cursor: pointer; }
 `;
 
-  // ../../wizascript/packages/card-maker/gallery/boss-pool.js
+  // ../wizascript/packages/card-maker/gallery/boss-pool.js
   var BOSS_POOL_CSS = `
 .wz-gl-boss-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 4px 0 8px; }
 .wz-gl-boss-bar input[type=text] { width: 180px; }
@@ -3615,7 +4139,7 @@
 .wz-gl-boss-row .b.new { background: #333; color: #ccc; }
 `;
   var TYPES = ["Monster", "Spell", "Artifact", "Enchantment"];
-  var USABLE = (p2) => TYPES.includes(p2.type) && (!!p2.art || p2.type === "Enchantment");
+  var USABLE = (p) => TYPES.includes(p.type) && (!!p.art || p.type === "Enchantment");
   var key = (post, n) => `${post}:${n}`;
   function createBossPool(ctx) {
     const st = { tags: null, loading: false, error: "", filter: "", show: "all", busy: {}, built: null, sigs: {} };
@@ -3659,7 +4183,7 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 5e3);
-        ctx.say(`Downloaded the list (${(r.posts || []).reduce((n, p2) => n + (p2.tagged || []).length, 0)} cards).`);
+        ctx.say(`Downloaded the list (${(r.posts || []).reduce((n, p) => n + (p.tagged || []).length, 0)} cards).`);
       } catch (e) {
         ctx.say(`Couldn't download it: ${ctx.errText(e)}`);
       }
@@ -3670,10 +4194,10 @@
       sigging = true;
       let added = 0;
       for (const post of ctx.approved()) {
-        for (const [n, p2] of (post.parts || []).entries()) {
+        for (const [n, p] of (post.parts || []).entries()) {
           const k = key(post.id, n);
-          if (TYPES.includes(p2.type) && !(k in st.sigs)) {
-            st.sigs[k] = await bossSig(p2);
+          if (TYPES.includes(p.type) && !(k in st.sigs)) {
+            st.sigs[k] = await bossSig(p);
             added++;
           }
         }
@@ -3692,8 +4216,8 @@
       const rows = [];
       let total = 0;
       for (const post of ctx.approved()) {
-        (post.parts || []).forEach((p2, n) => {
-          if (!TYPES.includes(p2.type)) return;
+        (post.parts || []).forEach((p, n) => {
+          if (!TYPES.includes(p.type)) return;
           total++;
           const on = st.tags.has(key(post.id, n));
           if (st.show === "tagged" && !on) return;
@@ -3703,20 +4227,20 @@
           if (!(k in st.sigs)) fillSigs();
           const state2 = !was ? "new" : !(k in st.sigs) ? "new" : was === st.sigs[k] ? "built" : "changed";
           if (st.show === "todo" && !(on && state2 !== "built")) return;
-          const hay = `${p2.name} ${post.author} ${p2.desc || ""}`.toLowerCase();
-          const usable = USABLE(p2);
-          const stats = p2.type === "Monster" ? `${p2.cost ?? "?"}G ${p2.atk ?? "?"}/${p2.hp ?? "?"}` : p2.type === "Spell" ? `${p2.cost ?? "?"}G spell` : p2.type.toLowerCase();
-          const rar = String(p2.rarity || "").replace(/^[A-Z]+_/, "");
+          const hay = `${p.name} ${post.author} ${p.desc || ""}`.toLowerCase();
+          const usable = USABLE(p);
+          const stats = p.type === "Monster" ? `${p.cost ?? "?"}G ${p.atk ?? "?"}/${p.hp ?? "?"}` : p.type === "Spell" ? `${p.cost ?? "?"}G spell` : p.type.toLowerCase();
+          const rar = String(p.rarity || "").replace(/^[A-Z]+_/, "");
           rows.push(h(
             "label",
             { class: `wz-gl-boss-row${on ? " on" : ""}${usable ? "" : " off"}`, "data-hay": hay, style: q && !hay.includes(q) ? { display: "none" } : null, title: usable ? "" : "Picture-only upload: it has no card data to build from." },
             h("input", { type: "checkbox", checked: on, disabled: !usable || !!st.busy[key(post.id, n)], onchange: (e) => toggle(post, n, e.target.checked) }),
-            usable && p2.art ? h("img", { src: p2.art, alt: "", loading: "lazy" }) : h("span", { style: { width: "36px", flex: "none" } }),
+            usable && p.art ? h("img", { src: p.art, alt: "", loading: "lazy" }) : h("span", { style: { width: "36px", flex: "none" } }),
             h(
               "div",
               { class: "t" },
-              h("div", {}, h("b", { text: p2.name }), h("span", { class: "dim", text: ` \xB7 ${stats} \xB7 ${rar || "?"} \xB7 by ${post.author}` })),
-              h("div", { class: "d", text: p2.desc || "" })
+              h("div", {}, h("b", { text: p.name }), h("span", { class: "dim", text: ` \xB7 ${stats} \xB7 ${rar || "?"} \xB7 by ${post.author}` })),
+              h("div", { class: "d", text: p.desc || "" })
             ),
             h("span", { class: `b ${state2}`, text: state2 === "built" ? "built" : state2 === "changed" ? "changed" : "not built", title: state2 === "built" ? "Already a working card." : state2 === "changed" ? "Built before, but the card has changed since: it gets built again." : "Not built yet." })
           ));
@@ -3754,7 +4278,220 @@
     return { view, load: load2 };
   }
 
-  // ../../wizascript/packages/card-maker/gallery/edit-posts.js
+  // ../wizascript/packages/card-maker/gallery/themes.js
+  var themeable = (c) => !!c && canHaveTheme(c.type, c.rarity);
+  var THEMES_CSS = `
+.wz-gl-throw { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.wz-gl-throw .nm { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wz-gl-part .wz-gl-throw { gap: 3px; margin: 2px 0; font-size: 11px; }
+.wz-gl-part .wz-gl-throw .nm { flex: 1 1 40px; min-width: 0; }
+.wz-gl-part .wz-gl-throw .wz-cm-btn { height: 20px; font-size: 11px; padding: 0 5px; line-height: 16px; }
+.wz-gl-thlist { display: flex; flex-direction: column; gap: 12px; }
+.wz-gl-thone { display: flex; gap: 14px; align-items: flex-start; border: 1px solid #444; background: #111; padding: 10px; }
+.wz-gl-thone .wz-gl-zoom { flex: none; margin: 0; cursor: default; }
+.wz-gl-thone .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.wz-gl-thone .info input { max-width: 460px; width: 100%; }
+.wz-gl-thback { position: fixed; inset: 0; z-index: 2147481000; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; }
+.wz-gl-thbox { width: min(560px, 94vw); max-height: 88vh; overflow: auto; background: #0d0d0d; color: #fff; border: 2px solid #fff; padding: 14px 16px; font: 13px/1.45 Arial, sans-serif; text-align: left; }
+.wz-gl-thbox .card { border-top: 1px solid #333; padding: 9px 0; }
+.wz-gl-thbox .bad { color: #ffb4b4; }
+.wz-gl-thbox .wait { color: #ffd84a; }
+@media (max-width: 700px) { .wz-gl-thone { flex-direction: column; } }
+`;
+  function playButton(key2, load2, { cls } = {}) {
+    const b = button("\u25B6", async () => {
+      if (b.textContent === "\u25A0") {
+        stopTheme();
+        return;
+      }
+      b.disabled = true;
+      try {
+        const t = await load2();
+        if (t) b.textContent = playTheme(t, key2, () => {
+          b.textContent = "\u25B6";
+        }) ? "\u25A0" : "\u25B6";
+      } finally {
+        b.disabled = false;
+      }
+    }, { title: "Play the theme", cls });
+    return b;
+  }
+  function createThemes(ctx) {
+    let list = [];
+    const got = {}, busy = {}, reasons = {};
+    function draftRow(p, changed4) {
+      if (!themeable(p)) {
+        return null;
+      }
+      const pick = async () => {
+        const t = await pickTheme();
+        if (t) {
+          p.theme = t;
+          changed4();
+        }
+      };
+      if (!isTheme(p.theme)) return h("div", { class: "wz-gl-throw" }, button("\u266A Add theme", pick, { title: `A sound for when it's played, up to ${THEME_SECONDS} seconds (optional)` }));
+      return h(
+        "div",
+        { class: "wz-gl-throw" },
+        playButton("draft" + p.id, () => p.theme),
+        h("span", { class: "nm", text: `\u266A ${p.theme.name}`, title: `${p.theme.name} (${p.theme.seconds} s)` }),
+        button("\u2715", () => {
+          stopTheme();
+          delete p.theme;
+          changed4();
+        }, { title: "Take the theme off" })
+      );
+    }
+    const mine = (post, part) => (ctx.acct.themes || []).filter((t) => t.post === post && t.part === part);
+    const canEdit = (e) => e.mine && !e.contest && (e.status === "approved" || e.status === "pending") && e.parts.some(themeable);
+    function ownButton2(e) {
+      if (!ctx.acct.themes || !canEdit(e)) return null;
+      const waiting = e.parts.some((_, i) => mine(e.id, i).some((t) => t.status === "pending"));
+      return h("button", { type: "button", class: `wz-nt-btn wz-gl-thown${waiting ? " unread" : ""}`, text: "\u266A", title: waiting ? "Your theme is waiting for approval" : "Add or change a theme", onclick: () => ownBox(e) });
+    }
+    function ownBox(e) {
+      const box = h("div", { class: "wz-gl-thbox", role: "dialog", "aria-label": "Card themes" });
+      const back = h("div", { class: "wz-gl-thback", onclick: (ev) => {
+        if (ev.target === back) close();
+      } }, box);
+      const close = () => {
+        stopTheme();
+        back.remove();
+      };
+      let working = "", problem = "";
+      const run = async (text, f) => {
+        working = text;
+        problem = "";
+        draw2();
+        try {
+          const r = await f();
+          if (r && r.themes) ctx.acct.themes = r.themes;
+          ctx.render();
+        } catch (err) {
+          problem = ctx.errText(err);
+        }
+        working = "";
+        draw2();
+      };
+      const add = async (i) => {
+        const t = await pickTheme();
+        if (t) run("Sending\u2026", () => themeAdd(e.id, i, t));
+      };
+      function card(c, i) {
+        const all = mine(e.id, i), live = all.find((t) => t.status === "approved"), wait = all.find((t) => t.status === "pending"), no = !wait && all.find((t) => t.status === "rejected");
+        const drop = (t, label, title) => button(label, () => run("Removing\u2026", () => themeDelete(t.id)), { title });
+        return h(
+          "div",
+          { class: "card" },
+          h("b", { text: c.name }),
+          live ? h("div", { class: "wz-gl-throw" }, c.theme ? playButton("own" + live.id, () => c.theme) : null, h("span", { class: "nm", text: `\u266A ${live.name}` }), drop(live, "Remove", "Take it off for everyone")) : null,
+          wait ? h("div", { class: "wz-gl-throw" }, h("span", { class: "nm wait", text: `\u266A ${wait.name}: waiting for approval` }), drop(wait, "Cancel", "Take it back before it's reviewed")) : null,
+          no ? h("div", { class: "wz-gl-throw" }, h("span", { class: "bad", text: `\u266A ${no.name}: not approved${no.reason ? ` (${no.reason})` : ""}` }), drop(no, "\u2715", "Clear this")) : null,
+          h("div", { class: "wz-gl-throw" }, button(live || wait ? "Send another\u2026" : "\u266A Add theme\u2026", () => add(i), { primary: !live && !wait }))
+        );
+      }
+      function draw2() {
+        box.replaceChildren(...[
+          h("div", { class: "wz-gl-bar" }, h("b", { text: `Themes: ${e.title || e.parts[0].name}` }), h("span", { class: "wz-gl-grow" }), button("Close", close)),
+          h("p", { class: "wz-gl-note", text: `A sound for when the card is played, up to ${THEME_SECONDS} seconds. Legendary and DT monsters only. Everyone hears it once it's approved.` }),
+          problem ? h("div", { class: "wz-gl-issues", text: problem }) : null,
+          working ? h("div", { class: "wz-gl-note", text: working }) : null,
+          ...e.parts.map((c, i) => themeable(c) ? card(c, i) : null)
+        ].filter(Boolean));
+        if (working) box.querySelectorAll("button").forEach((b) => {
+          b.disabled = true;
+        });
+      }
+      for (const ev of ["keydown", "keyup", "keypress"]) back.addEventListener(ev, (x) => {
+        if (ev === "keydown" && x.key === "Escape") close();
+        x.stopPropagation();
+      });
+      draw2();
+      document.body.appendChild(back);
+      box.querySelector("button").focus();
+    }
+    const listen = async (t) => {
+      try {
+        return got[t.id] || (got[t.id] = await reviewTheme(ctx.adminKey(), t.id));
+      } catch (e) {
+        ctx.say(`Couldn't load that theme: ${ctx.errText(e)}`);
+        return null;
+      }
+    };
+    async function act(t, action) {
+      busy[t.id] = true;
+      ctx.render();
+      try {
+        const r = await reviewThemeDecide(ctx.adminKey(), t.id, action, reasons[t.id]);
+        stopTheme();
+        list = list.filter((x) => x.id !== t.id);
+        delete got[t.id];
+        ctx.say(action === "reject" ? `Refused the theme "${t.name}".` : r.published === true ? `Approved the theme "${t.name}". Everyone hears it within a few minutes.` : r.published === false ? `Approved "${t.name}". GitHub didn't answer, so it's published within half an hour.` : `Approved "${t.name}". It goes public once its card is approved.`);
+        ctx.changed();
+      } catch (e) {
+        ctx.say(`Couldn't do that: ${ctx.errText(e)}`);
+      }
+      delete busy[t.id];
+      ctx.render();
+    }
+    function controls(t) {
+      const yes = button("Approve theme", () => act(t, "approve"), { primary: true, title: "Publish this sound (its card is decided apart from it)" }), no = button("Refuse theme", () => act(t, "reject"), { title: "Never published; the card isn't affected" });
+      yes.disabled = no.disabled = !!busy[t.id];
+      return h("div", { class: "wz-gl-throw", "data-theme-id": t.id }, playButton("rev" + t.id, () => listen(t)), h("span", { class: "nm", text: `\u266A ${t.name}`, title: t.name }), h("span", { class: "dim", text: `${t.seconds} s` }), ctx.isOwner() ? [yes, no] : h("span", { class: "dim", text: "(the owner decides themes)" }));
+    }
+    function uploadRows(postId, post) {
+      const rows = list.filter((t) => t.post === postId);
+      return rows.length ? h("div", { class: "wz-gl-thlist", style: { gap: "4px", margin: "4px 0" } }, rows.map((t) => h("div", { class: "wz-gl-throw" }, post && post.parts.length > 1 ? h("b", { text: (post.parts[t.part] || {}).name || "" }) : null, controls(t)))) : null;
+    }
+    async function takeDown({ post, part, card }) {
+      try {
+        stopTheme();
+        await reviewThemeDown(ctx.adminKey(), post.id, part);
+        delete card.theme;
+        ctx.say(`Took down the theme of "${card.name}". It's gone for everyone within a few minutes.`);
+      } catch (e) {
+        ctx.say(`Couldn't do that: ${ctx.errText(e)}`);
+      }
+      ctx.render();
+    }
+    function liveList(posts) {
+      const live = posts.flatMap((post) => post.parts.map((card, part) => ({ post, part, card }))).filter((x) => x.card.theme);
+      return live.length ? h("div", { style: { marginTop: "16px" } }, h("b", { text: `In the gallery: ${live.length}` }), live.map((x) => h(
+        "div",
+        { class: "wz-gl-throw", style: { padding: "4px 0" } },
+        playButton("live" + x.card.theme.url, () => x.card.theme),
+        h("span", { class: "nm", text: x.card.name }),
+        h("span", { class: "dim", text: `by ${x.post.author} \xB7 #${x.post.id} \xB7 ${x.card.theme.seconds} s` }),
+        removeButton({}, x, { label: "Take down", confirm: "Take it down?", title: "The card stays, its theme goes", run: takeDown })
+      ))) : null;
+    }
+    function view(postOf, refresh, approved) {
+      const head = h("div", { class: "wz-gl-bar" }, h("b", { text: `${list.length} theme${list.length === 1 ? "" : "s"} waiting` }), h("span", { class: "wz-gl-grow" }), button("\u21BB Refresh", refresh, { title: "Look for new themes" }));
+      const note = h("p", { class: "wz-gl-note", text: list.length ? "Listen to each one before approving it: everyone hears it in Browse and in Deltacards matches. A card is approved separately, in Uploads." : "No themes to check. New ones show here and under their upload." });
+      return h("div", {}, head, note, h("div", { class: "wz-gl-thlist" }, list.map((t) => {
+        const post = postOf(t.post), c = post && post.parts[t.part];
+        return h("div", { class: "wz-gl-thone" }, c ? h("div", { class: "wz-gl-zoom" }, tile({ ...c, theme: null }, post.parts)) : null, h(
+          "div",
+          { class: "info" },
+          h("div", {}, h("b", { text: c && c.name || t.title }), h("span", { class: "dim", text: ` \xB7 by ${t.author} \xB7 #${t.post}${t.inGallery ? "" : " \xB7 its card is still in Uploads"}` }), t.replaces ? h("div", { class: "dim", text: "This card has a theme already; approving this one replaces it." }) : null),
+          controls(t),
+          ctx.isOwner() ? h("input", { type: "text", maxLength: 300, placeholder: "Reason, if you refuse it (optional; sent to them as a note)", value: reasons[t.id] || "", oninput: (e) => {
+            reasons[t.id] = e.target.value;
+          } }) : null
+        ));
+      })), ctx.isOwner() ? liveList(approved) : null);
+    }
+    return { draftRow, ownButton: ownButton2, uploadRows, view, setWaiting(l) {
+      list = Array.isArray(l) ? l : [];
+    }, cardApproved(id) {
+      list.forEach((t) => {
+        if (t.post === id) t.inGallery = true;
+      });
+    }, count: () => list.length, stop: stopTheme };
+  }
+
+  // ../wizascript/packages/card-maker/gallery/edit-posts.js
   var EDIT_POSTS_CSS = `
 .wz-gl-ep { display: flex; flex-direction: column; gap: 10px; }
 .wz-gl-ep-cards { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -3783,7 +4520,7 @@
     }
     if (!f || f.kind !== KIND || !Array.isArray(f.posts)) throw new Error("That isn't a gallery changes file.");
     if (f.format !== 1) throw new Error("That file is for a newer version of Wizascript.");
-    const byId = new Map(approved.map((p2) => [p2.id, p2]));
+    const byId = new Map(approved.map((p) => [p.id, p]));
     const out = { title: String(f.title || ""), posts: [], cards: 0, skipped: [], already: 0 };
     for (const x of f.posts) {
       const post = byId.get(x.id);
@@ -3814,15 +4551,15 @@
   function batches(posts) {
     const out = [];
     let cur = [], n = 0, b = 0;
-    for (const p2 of posts) {
-      const pn = pics(p2.parts), pb = bytes(p2.parts);
+    for (const p of posts) {
+      const pn = pics(p.parts), pb = bytes(p.parts);
       if (cur.length && (cur.length >= MAX_POSTS || n + pn > MAX_PICS || b + pb > MAX_BYTES)) {
         out.push(cur);
         cur = [];
         n = 0;
         b = 0;
       }
-      cur.push(p2);
+      cur.push(p);
       n += pn;
       b += pb;
     }
@@ -3831,6 +4568,13 @@
   }
   function createEditPosts(ctx) {
     const st = { find: "", only: false, file: null, busy: "", edit: {}, reason: {} };
+    const sent = /* @__PURE__ */ new Map();
+    const keep = (id, parts) => sent.set(id, { at: Date.now(), parts: parts.map((e, i) => e ? { ...(sent.get(id) || { parts: [] }).parts[i] || {}, ...e } : (sent.get(id) || { parts: [] }).parts[i] || null) });
+    function fresh(approved) {
+      for (const [id, x] of sent) if (Date.now() - x.at > 15 * 6e4) sent.delete(id);
+      if (!sent.size) return approved;
+      return approved.map((p) => sent.has(p.id) ? { ...p, parts: p.parts.map((c, i) => changed3(c, sent.get(p.id).parts[i])) } : p);
+    }
     const why = (e) => e && (e.code === "not_found" || e.status === 404 && !e.code) ? "the gallery server needs its update first (Worker 1.21)" : ctx.errText(e);
     async function send(posts) {
       const r = await reviewEdit(ctx.adminKey(), posts);
@@ -3846,18 +4590,19 @@
         for (const g of groups) {
           st.busy = `Changing cards\u2026 ${done} of ${f.cards}`;
           ctx.render();
-          await send(g.map((p2) => ({ id: p2.post.id, edits: { parts: p2.parts.map((e) => {
+          await send(g.map((p) => ({ id: p.post.id, edits: { parts: p.parts.map((e) => {
             if (!e) return null;
             const { was, type, ...x } = e;
             return x;
           }) } })));
-          done += g.reduce((n, p2) => n + p2.parts.filter(Boolean).length, 0);
-          f.posts = f.posts.filter((p2) => !g.includes(p2));
+          for (const p of g) keep(p.post.id, p.parts);
+          done += g.reduce((n, p) => n + p.parts.filter(Boolean).length, 0);
+          f.posts = f.posts.filter((p) => !g.includes(p));
         }
         st.file = null;
         ctx.say(`Changed ${plural2(done, "card")}. The gallery can take a few minutes to show it everywhere.`);
       } catch (e) {
-        f.cards = f.posts.reduce((n, p2) => n + p2.parts.filter(Boolean).length, 0);
+        f.cards = f.posts.reduce((n, p) => n + p.parts.filter(Boolean).length, 0);
         ctx.say(`${done ? `Changed ${plural2(done, "card")}, then it stopped` : "Nothing was changed"}: ${why(e)}.`);
       }
       st.busy = "";
@@ -3871,6 +4616,7 @@
       ctx.render();
       try {
         await send([{ id: post.id, edits, reason: st.reason[post.id] || "" }]);
+        keep(post.id, edits.parts || []);
         delete st.edit[post.id];
         delete st.reason[post.id];
         ctx.say(`Changed "${post.title}". The gallery can take a few minutes to show it everywhere.`);
@@ -3916,6 +4662,10 @@
         }))
       );
     }
+    const blankEdit = (post) => {
+      st.edit[post.id] = { parts: post.parts.map(() => ({})), title: "" };
+      ctx.render();
+    };
     function postView2(post) {
       const ed = st.edit[post.id];
       const parts = post.parts.map((c, i) => ed ? ctx.editedPart(c, ed.parts[i]) : c);
@@ -3926,7 +4676,10 @@
         { class: "wz-gl-revpost" },
         h("div", { class: "wz-gl-revmeta" }, h("b", { text: post.title || "(no name)" }), h("span", { class: "dim", text: ` \xB7 by ${post.author} \xB7 #${post.id}` })),
         h("div", { class: "wz-gl-ep-cards" }, parts.map((c) => h("div", { class: "wz-gl-zoom" }, tile(c, parts)))),
-        ed ? ctx.editBox(ed, post, { artOnly: true, note: "Your changes show above. The author only gets a note if you write a reason." }) : null,
+        ed ? ctx.editBox(ed, post, { artOnly: true, reset: () => blankEdit(post), close: () => {
+          delete st.edit[post.id];
+          ctx.render();
+        }, note: "Your changes show above. The author only gets a note if you write a reason." }) : null,
         h(
           "div",
           { class: "wz-gl-bar wz-gl-revactions" },
@@ -3949,10 +4702,10 @@
     function view() {
       ctx.ensureGallery();
       const posts = ctx.approved();
-      const cards = posts.flatMap((p2) => p2.parts || []);
+      const cards = posts.flatMap((p) => p.parts || []);
       const flat = cards.filter((c) => c.picture).length;
       const q = st.find.trim().toLowerCase();
-      const hit = posts.filter((p2) => st.edit[p2.id] || (q || st.only) && (!st.only || p2.parts.some((c) => c.picture)) && (!q || p2.id === q || `${p2.title} ${p2.author} ${p2.parts.map((c) => `${c.name} ${c.desc || ""}`).join(" ")}`.toLowerCase().includes(q)));
+      const hit = posts.filter((p) => st.edit[p.id] || (q || st.only) && (!st.only || p.parts.some((c) => c.picture)) && (!q || p.id === q || `${p.title} ${p.author} ${p.parts.map((c) => `${c.name} ${c.desc || ""}`).join(" ")}`.toLowerCase().includes(q)));
       const pick = h("input", { type: "file", accept: ".json,application/json", style: { display: "none" }, onchange: (e) => {
         if (e.target.files[0]) load2(e.target.files[0]);
         e.target.value = "";
@@ -3990,10 +4743,10 @@
         (q || st.only) && !hit.length ? h("p", { class: "wz-gl-note", text: "Nothing found." }) : null
       );
     }
-    return { view };
+    return { view, fresh };
   }
 
-  // ../../wizascript/packages/card-maker/gallery/panel.js
+  // ../wizascript/packages/card-maker/gallery/panel.js
   var STYLE_ID = "wizascript-cardgallery-style";
   var TYPES2 = ["Monster", "Spell", "Enchantment", "Artifact"];
   var COLORS2 = ["#e6b422", "#4aa3df", "#e05a5a", "#5cc46a", "#b07de0", "#e08a3c", "#3cc8c0", "#d65ca8"];
@@ -4001,7 +4754,7 @@
   var SOURCE_LABEL = { feildmaster: "feildmaster's editor", sernon: "UC Editor", picture: "picture" };
   var SIZES = [["small", "Small", 0.75, "Small cards"], ["medium", "Medium", 1, "Full-size cards"], ["large", "Large", 0, "Zoom cards to fill the width"]];
   var GAP = 10;
-  var CSS = `
+  var CSS2 = `
 .wz-gl-panel { --wz-gl-z: .6; position: absolute; inset: 0; z-index: 7; overflow: auto; background: #0d0d0d; padding: 10px; display: none; user-select: text; font: 12px Arial, sans-serif; color: #fff; }
 .wz-gl-panel.on { display: block; }
 .wz-gl-panel.on.browse { display: flex; flex-direction: column; overflow: hidden; }
@@ -4147,18 +4900,18 @@ ${TILE_CSS}
 ${BROWSE_CSS}
 ${CONTEST_CSS}
 ${KEYBOX_CSS}
-${BOSS_POOL_CSS}${EDIT_POSTS_CSS}
+${BOSS_POOL_CSS}${THEMES_CSS + EDIT_POSTS_CSS}
 ${NOTES_CSS}
 `;
   function injectStyle() {
     if (document.getElementById(STYLE_ID)) return;
     const s = document.createElement("style");
     s.id = STYLE_ID;
-    s.textContent = CSS;
+    s.textContent = CSS2;
     (document.head || document.documentElement).appendChild(s);
   }
   var setColor = (set) => COLORS2[(set.letter.charCodeAt(0) - 65) % COLORS2.length];
-  var sameCard = (p2, source, group, raw) => p2.source === source && p2.editorGroup === group && p2.name === (raw.name || "") && p2.type === raw.type;
+  var sameCard = (p, source, group, raw) => p.source === source && p.editorGroup === group && p.name === (raw.name || "") && p.type === raw.type;
   var privacyLine = (text) => h(
     "div",
     { class: "dim wz-gl-privacy", style: { margin: "4px 0 0", fontSize: "12px" } },
@@ -4191,7 +4944,7 @@ ${NOTES_CSS}
     let lastUpload = null;
     let uploading = false;
     let submitTo = null;
-    const acct = { loaded: false, loading: false, account: null, cooldownUntil: null, votes: {}, posts: [], contest: null, error: "", at: 0 };
+    const acct = { loaded: false, loading: false, account: null, cooldownUntil: null, votes: {}, posts: [], themes: null, contest: null, error: "", at: 0 };
     let linking = null;
     const gal = { approved: [], totals: {}, base: {}, at: 0, loading: false, error: "" };
     const voteQueue = createVoteQueue({
@@ -4223,6 +4976,10 @@ ${NOTES_CSS}
       editsFrom: (...a) => editsFrom(...a),
       editedPart: (...a) => editedPart(...a)
     });
+    const themes = createThemes({ adminKey: () => reviewerKey2(), isOwner: () => isOwner(), acct, render: () => render(), say: (t) => say(t), errText: (e) => errText(e), changed: () => {
+      gal.at = 0;
+      notify();
+    } });
     const blankRev = () => ({
       list: [],
       posts: {},
@@ -4272,10 +5029,11 @@ ${NOTES_CSS}
         if (realRole() === "owner" && !rev.health) rev.health = await getHealth().catch(() => null);
         const r = await reviewPending(key2);
         rev.list = r && r.posts || [];
+        themes.setWaiting(r && r.themes);
         rev.error = "";
         rev.at = Date.now();
-        for (const p2 of rev.list) {
-          if (!rev.posts[p2.id]) rev.posts[p2.id] = await reviewPost(key2, p2.id).catch(() => null);
+        for (const p of rev.list) {
+          if (!rev.posts[p.id]) rev.posts[p.id] = await reviewPost(key2, p.id).catch(() => null);
         }
       } catch (e) {
         if (e.code === "not_admin" || e.code === "key_expired") {
@@ -4296,11 +5054,12 @@ ${NOTES_CSS}
       render();
       try {
         const r = await reviewDecide(reviewerKey2(), id, approve, rev.reasons[id], edits);
-        rev.list = rev.list.filter((p2) => p2.id !== id);
+        rev.list = rev.list.filter((p) => p.id !== id);
         delete rev.posts[id];
         delete rev.edit[id];
         say(approve && r && r.changed ? `Approved ${id} with your changes. The author got a note saying what changed.` : approve ? `Approved ${id}. It's in the gallery now.` : rev.reasons[id] ? `Rejected ${id}. The reason went to them as a note (Review \u2192 Notes).` : `Rejected ${id}.`);
         notes.refreshStaff(true);
+        if (approve) themes.cardApproved(id);
         if (approve) gal.at = 0;
       } catch (e) {
         say(`Couldn't ${approve ? "approve" : "reject"} ${id}: ${errText(e)}`);
@@ -4367,7 +5126,7 @@ ${NOTES_CSS}
       );
       const cards = post.parts.map((c, i) => {
         const stats = c.type === "Monster" || c.type === "Spell";
-        const pic = h("input", { type: "file", accept: "image/png", onchange: async (ev) => {
+        const pic2 = h("input", { type: "file", accept: "image/png", onchange: async (ev) => {
           const f = ev.target.files[0];
           if (!f) return;
           if (f.type !== "image/png") return say("The picture must be a PNG.");
@@ -4395,7 +5154,7 @@ ${NOTES_CSS}
             set(i, "desc", ev.target.value.trim());
             render();
           } })),
-          field(c.picture && !opts.artOnly ? "Picture (full card PNG)" : "Art (PNG)", pic)
+          field(c.picture && !opts.artOnly ? "Picture (full card PNG)" : "Art (PNG)", pic2)
         );
       });
       return h(
@@ -4410,19 +5169,19 @@ ${NOTES_CSS}
         h(
           "div",
           { class: "wz-gl-bar" },
-          button("Undo my changes", () => {
-            rev.edit[p.id] = { parts: post.parts.map(() => ({})), title: "" };
+          button("Undo my changes", opts.reset || (() => {
+            rev.edit[post.id] = { parts: post.parts.map(() => ({})), title: "" };
             render();
-          }),
-          button("Close", () => {
-            delete rev.edit[p.id];
+          })),
+          button("Close", opts.close || (() => {
+            delete rev.edit[post.id];
             render();
-          }, { title: "Stop changing it (your changes are dropped)" })
+          }), { title: "Stop changing it (your changes are dropped)" })
         )
       );
     }
     const uploadList = () => rev.list;
-    const uploadPost = (p2) => rev.posts[p2.id];
+    const uploadPost = (p) => rev.posts[p.id];
     function uploadsView() {
       const list = uploadList();
       const head = h(
@@ -4434,33 +5193,33 @@ ${NOTES_CSS}
       );
       if (rev.error) return h("div", {}, head, h("div", { class: "wz-gl-issues", text: rev.error }));
       if (!list.length && rev.at) return h("div", {}, head, h("p", { class: "wz-gl-note", text: "Nothing to review. New uploads appear here." }));
-      const one = (p2) => {
-        const raw = uploadPost(p2);
-        const ed = rev.edit[p2.id];
-        const changed5 = !!editsFor(p2.id);
+      const one = (p) => {
+        const raw = uploadPost(p);
+        const ed = rev.edit[p.id];
+        const changed5 = !!editsFor(p.id);
         const post = raw && ed ? { ...raw, title: raw.kind === "set" && ed.title || raw.title, parts: raw.parts.map((c, i) => editedPart(c, ed.parts[i])) } : raw;
-        const reason = h("input", { type: "text", placeholder: "Reason (optional; sent to them as a note they can answer)", maxLength: 300, value: rev.reasons[p2.id] || "", oninput: (e) => {
-          rev.reasons[p2.id] = e.target.value;
+        const reason = h("input", { type: "text", placeholder: "Reason (optional; sent to them as a note they can answer)", maxLength: 300, value: rev.reasons[p.id] || "", oninput: (e) => {
+          rev.reasons[p.id] = e.target.value;
         } });
-        const approveBtn = button(rev.busy[p2.id] || (changed5 ? "Approve with changes" : "Approve"), () => decide(p2.id, true), { primary: true, title: changed5 ? "Add it with your changes; the author gets a note" : p2.contest ? "Accept it into the contest" : "Add it to the gallery (one commit on the gallery branch)" });
-        const rejectBtn = button("Reject", () => decide(p2.id, false), { title: "Don't add it; the author sees it as not approved" });
-        approveBtn.disabled = rejectBtn.disabled = !!rev.busy[p2.id] || !post;
+        const approveBtn = button(rev.busy[p.id] || (changed5 ? "Approve with changes" : "Approve"), () => decide(p.id, true), { primary: true, title: changed5 ? "Add it with your changes; the author gets a note" : p.contest ? "Accept it into the contest" : "Add it to the gallery (one commit on the gallery branch)" });
+        const rejectBtn = button("Reject", () => decide(p.id, false), { title: "Don't add it; the author sees it as not approved" });
+        approveBtn.disabled = rejectBtn.disabled = !!rev.busy[p.id] || !post;
         return h(
           "div",
           { class: "wz-gl-revpost" },
           h(
             "div",
             { class: "wz-gl-revmeta" },
-            h("b", { text: p2.title || "(no name)" }),
-            p2.contest ? h("span", { class: "wz-gl-ctag", text: `Contest: ${p2.contestTitle || p2.contest}`, title: "Entered in this contest: check it follows the theme and rules" }) : null,
-            h("span", { class: "dim", text: ` ${p2.kind === "set" ? `set of ${post ? post.parts.length : "?"}` : post ? post.parts[0].type : ""} \xB7 by ` }),
-            h("b", { text: p2.author }),
-            h("span", { class: "dim", text: ` \xB7 ${new Date(p2.postedAt).toLocaleString()} \xB7 #${p2.id}` })
+            h("b", { text: p.title || "(no name)" }),
+            p.contest ? h("span", { class: "wz-gl-ctag", text: `Contest: ${p.contestTitle || p.contest}`, title: "Entered in this contest: check it follows the theme and rules" }) : null,
+            h("span", { class: "dim", text: ` ${p.kind === "set" ? `set of ${post ? post.parts.length : "?"}` : post ? post.parts[0].type : ""} \xB7 by ` }),
+            h("b", { text: p.author }),
+            h("span", { class: "dim", text: ` \xB7 ${new Date(p.postedAt).toLocaleString()} \xB7 #${p.id}` })
           ),
           post ? h(
             "div",
-            { class: `wz-gl-item${p2.kind === "set" ? " set" : ""}` },
-            p2.kind === "set" ? h("div", { class: "wz-gl-sethead" }, h("div", { class: "wz-gl-setname", text: post.title })) : null,
+            { class: `wz-gl-item${p.kind === "set" ? " set" : ""}` },
+            p.kind === "set" ? h("div", { class: "wz-gl-sethead" }, h("div", { class: "wz-gl-setname", text: post.title })) : null,
             h("div", { class: "wz-gl-row" }, post.parts.map((c) => hoverable(h("div", { class: "wz-gl-zoom" }, tile(c, post.parts)), c, null)))
           ) : h("p", { class: "wz-gl-note", text: "Loading its cards\u2026" }),
           h(
@@ -4469,14 +5228,15 @@ ${NOTES_CSS}
             approveBtn,
             rejectBtn,
             reason,
-            button("Note\u2026", () => noteOn({ id: p2.id, title: p2.title }), { title: "Ask the author something before deciding (they can answer)" }),
+            button("Note\u2026", () => noteOn({ id: p.id, title: p.title }), { title: "Ask the author something before deciding (they can answer)" }),
             isOwner() && raw && !ed ? button("Change\u2026", () => {
-              rev.edit[p2.id] = { parts: raw.parts.map(() => ({})), title: "" };
+              rev.edit[p.id] = { parts: raw.parts.map(() => ({})), title: "" };
               render();
             }, { title: "Change its name, text, picture or stats before approving" }) : null
           ),
+          themes.uploadRows(p.id, post),
           isOwner() && raw && ed ? editBox(ed, raw) : null,
-          contextBox(p2, post)
+          contextBox(p, post)
         );
       };
       const note = h("p", { class: "wz-gl-note", text: "Each upload is shown exactly as it will look in Browse. Approving adds it to the gallery for everyone (contest entries: to the contest)." });
@@ -4497,9 +5257,9 @@ ${NOTES_CSS}
         if (open && tab === "review") render();
       });
     }
-    function contextBox(p2, post) {
-      loadContext(p2.id);
-      const c = rev.ctx[p2.id];
+    function contextBox(p, post) {
+      loadContext(p.id);
+      const c = rev.ctx[p.id];
       if (!c || c.loading) return h("div", { class: "wz-gl-ctx dim", text: "Looking for their other posts\u2026" });
       if (c.error) return h("div", { class: "wz-gl-ctx wz-gl-issues", text: `Their other posts couldn't be loaded: ${c.error}` });
       const d = c.data;
@@ -4507,7 +5267,7 @@ ${NOTES_CSS}
       const where = d.contest ? `in ${d.contest.title || "this contest"}` : "in the gallery";
       const alts = d.accounts && d.accounts.length > 1 ? ` Accounts: ${d.accounts.join(", ")}.` : "";
       if (!list.length) return h("div", { class: "wz-gl-ctx dim", text: `No other posts ${where}.${alts}` });
-      const names = new Set([nameKey(p2.title), ...(post && post.parts || []).map((x) => nameKey(x.name))].filter(Boolean));
+      const names = new Set([nameKey(p.title), ...(post && post.parts || []).map((x) => nameKey(x.name))].filter(Boolean));
       const same2 = (o) => names.has(nameKey(o.title)) || (o.parts || []).some((x) => names.has(nameKey(x.name)));
       const nSame = list.filter(same2).length;
       const counts = {};
@@ -4515,11 +5275,11 @@ ${NOTES_CSS}
         counts[o.status] = (counts[o.status] || 0) + 1;
       });
       const summary = Object.entries(counts).map(([k, n]) => `${n} ${k === "deleted" ? "deleted" : CTX_LABEL[k] || k}`).join(", ");
-      const isOpen = rev.ctxOpen[p2.id] !== void 0 ? rev.ctxOpen[p2.id] : nSame > 0;
+      const isOpen = rev.ctxOpen[p.id] !== void 0 ? rev.ctxOpen[p.id] : nSame > 0;
       const head = h(
         "button",
         { type: "button", class: "wz-gl-ctxhead", title: "Everything this player (and any alt that shared their install) has posted here", onclick: () => {
-          rev.ctxOpen[p2.id] = !isOpen;
+          rev.ctxOpen[p.id] = !isOpen;
           render();
         } },
         h("b", { text: `${isOpen ? "\u25BE" : "\u25B8"} Their other posts ${where}: ${list.length}` }),
@@ -4545,12 +5305,16 @@ ${NOTES_CSS}
       });
       return h("div", { class: "wz-gl-ctx open" }, head, h("div", { class: "wz-gl-ctxlist" }, items));
     }
+    const themePost = (id) => {
+      if (!gal.at && !gal.loading) refreshGallery();
+      return rev.posts[id] || gal.approved.find((p) => p.id === id) || null;
+    };
     function reviewView() {
       if (!reviewerKey2()) return h("p", { class: "wz-gl-note", text: "Review is off." });
       const running = contests.active();
       const nUp = uploadList().length, nJudge = contests.unscored();
       const judging = ["judging", "Judging", nJudge];
-      const sections = isJudge() ? [judging] : [["uploads", "Uploads", nUp]];
+      const sections = isJudge() ? [judging] : [["uploads", "Uploads", nUp], ["themes", "Themes", themes.count()]];
       if (!isJudge()) {
         if (running) sections.push(judging);
         if (staffNotes()) sections.push(["notes", "Notes", notes.staffUnread()]);
@@ -4562,7 +5326,10 @@ ${NOTES_CSS}
         if (rev.section === "judging") contests.loadJudging(true);
       }
       const who = rev.who ? `${isJudge() ? "Judging" : "Reviewing"} as ${rev.who.name}${realRole() === "owner" ? " (owner)" : ""}${viewAs ? `, previewing ${viewAs}` : ""}` : "";
-      const body = rev.section === "edit" ? editPosts.view() : rev.section === "boss" ? bossPool.view() : rev.section === "notes" ? notes.staffView() : rev.section === "log" ? logView() : rev.section === "reviewers" ? reviewersView() : rev.section === "switches" ? switchesView() : rev.section === "judging" ? contests.judgingView() : rev.section === "contests" ? contests.manageView() : uploadsView();
+      const body = rev.section === "themes" ? themes.view(themePost, () => {
+        refreshReview(true);
+        refreshGallery(true);
+      }, gal.approved) : rev.section === "edit" ? editPosts.view() : rev.section === "boss" ? bossPool.view() : rev.section === "notes" ? notes.staffView() : rev.section === "log" ? logView() : rev.section === "reviewers" ? reviewersView() : rev.section === "switches" ? switchesView() : rev.section === "judging" ? contests.judgingView() : rev.section === "contests" ? contests.manageView() : uploadsView();
       const count = (n) => n ? h("span", { class: "n", text: String(n) }) : null;
       const menu = h(
         "div",
@@ -4583,6 +5350,7 @@ ${NOTES_CSS}
       rev.section = k;
       rev.sectionError = "";
       if (k !== "reviewers") rev.newKey = null;
+      if (k === "themes") refreshGallery();
       if (k === "log") loadLog();
       if (k === "notes") {
         notes.reset();
@@ -4651,6 +5419,9 @@ ${NOTES_CSS}
       contest_delete: "deleted contest",
       undo: "undid",
       undo_score: "undid a score on",
+      theme_approve: "approved a theme on",
+      theme_reject: "refused a theme on",
+      theme_remove: "took down a theme on",
       score: "scored",
       note_open: "started a note on",
       note_close: "closed the note on",
@@ -4881,14 +5652,14 @@ ${NOTES_CSS}
       try {
         const r = await deleteOwnPost(e.id);
         const was = r && r.was || e.status;
-        const wasEntry = acct.posts.some((p2) => p2.id === e.id && p2.contest && (p2.status === "pending" || p2.status === "approved"));
+        const wasEntry = acct.posts.some((p) => p.id === e.id && p.contest && (p.status === "pending" || p.status === "approved"));
         delete draft2.uploads[e.id];
         if (was === "approved") {
           draft2.gone[e.id] = Date.now();
-          gal.approved = gal.approved.filter((p2) => p2.id !== e.id);
+          gal.approved = gal.approved.filter((p) => p.id !== e.id);
         }
         saveDraft();
-        acct.posts = acct.posts.filter((p2) => p2.id !== e.id);
+        acct.posts = acct.posts.filter((p) => p.id !== e.id);
         say(wasEntry ? `Withdrew "${e.title}". Its slot is free again.` : was === "pending" ? `Cancelled "${e.title}".` : was === "approved" ? `Deleted "${e.title}" from the gallery.` : `Deleted "${e.title}".`);
         if (wasEntry) {
           refreshMe(true);
@@ -4906,7 +5677,7 @@ ${NOTES_CSS}
         say(`Removed ${e.id} from the gallery.`);
         draft2.gone[e.id] = Date.now();
         saveDraft();
-        gal.approved = gal.approved.filter((p2) => p2.id !== e.id);
+        gal.approved = gal.approved.filter((p) => p.id !== e.id);
         render();
         refreshGallery(true);
       } catch (err) {
@@ -4936,7 +5707,7 @@ ${NOTES_CSS}
         if (open && (tab === "contest" || tab === "review" || tab === "submit")) render();
       },
       errText,
-      hoverable: (el, p2, e) => hoverable(el, p2, e),
+      hoverable: (el2, p, e) => hoverable(el2, p, e),
       acct,
       draft: draft2,
       reviewerKey: reviewerKey2,
@@ -4977,10 +5748,10 @@ ${NOTES_CSS}
       acct.loading = true;
       try {
         const me = await getMe();
-        Object.assign(acct, { loaded: true, account: me.account || null, cooldownUntil: me.cooldownUntil || null, votes: me.votes || {}, posts: me.posts || [], contest: me.contest || null, error: "", at: Date.now() });
+        Object.assign(acct, { loaded: true, account: me.account || null, cooldownUntil: me.cooldownUntil || null, votes: me.votes || {}, posts: me.posts || [], themes: Array.isArray(me.themes) ? me.themes : null, contest: me.contest || null, error: "", at: Date.now() });
         accountChanged(acct.account, acct.cooldownUntil);
         if (acct.account) notes.refreshMine(force);
-        pruneUploads(Object.fromEntries(acct.posts.map((p2) => [p2.id, p2.status])), new Set(gal.approved.map((p2) => p2.id)));
+        pruneUploads(Object.fromEntries(acct.posts.map((p) => [p.id, p.status])), new Set(gal.approved.map((p) => p.id)));
       } catch (e) {
         acct.error = errText(e);
       } finally {
@@ -4994,7 +5765,7 @@ ${NOTES_CSS}
       if (open && tab === "browse") render();
       try {
         const [approved, totals] = await Promise.all([getIndex(), getTotals()]);
-        gal.approved = approved;
+        gal.approved = editPosts.fresh(approved);
         gal.totals = totals && totals.totals || {};
         gal.base = { ...acct.votes };
         gal.error = "";
@@ -5173,13 +5944,13 @@ ${NOTES_CSS}
       );
     }
     function refit() {
-      content.querySelectorAll(".wz-gl-name, .wz-gl-text > div, .wz-gl-arttext").forEach((el) => {
-        el.style.fontSize = "";
+      content.querySelectorAll(".wz-gl-name, .wz-gl-text > div, .wz-gl-arttext").forEach((el2) => {
+        el2.style.fontSize = "";
       });
       fitText(content);
     }
     let hoverFor = null;
-    function showHover(anchor, p2, e) {
+    function showHover(anchor, p, e) {
       hoverFor = anchor;
       const info = e ? h(
         "div",
@@ -5191,7 +5962,7 @@ ${NOTES_CSS}
         e.status === "pending" ? [h("br"), h("span", { class: "dim", text: "Awaiting approval" })] : null,
         e.status === "rejected" ? [h("br"), h("span", { class: "wz-gl-hreason", text: e.reason ? `Not approved: ${e.reason}` : "Not approved" })] : null
       ) : null;
-      const card = h("div", { class: "wz-gl-hcard" }, tile(p2, e && e.parts));
+      const card = h("div", { class: "wz-gl-hcard" }, tile(p, e && e.parts));
       hover.replaceChildren(...[card, info].filter(Boolean));
       hover.classList.add("on");
       requestAnimationFrame(() => {
@@ -5210,12 +5981,12 @@ ${NOTES_CSS}
       hoverFor = null;
       hover.classList.remove("on");
     }
-    const hoverable = (el, p2, e) => {
-      el.addEventListener("mouseenter", () => showHover(el, p2, e));
-      el.addEventListener("mouseleave", () => {
-        if (hoverFor === el) hideHover();
+    const hoverable = (el2, p, e) => {
+      el2.addEventListener("mouseenter", () => showHover(el2, p, e));
+      el2.addEventListener("mouseleave", () => {
+        if (hoverFor === el2) hideHover();
       });
-      return el;
+      return el2;
     };
     panel.addEventListener("scroll", hideHover, { passive: true });
     function setViewAs(v) {
@@ -5283,6 +6054,7 @@ ${NOTES_CSS}
     }
     function setView(v) {
       if (tab === "browse" && v !== "browse") voteQueue.flush();
+      themes.stop();
       if (v === "editor") {
         open = false;
         panel.classList.remove("on");
@@ -5359,7 +6131,7 @@ ${NOTES_CSS}
       );
     }
     function submitView() {
-      const sel = draft2.parts.filter((p2) => p2.sel);
+      const sel = draft2.parts.filter((p) => p.sel);
       const bar = h(
         "div",
         { class: "wz-gl-bar" },
@@ -5372,13 +6144,13 @@ ${NOTES_CSS}
         }, { primary: true, title: "List the cards you've made in the editor open here" }),
         button("Add files\u2026", () => fileInput.click(), { title: "UC Editor's group file (.uceditor), feildmaster's editor's Export file (.json), or card PNGs" }),
         button("Link selected", () => {
-          makeSet(draft2.parts.filter((p2) => p2.sel));
+          makeSet(draft2.parts.filter((p) => p.sel));
           changed4();
         }, { title: "Make the selected parts one set" }),
         button("Unlink selected", () => {
-          draft2.parts.filter((p2) => p2.sel).forEach((p2) => {
-            p2.group = null;
-            p2.sel = false;
+          draft2.parts.filter((p) => p.sel).forEach((p) => {
+            p.group = null;
+            p.sel = false;
           });
           changed4();
         }),
@@ -5388,7 +6160,7 @@ ${NOTES_CSS}
       );
       bar.children[2].disabled = sel.length < 2 || sel.length > SET_CAP;
       if (sel.length > SET_CAP) bar.children[2].title = `Sets can have up to ${SET_CAP} cards`;
-      bar.children[3].disabled = !sel.some((p2) => p2.group);
+      bar.children[3].disabled = !sel.some((p) => p.group);
       const note = h("p", { class: "wz-gl-note", text: draft2.parts.length ? "Click parts to select them, then Link selected to make a set. Anything not in a set is submitted on its own." : submitNote || "Make cards in the editor, then Read from this editor and tick the ones to add. Files work too." });
       return h("div", {}, guideBox(), bar, note, lastUpload ? uploadedBox() : null, draft2.parts.length ? uploadBox() : null, read && !reviewing ? picker() : null, setsRow(), tray());
     }
@@ -5418,7 +6190,7 @@ ${NOTES_CSS}
     }
     function picker() {
       const n = read.groups.reduce((s, g) => s + g.parts.length, 0);
-      const added = (g, raw) => draft2.parts.some((p2) => sameCard(p2, read.source, g.name, raw));
+      const added = (g, raw) => draft2.parts.some((p) => sameCard(p, read.source, g.name, raw));
       const free = (g) => g.parts.filter((raw) => !added(g, raw));
       const box = h(
         "div",
@@ -5489,7 +6261,7 @@ ${NOTES_CSS}
     async function addTicked(asSet) {
       const picked = [];
       read.groups.forEach((g) => g.parts.forEach((raw) => {
-        if (raw.pick && !draft2.parts.some((p2) => sameCard(p2, read.source, g.name, raw))) picked.push({ raw, group: g.name });
+        if (raw.pick && !draft2.parts.some((p) => sameCard(p, read.source, g.name, raw))) picked.push({ raw, group: g.name });
       }));
       if (!picked.length) return say("Tick some cards first.");
       if (asSet && picked.length > SET_CAP) return say(`Sets can have up to ${SET_CAP} cards. Untick some, or add them on their own.`);
@@ -5518,41 +6290,42 @@ ${NOTES_CSS}
           set.name = e.target.value;
           saveDraft();
         } }),
-        `${draft2.parts.filter((p2) => p2.group === set.id).length} parts`
+        `${draft2.parts.filter((p) => p.group === set.id).length} parts`
       )));
     }
     function tray() {
-      return h("div", { class: "wz-gl-tray" }, draft2.parts.map((p2) => {
-        const set = draft2.groups.find((g) => g.id === p2.group);
-        const sameSet = () => draft2.parts.filter((x) => x.group === p2.group);
+      return h("div", { class: "wz-gl-tray" }, draft2.parts.map((p) => {
+        const set = draft2.groups.find((g) => g.id === p.group);
+        const sameSet = () => draft2.parts.filter((x) => x.group === p.group);
         const zoom = h("div", { class: "wz-gl-zoom", title: "Click to select", onclick: () => {
-          p2.sel = !p2.sel;
+          p.sel = !p.sel;
           render();
-        } }, tile(p2, sameSet()));
-        const name = h("input", { type: "text", placeholder: "Name", maxLength: 40, value: p2.name, oninput: (e) => {
-          p2.name = e.target.value;
+        } }, tile(p, sameSet()));
+        const name = h("input", { type: "text", placeholder: "Name", maxLength: 40, value: p.name, oninput: (e) => {
+          p.name = e.target.value;
           saveDraft();
-          if (!p2.picture) {
-            zoom.replaceChildren(tile(p2, sameSet()));
+          if (!p.picture) {
+            zoom.replaceChildren(tile(p, sameSet()));
             requestAnimationFrame(() => fitText(zoom));
           }
         } });
-        const type = p2.source === "picture" ? h("select", { onchange: (e) => {
-          p2.type = e.target.value;
+        const type = p.source === "picture" ? h("select", { onchange: (e) => {
+          p.type = e.target.value;
           changed4();
-        } }, TYPES2.map((t) => h("option", { selected: t === p2.type }, t))) : h("div", { style: { fontSize: "11px" }, text: p2.type });
+        } }, TYPES2.map((t) => h("option", { selected: t === p.type }, t))) : h("div", { style: { fontSize: "11px" }, text: p.type });
         return h(
           "div",
-          { class: `wz-gl-part${p2.sel ? " sel" : ""}` },
+          { class: `wz-gl-part${p.sel ? " sel" : ""}` },
           set ? h("span", { class: "wz-gl-badge", text: set.letter, style: { background: setColor(set) } }) : null,
           button("\xD7", () => {
-            draft2.parts.splice(draft2.parts.indexOf(p2), 1);
+            draft2.parts.splice(draft2.parts.indexOf(p), 1);
             changed4();
           }, { title: "Remove this part", cls: "wz-gl-x" }),
           zoom,
           type,
           name,
-          h("small", { class: "wz-gl-from", text: `${SOURCE_LABEL[p2.source] || p2.source} \xB7 ${p2.editorGroup}${p2.note ? " \xB7 " + p2.note : ""}`, title: `${p2.from} \xB7 ${p2.editorGroup}${p2.artFrom ? " \xB7 art from " + p2.artFrom : ""}${p2.note ? " \xB7 " + p2.note : ""}` })
+          themes.draftRow(p, changed4),
+          h("small", { class: "wz-gl-from", text: `${SOURCE_LABEL[p.source] || p.source} \xB7 ${p.editorGroup}${p.note ? " \xB7 " + p.note : ""}`, title: `${p.from} \xB7 ${p.editorGroup}${p.artFrom ? " \xB7 art from " + p.artFrom : ""}${p.note ? " \xB7 " + p.note : ""}` })
         );
       }));
     }
@@ -5563,7 +6336,7 @@ ${NOTES_CSS}
       const s = targetSlots();
       if (submitTo && !s) out.push("That contest isn't taking entries any more. Upload to the gallery instead.");
       if (s && entries().length > s.left) out.push(s.left ? `This contest takes ${s.left} more entr${s.left === 1 ? "y" : "ies"} from you (${s.used} of ${s.max} used). A set counts as one.` : `You've used all ${s.max} entries in this contest. Withdraw one in the Contest tab to free a slot.`);
-      const unnamed = draft2.parts.filter((p2) => !p2.name).length;
+      const unnamed = draft2.parts.filter((p) => !p.name).length;
       const unnamedSets = draft2.groups.filter((g) => !g.name).length;
       if (unnamed) out.push(`${unnamed} card${unnamed === 1 ? " has" : "s have"} no name yet.`);
       if (unnamedSets) out.push(`${unnamedSets} set${unnamedSets === 1 ? " has" : "s have"} no name yet.`);
@@ -5623,7 +6396,7 @@ ${NOTES_CSS}
           h("b", { text: e.kind === "set" ? `Set ${e.label}: ${e.title || "(no name)"}` : e.title || "(no name)" }),
           h("small", { text: e.kind === "set" ? ` ${e.parts.length} cards` : ` ${e.parts[0].type}` })
         ),
-        h("div", { class: "wz-gl-revcards" }, e.parts.map((p2) => h("div", { class: "wz-gl-zoom" }, tile(p2, e.parts))))
+        h("div", { class: "wz-gl-revcards" }, e.parts.map((p) => h("div", { class: "wz-gl-zoom" }, tile(p, e.parts))))
       ));
       const into = targetSlots();
       const go2 = button(uploading ? "Uploading\u2026" : into ? "Enter in Contest" : "Upload to Gallery", () => doUpload(), { primary: true, title: issues.length ? issues[0] : "Send these for approval" });
@@ -5741,7 +6514,7 @@ ${NOTES_CSS}
             say(`Reading ${f.name}\u2026`);
             const fx = await readFeildmasterFile(text);
             const groups = fx.groups.map((g) => {
-              const fresh = g.parts.filter((r) => !draft2.parts.some((p2) => sameCard(p2, "feildmaster", g.name, r)));
+              const fresh = g.parts.filter((r) => !draft2.parts.some((p) => sameCard(p, "feildmaster", g.name, r)));
               return { name: g.name, parts: g.parts.map((r) => ({ ...r, pick: fresh.includes(r) })) };
             });
             const n = groups.reduce((k, g) => k + g.parts.length, 0), nNew = groups.reduce((k, g) => k + g.parts.filter((r) => r.pick).length, 0);
@@ -5750,15 +6523,15 @@ ${NOTES_CSS}
             say(!n ? `${f.name}: no cards or artifacts in it.` : nNew ? `${f.name}: ${nNew} new card(s), ticked.${noArt ? ` ${noArt} use his built-in art, which couldn't be loaded yet: add them as PNG pictures instead.` : ""} Untick any you don't want, then Add ticked.` : `${f.name}: all ${n} card(s) are in your draft already.`);
           } else if (/\.uceditor$/i.test(f.name)) {
             const g = readUcEditorFile(await readFile(f, "readAsText"));
-            const fresh = g.parts.filter((r) => !draft2.parts.some((p2) => sameCard(p2, "sernon", g.name, r)));
+            const fresh = g.parts.filter((r) => !draft2.parts.some((p) => sameCard(p, "sernon", g.name, r)));
             read = { source: "sernon", label: `${f.name} (UC Editor file)`, groups: [{ name: g.name, parts: g.parts.map((r) => ({ ...r, pick: fresh.includes(r) })) }] };
             say(fresh.length ? `${f.name}: ${fresh.length} new card(s), ticked. Untick any you don't want, then Add ticked.` : `${f.name}: all ${g.parts.length} card(s) are in your draft already.`);
           } else {
             const stem = f.name.replace(/\.[^.]+$/, "").replace(/\s*\(\d+\)$/, "").trim();
             const pics2 = await picturesFromPng(await readFile(f, "readAsDataURL"), { from: f.name, editorGroup: stem });
-            pics2.forEach((p2) => {
-              p2.id = nextId();
-              draft2.parts.push(p2);
+            pics2.forEach((p) => {
+              p.id = nextId();
+              draft2.parts.push(p);
             });
             say(`${f.name}: ${pics2.length} picture part(s) added. Pictures need their names typed.`);
           }
@@ -5769,9 +6542,9 @@ ${NOTES_CSS}
       changed4();
     });
     function browseTab() {
-      const own = acct.posts.filter((p2) => !p2.contest && (p2.status === "pending" || p2.status === "rejected") && draft2.uploads[p2.id]).map((p2) => ({ id: p2.id, status: p2.status, reason: p2.reason, postedAt: p2.postedAt, kind: draft2.uploads[p2.id].kind, title: draft2.uploads[p2.id].title, parts: draft2.uploads[p2.id].parts }));
-      acct.posts.filter((p2) => !p2.contest && p2.status === "approved" && draft2.uploads[p2.id] && !gal.approved.some((a) => a.id === p2.id)).forEach((p2) => own.push({ id: p2.id, status: "pending", postedAt: p2.postedAt, kind: draft2.uploads[p2.id].kind, title: draft2.uploads[p2.id].title, parts: draft2.uploads[p2.id].parts }));
-      const list = allEntries({ approved: gal.approved.filter((p2) => !draft2.gone[p2.id]), own, totals: gal.totals, baseVotes: gal.base, current: currentVotes(), account: acct.account });
+      const own = acct.posts.filter((p) => !p.contest && (p.status === "pending" || p.status === "rejected") && draft2.uploads[p.id]).map((p) => ({ id: p.id, status: p.status, reason: p.reason, postedAt: p.postedAt, kind: draft2.uploads[p.id].kind, title: draft2.uploads[p.id].title, parts: draft2.uploads[p.id].parts }));
+      acct.posts.filter((p) => !p.contest && p.status === "approved" && draft2.uploads[p.id] && !gal.approved.some((a) => a.id === p.id)).forEach((p) => own.push({ id: p.id, status: "pending", postedAt: p.postedAt, kind: draft2.uploads[p.id].kind, title: draft2.uploads[p.id].title, parts: draft2.uploads[p.id].parts }));
+      const list = allEntries({ approved: gal.approved.filter((p) => !draft2.gone[p.id]), own, totals: gal.totals, baseVotes: gal.base, current: currentVotes(), account: acct.account });
       return browseView({
         state: browse,
         wheelPages: () => !wheelPages || wheelPages(),
@@ -5788,6 +6561,7 @@ ${NOTES_CSS}
         },
         onRemove: reviewerKey2() && (role() === "owner" || role() === "reviewer") ? removePost : null,
         onDelete: deleteMine,
+        themeButton: (e) => themes.ownButton(e),
         // ✉: staff start a note on a post; authors open the note on theirs.
         onNote: staffNotes() ? (e) => noteOn({ id: e.id, title: e.title }) : null,
         noteFor: (e) => e.mine ? notes.mineFor(e.id) : null,
@@ -5811,7 +6585,7 @@ ${NOTES_CSS}
       el: panel,
       isOpen: () => open,
       isReviewer: () => !!reviewerKey2() && role() !== "player",
-      pendingCount: () => !reviewerKey2() ? 0 : isJudge() ? contests.unscored() : rev.list.length + (staffNotes() ? notes.staffUnread() : 0),
+      pendingCount: () => !reviewerKey2() ? 0 : isJudge() ? contests.unscored() : rev.list.length + (role() === "owner" ? themes.count() : 0) + (staffNotes() ? notes.staffUnread() : 0),
       // A "new message" popup was clicked: open that note.
       openNote(id) {
         notes.reset();
@@ -5845,7 +6619,7 @@ ${NOTES_CSS}
       flush: () => voteQueue.flush(),
       receiveCards(data) {
         clearTimeout(readTimer);
-        read = { source: data.source, label: editorLabel(data.source), groups: (data.groups || []).map((g) => ({ name: g.name, parts: (g.parts || []).map((p2) => ({ ...p2, pick: false })) })) };
+        read = { source: data.source, label: editorLabel(data.source), groups: (data.groups || []).map((g) => ({ name: g.name, parts: (g.parts || []).map((p) => ({ ...p, pick: false })) })) };
         const n = read.groups.reduce((s, g) => s + g.parts.length, 0);
         say(`Found ${n} card${n === 1 ? "" : "s"}. Tick what to add.`);
         tab = "submit";
@@ -5854,7 +6628,7 @@ ${NOTES_CSS}
     };
   }
 
-  // ../../wizascript/packages/card-maker/editors.js
+  // ../wizascript/packages/card-maker/editors.js
   var EDITORS = {
     feildmaster: {
       label: "feildmaster's Template Editor",
@@ -6136,13 +6910,13 @@ a { color: #8ec5ff; }
     editorKey = key2;
     GM_setValue(EDITOR_KEY, key2);
     if (!frames[key2]) {
-      const el = h("iframe", { src: EDITORS[key2].url, title: EDITORS[key2].label, allow: "clipboard-write" });
-      const f = frames[key2] = { el, status: "loading", helper: false };
-      el.addEventListener("load", () => {
+      const el2 = h("iframe", { src: EDITORS[key2].url, title: EDITORS[key2].label, allow: "clipboard-write" });
+      const f = frames[key2] = { el: el2, status: "loading", helper: false };
+      el2.addEventListener("load", () => {
         if (f.status === "loading") f.status = "ready";
         updateEditorNote();
       });
-      editorHost.appendChild(el);
+      editorHost.appendChild(el2);
     }
     Object.entries(frames).forEach(([k, f]) => {
       f.el.hidden = k !== key2;
