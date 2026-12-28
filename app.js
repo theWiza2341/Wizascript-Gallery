@@ -1,4 +1,4 @@
-// Wizascript Card Gallery website 0.1.0-dev21 (gallery code from Wizascript 1.10.0). Built by build.mjs from src/; edit src/, not this file.
+// Wizascript Card Gallery website 0.1.0-dev22 (gallery code from Wizascript 1.10.0). Built by build.mjs from src/; edit src/, not this file.
 (() => {
   // ../wizascript/packages/core/privacy.js
   var PRIVACY_URL = "https://github.com/theWiza2341/Wizascript/blob/main/legal/PRIVACY.md";
@@ -283,12 +283,12 @@
   function powersFor(part) {
     if (!part || part.type !== "Monster" || part.picture) return [];
     const text = plainText(part.desc);
-    const found = [];
+    const found2 = [];
     const seen = /* @__PURE__ */ new Set();
     const add = (p) => {
       if (!seen.has(p.icon)) {
         seen.add(p.icon);
-        found.push(p);
+        found2.push(p);
       }
     };
     if (/DETERMINATION$/i.test(part.rarity || "")) add({ icon: "determination", game: "Determination" });
@@ -305,7 +305,7 @@
     for (const t of TRIGGERS) if (heads.some((ws) => ws.includes(t.word))) add({ ...t });
     const program = heads.flat().map((w) => /^Program \((\d+)\)$/.exec(w)).find(Boolean);
     if (program) add({ ...BY_WORD.get("program"), count: Number(program[1]) });
-    return found;
+    return found2;
   }
   function powerSources(p, { uce, uc }) {
     const game = p.game || p.icon.charAt(0).toUpperCase() + p.icon.slice(1);
@@ -666,7 +666,7 @@
     const serial = 22362;
     const pages = [];
     let seq = 0;
-    const page = (list2, granule2, flags) => {
+    const page2 = (list2, granule2, flags) => {
       const lacing = [];
       for (const p of list2) {
         let n = p.length;
@@ -707,20 +707,20 @@
     tags.set(new TextEncoder().encode("OpusTags"));
     tags[8] = 10;
     tags.set(new TextEncoder().encode("Wizascript"), 12);
-    page([id], 0, 2);
-    page([tags], 0, 0);
+    page2([id], 0, 2);
+    page2([tags], 0, 0);
     let list = [], segments = 0, granule = 0;
     packets.forEach((p, i) => {
       const s = Math.floor(p.bytes.length / 255) + 1;
       if (segments + s > 255 || list.length >= 50) {
-        page(list, granule, 0);
+        page2(list, granule, 0);
         list = [];
         segments = 0;
       }
       list.push(p.bytes);
       segments += s;
       granule += p.frames;
-      if (i === packets.length - 1) page(list, Math.min(granule, preSkip + frames2), 4);
+      if (i === packets.length - 1) page2(list, Math.min(granule, preSkip + frames2), 4);
     });
     const out = new Uint8Array(pages.reduce((n, p) => n + p.length, 0));
     let at = 0;
@@ -1128,7 +1128,7 @@
       img.onerror = () => tryBase(i + 1).then(ok);
       img.src = `${ASSET_BASES[i]}frameSkins/Undertale/frame_monster.png`;
     });
-    checking = tryBase(0).then((found) => frameImages = found);
+    checking = tryBase(0).then((found2) => frameImages = found2);
     return checking;
   }
   function powerIcons(p) {
@@ -1151,7 +1151,7 @@
   function themeSpot(p) {
     const t = p.theme;
     if (!t || !t.url || !canHaveTheme(p.type, p.rarity)) return null;
-    const mark = (on) => document.querySelectorAll(".wz-gl-theme").forEach((x) => {
+    const mark2 = (on) => document.querySelectorAll(".wz-gl-theme").forEach((x) => {
       if (x.dataset.theme === t.url) x.classList.toggle("on", on);
     });
     return h("div", {
@@ -1161,7 +1161,7 @@
       title: "Click to play its theme",
       onclick: (e) => {
         e.stopPropagation();
-        if (playTheme(t, t.url, () => mark(false))) mark(true);
+        if (playTheme(t, t.url, () => mark2(false))) mark2(true);
       }
     }, h("span", { text: "\u266A" }));
   }
@@ -2054,8 +2054,8 @@
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
       try {
-        const clean = { ...draft, parts: draft.parts.map(({ sel, ...p }) => p) };
-        GM_setValue(KEY, JSON.stringify(clean));
+        const clean2 = { ...draft, parts: draft.parts.map(({ sel, ...p }) => p) };
+        GM_setValue(KEY, JSON.stringify(clean2));
       } catch (e) {
         console.warn("[Card Gallery] Couldn't save the draft", e);
       }
@@ -2173,6 +2173,14 @@
   var reviewPost = (key2, id) => admin("GET", `/v1/admin/post?id=${encodeURIComponent(id)}`, key2);
   var reviewDecide = (key2, id, approve, reason, edits) => admin("POST", "/v1/admin/decide", key2, { id, approve: !!approve, reason: reason || "", ...edits ? { edits } : {} });
   var reviewEdit = (key2, posts) => admin("POST", "/v1/admin/edit", key2, { posts });
+  var ownEditGet = (id) => authed("GET", `/v1/posts/edit?id=${encodeURIComponent(id)}`);
+  var ownEditSend = (id, edits, note) => authed("POST", "/v1/posts/edit", { id, edits, note: note || "" });
+  var ownEditCancel = (id) => authed("POST", "/v1/posts/edit/cancel", { id });
+  var reviewChange = async (key2, id) => {
+    const r = await admin("GET", `/v1/admin/change?id=${encodeURIComponent(id)}`, key2);
+    return { ...r, post: withArt({ id, ...r.post }) };
+  };
+  var reviewChangeDecide = (key2, id, approve, at, reason, edits) => admin("POST", "/v1/admin/change", key2, { id, approve: !!approve, at, reason: reason || "", ...edits ? { edits } : {} });
   var reviewRemove = (key2, id) => admin("POST", "/v1/admin/remove", key2, { id });
   var notesList = (key2, closed) => admin("GET", "/v1/admin/threads" + (closed ? "?status=closed" : ""), key2);
   var noteGet = (key2, id) => admin("GET", `/v1/admin/thread?id=${encodeURIComponent(id)}`, key2);
@@ -2928,7 +2936,9 @@
 
 /* list bar */
 .wz-gl-listbar { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; flex: none; }
-.wz-gl-filters { display: flex; gap: 6px; }
+.wz-gl-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.wz-gl-find { width: 190px; height: 32px; box-sizing: border-box; background: #000; color: #fff; border: 2px solid #777; border-radius: 0; padding: 0 8px; font: 13px ${DT}; }
+.wz-gl-find:focus { border-color: #fff; outline: none; }
 .wz-gl-filter { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; background: #000; border: 2px solid #777; color: #bbb; font: 13px ${DT}; cursor: pointer; }
 .wz-gl-filter:hover { border-color: #fff; color: #fff; }
 .wz-gl-filter .box { display: inline-block; width: 12px; height: 12px; border: 2px solid currentColor; font-size: 10px; line-height: 9px; text-align: center; }
@@ -2980,8 +2990,19 @@
     }));
     return server2.concat(waiting);
   }
-  function filtered(entries2, { mineOnly, likedOnly }) {
-    return entries2.filter((e) => (!mineOnly || e.mine) && (!likedOnly || e.vote === 1));
+  function filtered(entries2, { mineOnly, likedOnly, find }) {
+    const words = plainWords(find).split(" ").filter(Boolean);
+    return entries2.filter((e) => (!mineOnly || e.mine) && (!likedOnly || e.vote === 1) && (!words.length || found(e, words)));
+  }
+  var plainWords = (t) => String(t || "").replace(/\{\{stats:([^}]*)\}\}/gi, (m, a) => a.split("|").join("/")).replace(/\{#?[A-Za-z0-9]+[;|]([^{}]*)\}/g, "$1").replace(/[{}[\]_\\]/g, "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+  var texts = /* @__PURE__ */ new WeakMap();
+  function found(e, words) {
+    let t = texts.get(e.parts);
+    if (t === void 0) {
+      t = plainWords([e.kind === "set" ? e.title : "", e.author, ...e.parts.flatMap((p) => [p.name, p.desc, ...(p.tribes || []).map((x) => x.name)])].join(" \n "));
+      texts.set(e.parts, t);
+    }
+    return words.every((w) => t.includes(w));
   }
   function listFor(entries2, key2) {
     if (key2 === "new") return entries2.slice().sort((a, b) => a.days - b.days || b.score - a.score);
@@ -2991,6 +3012,7 @@
   function browseView(ctx) {
     const { state: state2 } = ctx;
     const list = listFor(filtered(ctx.entries, state2), state2.list);
+    const ranks = state2.find && state2.list !== "new" ? new Map(listFor(filtered(ctx.entries, { ...state2, find: "" }), state2.list).map((e, i) => [e.key, i + 1])) : null;
     const dir = state2.dir;
     state2.dir = null;
     const area = h("div", { class: "wz-gl-pagearea" });
@@ -3007,10 +3029,16 @@
       pagerEl
     );
     const el2 = h("div", { class: "wz-gl-browse" }, h("div", { class: "wz-gl-listbar" }, segBar(ctx, dir), filterButtons(ctx)), area, foot);
-    const items = list.map((e, i) => item(ctx, e, i + 1, state2.list));
+    const items = list.map((e, i) => item(ctx, e, ranks ? ranks.get(e.key) : i + 1, state2.list));
     let pages = [[]];
     let animate = dir;
     function layout() {
+      if (typeof state2.finding === "number") {
+        const b = el2.querySelector(".wz-gl-find"), at = state2.finding;
+        state2.finding = false;
+        b.focus({ preventScroll: true });
+        b.setSelectionRange(at, at);
+      }
       const H2 = area.clientHeight;
       const scrolling = scrollMode();
       area.classList.toggle("wz-gl-scroll", scrolling);
@@ -3018,7 +3046,7 @@
       const grid = h("div", { class: "wz-gl-grid" });
       area.replaceChildren(grid);
       if (!items.length) {
-        area.replaceChildren(h("div", { class: "wz-gl-empty wz-gl-dt", text: ctx.emptyText ? ctx.emptyText : state2.mineOnly && !ctx.entries.some((e) => e.mine) ? "* You haven't uploaded anything yet." : state2.likedOnly ? "* Nothing you've liked here yet." : "* Nothing here yet." }));
+        area.replaceChildren(h("div", { class: "wz-gl-empty wz-gl-dt", text: ctx.emptyText ? ctx.emptyText : state2.find ? `* Nothing found for "${state2.find}"${state2.list === "week" || state2.list === "month" ? " in this list. Try All Time" : ""}.` : state2.mineOnly && !ctx.entries.some((e) => e.mine) ? "* You haven't uploaded anything yet." : state2.likedOnly ? "* Nothing you've liked here yet." : "* Nothing here yet." }));
         pages = [[]];
         return show();
       }
@@ -3039,14 +3067,14 @@
         r.bottom = Math.max(r.bottom, t + it.offsetHeight);
       });
       pages = [];
-      let page = null, pageTop = 0;
+      let page2 = null, pageTop = 0;
       rows.forEach((r) => {
-        if (!page || r.bottom - pageTop > H2) {
-          page = [];
-          pages.push(page);
+        if (!page2 || r.bottom - pageTop > H2) {
+          page2 = [];
+          pages.push(page2);
           pageTop = r.top;
         }
-        for (let i = r.start; i <= r.end; i++) page.push(i);
+        for (let i = r.start; i <= r.end; i++) page2.push(i);
       });
       if (scrolling) {
         pages = [items.map((_, i) => i)];
@@ -3105,9 +3133,43 @@
         ctx.rerender();
       }
     }, h("span", { class: "box", text: state2[key2] ? "\u2713" : "" }), label);
+    let timer = null;
+    const go2 = () => {
+      clearTimeout(timer);
+      if (!box.isConnected || box.value.trim() === (state2.find || "").trim()) return;
+      state2.find = box.value;
+      state2.page = 0;
+      state2.finding = box.selectionStart ?? box.value.length;
+      ctx.rerender();
+    };
+    const box = h("input", {
+      type: "search",
+      class: "wz-gl-find",
+      placeholder: "Search",
+      title: "Card names, set names, card text, tribes and authors",
+      "aria-label": "Search the gallery",
+      maxLength: 60,
+      value: state2.find || "",
+      oninput: (e) => {
+        clearTimeout(timer);
+        if (!e.isComposing) timer = setTimeout(go2, 250);
+      },
+      oncompositionend: () => {
+        timer = setTimeout(go2, 250);
+      },
+      onkeydown: (e) => {
+        e.stopPropagation();
+        if (e.key === "Enter") go2();
+        if (e.key === "Escape") {
+          box.value = "";
+          go2();
+        }
+      }
+    });
     return h(
       "div",
       { class: "wz-gl-filters" },
+      box,
       toggle("mineOnly", "My posts", "Only what you've uploaded"),
       toggle("likedOnly", "Liked", "Only what you've liked")
     );
@@ -3178,6 +3240,7 @@
         ctx.onRemove && e.status === "approved" ? removeButton(ctx, e) : null,
         noteButton(ctx, e),
         ctx.themeButton ? ctx.themeButton(e) : null,
+        ctx.editButton ? ctx.editButton(e) : null,
         ctx.onDelete && e.mine ? ownButton(ctx, e) : null
       )
     );
@@ -3233,14 +3296,14 @@
         r.bottom = Math.max(r.bottom, t + it.offsetHeight);
       });
       pages = [];
-      let page = null, pageTop = 0;
+      let page2 = null, pageTop = 0;
       rows.forEach((r) => {
-        if (!page || r.bottom - pageTop > H2) {
-          page = [];
-          pages.push(page);
+        if (!page2 || r.bottom - pageTop > H2) {
+          page2 = [];
+          pages.push(page2);
           pageTop = r.top;
         }
-        for (let i = r.start; i <= r.end; i++) page.push(i);
+        for (let i = r.start; i <= r.end; i++) page2.push(i);
       });
       if (scrolling) {
         pages = [items.map((_, i) => i)];
@@ -4683,15 +4746,21 @@
     };
     function postView2(post) {
       const ed = st.edit[post.id];
-      const parts = post.parts.map((c, i) => ed ? ctx.editedPart(c, ed.parts[i]) : c);
       const saveBtn = ed ? button(st.busy || "Save changes", () => save(post), { primary: true }) : null;
-      if (saveBtn) saveBtn.disabled = !!st.busy || !ctx.editsFrom(ed, post);
+      const cards = h("div", { class: "wz-gl-ep-cards" });
+      const live = () => {
+        const now = post.parts.map((c, i) => ed ? ctx.editedPart(c, ed.parts[i]) : c);
+        cards.replaceChildren(...now.map((c) => h("div", { class: "wz-gl-zoom" }, tile(c, now))));
+        requestAnimationFrame(() => fitText(cards));
+        if (saveBtn) saveBtn.disabled = !!st.busy || !ctx.editsFrom(ed, post);
+      };
+      live();
       return h(
         "div",
         { class: "wz-gl-revpost" },
         h("div", { class: "wz-gl-revmeta" }, h("b", { text: post.title || "(no name)" }), h("span", { class: "dim", text: ` \xB7 by ${post.author} \xB7 #${post.id}` })),
-        h("div", { class: "wz-gl-ep-cards" }, parts.map((c) => h("div", { class: "wz-gl-zoom" }, tile(c, parts)))),
-        ed ? ctx.editBox(ed, post, { artOnly: true, reset: () => blankEdit(post), close: () => {
+        cards,
+        ed ? ctx.editBox(ed, post, { artOnly: true, live, reset: () => blankEdit(post), close: () => {
           delete st.edit[post.id];
           ctx.render();
         }, note: "Your changes show above. The author only gets a note if you write a reason." }) : null,
@@ -4758,7 +4827,399 @@
         (q || st.only) && !hit.length ? h("p", { class: "wz-gl-note", text: "Nothing found." }) : null
       );
     }
-    return { view, fresh };
+    return { view, fresh, keep };
+  }
+
+  // ../wizascript/packages/card-maker/gallery/markup.js
+  var MARKUP_CSS = `
+.wz-gl-mk { display: flex; flex-direction: column; gap: 3px; }
+.wz-gl-mk textarea { width: 100%; box-sizing: border-box; font: 13px/1.4 monospace; }
+.wz-gl-mkbar { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.wz-gl-mkbar button { background: #1a1a1a; color: #ddd; border: 1px solid #666; border-radius: 0; font: 12px Arial, sans-serif; height: 22px; min-width: 24px; padding: 0 7px; cursor: pointer; }
+.wz-gl-mkbar button:hover { border-color: #fff; color: #fff; }
+.wz-gl-mkbar button.sw { min-width: 18px; width: 18px; padding: 0; }
+.wz-gl-mkbar .gap { width: 6px; }
+.wz-gl-mkhint { font-size: 12px; color: #aaa; }
+.wz-gl-mkhint button { height: 20px; color: #41fcff; }
+.wz-gl-mkhint button.ul { color: #fff; text-decoration: underline; }
+`;
+  var MARK_COLORS = [["red", "Red"], ["orange", "Orange"], ["yellow", "Yellow"], ["lime", "Green"], ["aqua", "Aqua"], ["#0064ff", "Blue"], ["#d535d9", "Purple"], ["pink", "Pink"], ["gray", "Gray"]];
+  var clean = (n) => String(n || "").replace(/[​-‍⁠﻿]/g, "").trim();
+  var page = (k) => {
+    try {
+      const l = (typeof unsafeWindow !== "undefined" ? unsafeWindow : globalThis)[k];
+      return Array.isArray(l) ? l.map((c) => clean(c && c.name)) : [];
+    } catch (e) {
+      return [];
+    }
+  };
+  var SKIP = new Set([...KEYWORDS, ...TRIBES, ...TRIBES.map((t) => t + "s"), ...Object.keys(BASE_WORD_COLORS), "SWITCH", "Artifact", "Spell", "Monster", "Enchantment", "Card", "Deck", "Hand", "Turn", "Soul", "Gold"].map((x) => x.toLowerCase()));
+  function possibleNames(text, known, auto = []) {
+    const skip = new Set(auto.map((n) => clean(n).toLowerCase()));
+    const byName = /* @__PURE__ */ new Map();
+    for (const n of known) {
+      const k = clean(n.name);
+      if (k.length > 1 && !/[<>{}[\]_\\]/.test(k) && /\p{Lu}/u.test(k) && !SKIP.has(k.toLowerCase()) && !skip.has(k.toLowerCase()) && !byName.has(k)) byName.set(k, !!n.underline);
+    }
+    if (!byName.size || !text) return [];
+    const blank2 = (m) => " ".repeat(m.length);
+    let t = String(text).replace(/\\[A-Za-z0-9-]+/g, blank2).replace(/\{\{[^}]*\}\}|\{[^{}]*\}/g, blank2).replace(/_[^\n]+?_/g, blank2);
+    for (const n of [...skip].sort((a, b) => b.length - a.length)) if (n) t = t.replace(new RegExp(escapeRegExp(n), "gi"), blank2);
+    const re = new RegExp(`(?<![\\p{L}\\p{N}_])(${[...byName.keys()].sort((a, b) => b.length - a.length).map(escapeRegExp).join("|")})s?(?![\\p{L}\\p{N}_])`, "gu");
+    const out = [];
+    const seen = /* @__PURE__ */ new Set();
+    for (const m of t.matchAll(re)) if (!seen.has(m[1])) {
+      seen.add(m[1]);
+      out.push({ text: text.slice(m.index, m.index + m[0].length), at: m.index, underline: byName.get(m[1]) });
+    }
+    return out;
+  }
+  function mark(text, from, to, open, close, empty = "text") {
+    let s = text.slice(from, to);
+    const lead = s.length - s.trimStart().length, tail = s.trim() ? s.length - s.trimEnd().length : 0;
+    from += lead;
+    to -= tail;
+    s = text.slice(from, to);
+    if (s && s.length >= open.length + close.length && s.startsWith(open) && s.endsWith(close)) {
+      const inner2 = s.slice(open.length, s.length - close.length);
+      return { text: text.slice(0, from) + inner2 + text.slice(to), from, to: from + inner2.length };
+    }
+    if (s && text.slice(0, from).endsWith(open) && text.startsWith(close, to)) return { text: text.slice(0, from - open.length) + s + text.slice(to + close.length), from: from - open.length, to: to - open.length };
+    const inner = s || empty;
+    return { text: text.slice(0, from) + open + inner + close + text.slice(to), from: from + open.length, to: from + open.length + inner.length };
+  }
+  function leavePlain(text, from, to) {
+    if (from === to) {
+      while (from > 0 && /[\p{L}\p{N}]/u.test(text[from - 1])) from--;
+      while (to < text.length && /[\p{L}\p{N}]/u.test(text[to])) to++;
+    }
+    const s = text.slice(from, to).replace(/\\?([A-Za-z0-9-]+)/g, "\\$1");
+    return { text: text.slice(0, from) + s + text.slice(to), from, to: from + s.length };
+  }
+  function markupBox({ value, maxLength = 600, rows = 3, names = () => [], auto = () => [], onInput }) {
+    const area = h("textarea", { rows, maxLength, text: value || "", oninput: () => {
+      onInput(area.value);
+      hints();
+    } });
+    const hint = h("div", { class: "wz-gl-mkbar wz-gl-mkhint" });
+    const put = (r) => {
+      if (r.text.length > maxLength) return;
+      area.value = r.text;
+      area.focus();
+      area.setSelectionRange(r.from, r.to);
+      onInput(r.text);
+      hints();
+    };
+    const b = (label, title, run, props = {}) => h("button", { type: "button", title, onmousedown: (e) => e.preventDefault(), onclick: (e) => {
+      e.preventDefault();
+      run();
+    }, ...props }, label);
+    const wrap = (open, close, empty) => () => put(mark(area.value, area.selectionStart, area.selectionEnd, open, close, empty));
+    function hints() {
+      const known = [...page("allCards").filter((n) => !/\s/.test(n)).map((name) => ({ name })), ...page("allArtifacts").map((name) => ({ name, underline: true })), ...names()];
+      const found2 = possibleNames(area.value, known, [...gameCardNames(), ...auto()]).slice(0, 8);
+      hint.replaceChildren(...found2.length ? ["Mark as a name:", ...found2.map((f) => b(f.text, f.underline ? "Underline this name" : "Make this a card reference", () => put(f.underline ? mark(area.value, f.at, f.at + f.text.length, "_", "_") : mark(area.value, f.at, f.at + f.text.length, "{", "}")), { class: f.underline ? "ul" : "" }))] : []);
+    }
+    hints();
+    let tries = 0;
+    const wait = () => {
+      if (names().length || ++tries > 8) return hints();
+      setTimeout(wait, 700);
+    };
+    if (!names().length) setTimeout(wait, 700);
+    return h(
+      "div",
+      { class: "wz-gl-mk" },
+      h(
+        "div",
+        { class: "wz-gl-mkbar" },
+        b(h("span", { style: { color: "#41fcff" }, text: "Card" }), "Card reference: {Name}", wrap("{", "}", "Card name")),
+        b(h("u", { text: "Underline" }), "Artifact, quest or keyword: _text_", wrap("_", "_")),
+        b(h("span", { style: { background: "linear-gradient(90deg, rgba(0,255,255,.4) 50%, rgba(255,0,0,.4) 50%)" }, text: "Switch" }), "Switch text, blue then red: [[text]]", wrap("[[", "]]")),
+        b("Plain", "No colour or underline on this word: \\word", () => put(leavePlain(area.value, area.selectionStart, area.selectionEnd))),
+        h("span", { class: "gap" }),
+        MARK_COLORS.map(([c, name]) => b("", `${name}: {${c};text}`, wrap(`{${c};`, "}"), { class: "sw", style: { background: c }, "aria-label": `${name} text` }))
+      ),
+      area,
+      hint
+    );
+  }
+
+  // ../wizascript/packages/card-maker/gallery/own-edits.js
+  var OWN_EDITS_CSS = `
+.wz-gl-thbox.wide { --wz-gl-z: .85; width: min(860px, 94vw); }
+.wz-gl-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #333; }
+.wz-gl-pair .side { display: flex; flex-direction: column; gap: 3px; align-items: center; font-size: 12px; color: #aaa; }
+.wz-gl-pair .arrow { font-size: 22px; color: #888; }
+.wz-gl-pair .what { flex: 1 1 220px; font-size: 13px; }
+.wz-gl-pair .what del { color: #ff9c9c; text-decoration: none; }
+.wz-gl-pair .what ins { color: #9cff9c; text-decoration: none; }
+.wz-gl-pair .what div { overflow-wrap: anywhere; white-space: pre-wrap; }
+.wz-gl-blockwarn { color: #ffd84a; }
+`;
+  var LABEL = { name: "Name", desc: "Text", cost: "Cost", atk: "ATK", hp: "HP", rarity: "Rarity", soul: "Soul" };
+  var blank = (post) => ({ parts: post.parts.map(() => ({})), title: "" });
+  var toForm = (post, edits) => ({ parts: post.parts.map((_, i) => ({ ...(edits.parts || [])[i] || {} })), title: edits.title || "" });
+  function dialog(title, onClose) {
+    const box = h("div", { class: "wz-gl-thbox wide", role: "dialog", "aria-label": title });
+    const back = h("div", { class: "wz-gl-thback" }, box);
+    let from = null;
+    const esc2 = (e) => {
+      if (e.key === "Escape") close();
+    };
+    const close = () => {
+      document.removeEventListener("keydown", esc2);
+      back.remove();
+      if (onClose) onClose();
+    };
+    document.addEventListener("keydown", esc2);
+    back.addEventListener("mousedown", (e) => {
+      from = e.target;
+    });
+    back.addEventListener("click", (e) => {
+      if (e.target === back && from === back) close();
+    });
+    for (const ev of ["keydown", "keyup", "keypress"]) back.addEventListener(ev, (x) => {
+      if (ev === "keydown" && x.key === "Escape") close();
+      x.stopPropagation();
+    });
+    document.body.appendChild(back);
+    return { box, close };
+  }
+  function createOwnEdits(ctx) {
+    const mine = (id) => (ctx.acct.changes || []).find((c) => c.post === id) || null;
+    function ownButton2(e) {
+      if (!ctx.acct.changes || !e.mine || e.status !== "approved") return null;
+      const c = mine(e.id);
+      return h("button", {
+        type: "button",
+        class: `wz-nt-btn wz-gl-ownedit${c ? " unread" : ""}`,
+        text: "\u270E",
+        title: !c ? "Edit this post" : c.status === "pending" ? "Your edit is waiting for approval" : "Your edit wasn't accepted",
+        onclick: () => ownBox(e)
+      });
+    }
+    async function ownBox(e) {
+      const { box, close } = dialog("Edit post");
+      const post = { ...e, title: e.title || e.parts[0].name };
+      let ed = blank(post), note = "", problem = "", working = "";
+      const run = async (text, f) => {
+        working = text;
+        problem = "";
+        draw2();
+        try {
+          await f();
+        } catch (err) {
+          problem = ctx.errText(err);
+        }
+        working = "";
+        if (box.isConnected) draw2();
+      };
+      const got2 = (r) => {
+        if (r && r.changes) ctx.acct.changes = r.changes;
+        ctx.render();
+      };
+      function draw2() {
+        const c2 = mine(e.id), waiting = c2 && c2.status === "pending", at = box.scrollTop;
+        const send = button(working || (waiting ? "Send again" : "Send for approval"), () => run("Sending\u2026", async () => {
+          got2(await ownEditSend(e.id, ctx.editsFrom(ed, post), note));
+          ctx.say(`Sent your edit of "${post.title}". It shows once it's accepted.`);
+          close();
+        }), { primary: true });
+        const live = () => {
+          send.disabled = !!working || !ctx.editsFrom(ed, post);
+        };
+        live();
+        box.replaceChildren(...[
+          h("div", { class: "wz-gl-bar" }, h("b", { text: `Edit: ${post.title}` }), h("span", { class: "wz-gl-grow" }), button("Close", close)),
+          c2 && !waiting ? h("div", { class: "wz-gl-issues", text: `Your last edit wasn't accepted${c2.reason ? `: ${c2.reason}` : "."}` }) : null,
+          c2 ? h(
+            "div",
+            { class: "wz-gl-bar" },
+            waiting ? h("span", { class: "wait", text: `Waiting for approval: ${c2.what}` }) : null,
+            button(waiting ? "Take it back" : "Clear", () => run("Removing\u2026", async () => {
+              got2(await ownEditCancel(e.id));
+              ed = blank(post);
+              note = "";
+            }), { title: waiting ? "Keep the post as it is" : "Clear this message" })
+          ) : null,
+          problem ? h("div", { class: "wz-gl-issues", text: problem }) : null,
+          ctx.editBox(ed, post, { artOnly: true, tiles: true, live, note: "Your edit is checked first. Until then the post stays as it is, and it keeps its votes.", reset: () => {
+            ed = blank(post);
+            draw2();
+          }, close: false }),
+          h(
+            "div",
+            { class: "wz-gl-bar wz-gl-revactions", style: { marginTop: "8px" } },
+            send,
+            h("input", { type: "text", maxLength: 300, placeholder: "What did you change, and why? (optional)", value: note, oninput: (x) => {
+              note = x.target.value;
+            } })
+          )
+        ].filter(Boolean));
+        if (working) box.querySelectorAll("button, input, textarea, select").forEach((b) => {
+          b.disabled = true;
+        });
+        box.scrollTop = at;
+        requestAnimationFrame(() => fitText(box));
+      }
+      draw2();
+      box.querySelector("button").focus();
+      const c = mine(e.id);
+      if (c && c.status === "pending") run("Loading\u2026", async () => {
+        const r = await ownEditGet(e.id);
+        ed = toForm(post, r.edits);
+        note = r.note;
+      });
+    }
+    function draftText(p, parts, done) {
+      const { box, close } = dialog("Edit text", done);
+      const holder = h("div", { class: "wz-gl-zoom" });
+      const show = () => {
+        holder.replaceChildren(tile(p, parts));
+        requestAnimationFrame(() => fitText(holder));
+      };
+      box.append(
+        h("div", { class: "wz-gl-bar" }, h("b", { text: `Text: ${p.name || "(no name)"}` }), h("span", { class: "wz-gl-grow" }), button("Done", close, { primary: true })),
+        h("div", { class: "wz-gl-pair" }, holder, h("div", { class: "what" }, markupBox({ value: p.desc, rows: 6, names: ctx.names, auto: () => parts.filter((x) => x !== p).map((x) => x.name), onInput: (t) => {
+          p.desc = t;
+          show();
+        } })))
+      );
+      show();
+      box.querySelector("textarea").focus();
+    }
+    let list = [];
+    const got = {}, busy = {}, reason = {}, adjust = {};
+    let blocks = null;
+    const loadBlocks = () => {
+      if (!blocks) {
+        blocks = /* @__PURE__ */ new Set();
+        getBossRegistry().then((r) => {
+          blocks = new Set(r.cards.map((c) => c.key));
+          ctx.render();
+        }, () => {
+        });
+      }
+    };
+    function load2(x) {
+      if (got[x.id] && got[x.id].at === x.at) return;
+      got[x.id] = { at: x.at };
+      reviewChange(ctx.adminKey(), x.id).then((r) => {
+        got[x.id] = { at: x.at, r };
+        if (r.at !== x.at) x.at = got[x.id].at = r.at;
+        return Promise.all(r.post.parts.map(async (c, i) => r.edits.parts[i] && await bossSig(c) !== await bossSig(ctx.editedPart(c, r.edits.parts[i]))));
+      }).then((s) => {
+        got[x.id].sigs = s;
+        ctx.render();
+      }, (e) => {
+        got[x.id].error = ctx.errText(e);
+        ctx.render();
+      });
+    }
+    async function act(x, approve) {
+      const { r } = got[x.id];
+      const own = approve && adjust[x.id] ? ctx.editsFrom(adjust[x.id], r.post) : null;
+      if (approve && adjust[x.id] && !own) return ctx.say("Nothing is different from the post any more. Press Don't accept instead.");
+      busy[x.id] = approve ? "Accepting\u2026" : "Refusing\u2026";
+      ctx.render();
+      try {
+        await reviewChangeDecide(ctx.adminKey(), x.id, approve, r.at, reason[x.id], own && JSON.stringify(own) !== JSON.stringify(ctx.editsFrom(toForm(r.post, r.edits), r.post)) ? own : null);
+        if (approve) ctx.accepted(x.id, (own || r.edits).parts || []);
+        list = list.filter((y) => y !== x);
+        delete got[x.id];
+        delete adjust[x.id];
+        delete reason[x.id];
+        ctx.say(approve ? `Changed "${x.title}". The gallery can take a few minutes to show it everywhere.` : `"${x.title}" stays as it was.`);
+        if (approve) ctx.changedGallery();
+      } catch (e) {
+        if (e.code === "changed") {
+          delete got[x.id];
+          delete adjust[x.id];
+        }
+        ctx.say(`Couldn't do that: ${ctx.errText(e)}`);
+      }
+      delete busy[x.id];
+      ctx.render();
+    }
+    const diff = (a, b) => Object.keys(LABEL).filter((k) => (a[k] ?? "") !== (b[k] ?? "")).map((k) => h("div", {}, h("b", { text: `${LABEL[k]}: ` }), h("del", { text: String(a[k] ?? "") || "(none)" }), " \u2192 ", h("ins", { text: String(b[k] ?? "") || "(none)" })));
+    function one(x) {
+      load2(x);
+      const g = got[x.id] || {};
+      const { r } = g;
+      const head = h("div", { class: "wz-gl-revmeta" }, h("b", { text: x.title }), h("span", { class: "dim", text: ` \xB7 by ${x.author} \xB7 #${x.id} \xB7 ${new Date(x.at).toLocaleString()} \xB7 changes: ${x.what}` }));
+      if (!r) return h("div", { class: "wz-gl-revpost" }, head, h("p", { class: "wz-gl-note", text: g.error ? `Couldn't load it: ${g.error}` : "Loading\u2026" }));
+      const ed = adjust[x.id];
+      const pairs = h("div", {});
+      const accept = button("", () => act(x, true), { primary: true }), refuse = button("Don't accept", () => act(x, false), { title: "The post stays as it was" });
+      const draw2 = () => {
+        const now = ed ? ctx.editsFrom(ed, r.post) || { parts: [] } : r.edits;
+        const after = r.post.parts.map((c, i) => ctx.editedPart(c, now.parts[i]));
+        pairs.replaceChildren(...[
+          now.title && now.title !== r.post.title && r.post.kind === "set" ? h("div", { class: "wz-gl-pair" }, h("div", { class: "what" }, h("b", { text: "Set name: " }), h("del", { text: r.post.title }), " \u2192 ", h("ins", { text: now.title }))) : null,
+          ...r.post.parts.map((c, i) => !now.parts[i] ? null : h(
+            "div",
+            { class: "wz-gl-pair" },
+            h("div", { class: "side" }, h("div", { class: "wz-gl-zoom" }, tile(c, r.post.parts)), "Now"),
+            h("span", { class: "arrow", text: "\u2192" }),
+            h("div", { class: "side" }, h("div", { class: "wz-gl-zoom" }, tile(after[i], after)), "After"),
+            h(
+              "div",
+              { class: "what" },
+              diff(c, after[i]),
+              now.parts[i].art ? h("div", {}, h("b", { text: "New art" })) : null,
+              blocks && blocks.has(`${x.id}:${i}`) && g.sigs && g.sigs[i] ? h("div", { class: "wz-gl-blockwarn", text: "\u26A0 This card has block code, written for how it is now. If you accept, check its blocks." }) : null
+            )
+          ))
+        ].filter(Boolean));
+        accept.textContent = busy[x.id] || (ed ? "Accept my version" : "Accept");
+        requestAnimationFrame(() => fitText(pairs));
+      };
+      draw2();
+      accept.disabled = refuse.disabled = !!busy[x.id];
+      return h(
+        "div",
+        { class: "wz-gl-revpost" },
+        head,
+        r.note ? h("p", { class: "wz-gl-note", text: `${x.author} says: ${r.note}` }) : null,
+        r.stale ? h("p", { class: "wz-gl-note", text: "You changed this post after they sent this. Only what they changed is replaced." }) : null,
+        pairs,
+        ed ? ctx.editBox(ed, r.post, { artOnly: true, live: draw2, note: "Your version of their edit. They get a note saying what changed.", reset: () => {
+          adjust[x.id] = toForm(r.post, r.edits);
+          ctx.render();
+        }, resetLabel: "Back to theirs", close: () => {
+          delete adjust[x.id];
+          ctx.render();
+        } }) : null,
+        h(
+          "div",
+          { class: "wz-gl-bar wz-gl-revactions" },
+          accept,
+          refuse,
+          h("input", { type: "text", maxLength: 300, placeholder: "Reason (optional; sent to them as a note)", value: reason[x.id] || "", oninput: (e) => {
+            reason[x.id] = e.target.value;
+          } }),
+          button("Note\u2026", () => ctx.noteOn({ id: x.id, title: x.title }), { title: "Ask the author something before deciding" }),
+          ed ? null : button("Adjust\u2026", () => {
+            adjust[x.id] = toForm(r.post, r.edits);
+            ctx.render();
+          }, { title: "Change their edit before accepting it" })
+        )
+      );
+    }
+    function view(refresh) {
+      loadBlocks();
+      return h(
+        "div",
+        {},
+        h("div", { class: "wz-gl-bar" }, h("b", { text: `${list.length} edit${list.length === 1 ? "" : "s"} waiting` }), h("span", { class: "wz-gl-grow" }), button("\u21BB Refresh", refresh)),
+        h("p", { class: "wz-gl-note", text: "Edits authors want on posts that are in the gallery. Nothing changes until you accept." }),
+        h("div", { class: "wz-gl-revposts" }, list.map(one))
+      );
+    }
+    return { ownButton: ownButton2, draftText, view, count: () => list.length, setWaiting(l) {
+      list = Array.isArray(l) ? l : [];
+    } };
   }
 
   // ../wizascript/packages/card-maker/gallery/panel.js
@@ -4860,7 +5321,8 @@
 .wz-gl-edrow { display: flex; flex-wrap: wrap; gap: 8px; }
 .wz-gl-edf { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: #bbb; }
 .wz-gl-edf input[type=number] { width: 56px; }
-.wz-gl-edf textarea { width: 100%; box-sizing: border-box; }
+.wz-gl-edpair { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; border-top: 1px solid #333; padding-top: 8px; }
+.wz-gl-edpair > .wz-gl-edcard { flex: 1 1 320px; border-top: 0; padding-top: 0; }
 .wz-gl-was { margin: 4px 0 6px 14px; padding-left: 8px; border-left: 2px solid #555; font-size: 13px; }
 .wz-gl-wastext { color: #ccc; white-space: pre-wrap; }
 .wz-gl-hreason { color: #ffb4b4; }
@@ -4915,7 +5377,7 @@ ${TILE_CSS}
 ${BROWSE_CSS}
 ${CONTEST_CSS}
 ${KEYBOX_CSS}
-${BOSS_POOL_CSS}${THEMES_CSS + EDIT_POSTS_CSS}
+${BOSS_POOL_CSS}${THEMES_CSS + EDIT_POSTS_CSS + MARKUP_CSS + OWN_EDITS_CSS}
 ${NOTES_CSS}
 `;
   function injectStyle() {
@@ -4943,7 +5405,7 @@ ${NOTES_CSS}
       delete draft2.browseProto;
       saveDraft();
     }
-    const browse = { list: "new", page: 0, dir: null, mineOnly: false, likedOnly: false };
+    const browse = { list: "new", page: 0, dir: null, mineOnly: false, likedOnly: false, find: "" };
     if (draft2.proto) {
       delete draft2.proto;
       saveDraft();
@@ -4959,7 +5421,7 @@ ${NOTES_CSS}
     let lastUpload = null;
     let uploading = false;
     let submitTo = null;
-    const acct = { loaded: false, loading: false, account: null, cooldownUntil: null, votes: {}, posts: [], themes: null, contest: null, error: "", at: 0 };
+    const acct = { loaded: false, loading: false, account: null, cooldownUntil: null, votes: {}, posts: [], themes: null, changes: null, contest: null, error: "", at: 0 };
     let linking = null;
     const gal = { approved: [], totals: {}, base: {}, at: 0, loading: false, error: "" };
     const voteQueue = createVoteQueue({
@@ -4990,6 +5452,20 @@ ${NOTES_CSS}
       editBox: (...a) => editBox(...a),
       editsFrom: (...a) => editsFrom(...a),
       editedPart: (...a) => editedPart(...a)
+    });
+    const ownEdits = createOwnEdits({
+      acct,
+      adminKey: () => reviewerKey2(),
+      render: () => render(),
+      say: (t) => say(t),
+      errText: (e) => errText(e),
+      editBox: (...a) => editBox(...a),
+      editsFrom: (...a) => editsFrom(...a),
+      editedPart: (...a) => editedPart(...a),
+      names: () => galleryNames(),
+      changedGallery: () => refreshGallery(true),
+      accepted: (id, parts) => editPosts.keep(id, parts),
+      noteOn: (p) => noteOn(p)
     });
     const themes = createThemes({ adminKey: () => reviewerKey2(), isOwner: () => isOwner(), acct, render: () => render(), say: (t) => say(t), errText: (e) => errText(e), changed: () => {
       gal.at = 0;
@@ -5045,6 +5521,7 @@ ${NOTES_CSS}
         const r = await reviewPending(key2);
         rev.list = r && r.posts || [];
         themes.setWaiting(r && r.themes);
+        ownEdits.setWaiting(r && r.changes);
         rev.error = "";
         rev.at = Date.now();
         for (const p of rev.list) {
@@ -5114,48 +5591,62 @@ ${NOTES_CSS}
       return RARITIES.map((r) => `${set ? set[1] : "BASE"}_${r}`);
     };
     const SOULS = ["DETERMINATION", "BRAVERY", "INTEGRITY", "JUSTICE", "KINDNESS", "PATIENCE", "PERSEVERANCE", "SWITCH"];
+    const galleryNames = () => {
+      if (!gal.at && !gal.loading && !gal.error) refreshGallery();
+      return gal.approved.flatMap((p) => (p.parts || []).filter((c) => c.name).map((c) => ({ name: c.name, underline: c.type === "Artifact" })));
+    };
     function editBox(ed, post, opts = {}) {
       const cur = (i) => editedPart(post.parts[i], ed.parts[i]);
+      const tiles = post.parts.map(() => opts.tiles ? h("div", { class: "wz-gl-zoom" }) : null);
+      const show = () => {
+        const all = post.parts.map((_, i) => cur(i));
+        tiles.forEach((t, i) => {
+          if (t) {
+            t.replaceChildren(tile(all[i], all));
+            requestAnimationFrame(() => fitText(t));
+          }
+        });
+      };
+      const changedNow = () => {
+        show();
+        if (opts.live) opts.live();
+      };
       const set = (i, k, v) => {
         const e = ed.parts[i];
-        if (v === void 0 || v === post.parts[i][k]) delete e[k];
+        if (v === void 0 || v === post.parts[i][k] || v === "" && !post.parts[i][k]) delete e[k];
         else e[k] = v;
+        changedNow();
       };
       const field = (label, input) => h("label", { class: "wz-gl-edf" }, h("span", { text: label }), input);
-      const text = (i, k, max) => h("input", { type: "text", maxLength: max, value: cur(i)[k] || "", onchange: (ev) => {
-        set(i, k, ev.target.value.trim() || void 0);
-        render();
-      } });
-      const num = (i, k) => h("input", { type: "number", min: 0, max: 99, step: 1, value: cur(i)[k] ?? "", onchange: (ev) => {
+      const text = (i, k, max) => h("input", { type: "text", maxLength: max, value: cur(i)[k] || "", oninput: (ev) => set(i, k, ev.target.value.trim() || void 0) });
+      const num = (i, k) => h("input", { type: "number", min: 0, max: 99, step: 1, value: cur(i)[k] ?? "", oninput: (ev) => {
         const n = parseInt(ev.target.value, 10);
         set(i, k, Number.isInteger(n) ? Math.max(0, Math.min(99, n)) : void 0);
-        render();
       } });
       const pick = (i, k, list) => h(
         "select",
-        { onchange: (ev) => {
-          set(i, k, ev.target.value || void 0);
-          render();
-        } },
+        { onchange: (ev) => set(i, k, ev.target.value || void 0) },
         [.../* @__PURE__ */ new Set(["", ...list, cur(i)[k] || ""])].map((v) => h("option", { value: v, text: v || "(none)", selected: (cur(i)[k] || "") === v }))
       );
       const cards = post.parts.map((c, i) => {
         const stats = c.type === "Monster" || c.type === "Spell";
+        const flat = c.picture && !opts.artOnly;
         const pic2 = h("input", { type: "file", accept: "image/png", onchange: async (ev) => {
           const f = ev.target.files[0];
           if (!f) return;
           if (f.type !== "image/png") return say("The picture must be a PNG.");
           if (f.size > 150 * 1024) return say("That picture is over 150 KB.");
-          const e = ed.parts[i];
+          const e = ed.parts[i], data = await readPng(f);
           delete e.art;
           delete e.picture;
-          e[c.picture && !opts.artOnly ? "picture" : "art"] = await readPng(f);
-          render();
+          e[flat ? "picture" : "art"] = data;
+          changedNow();
         } });
-        return h(
+        const box = h(
           "div",
           { class: "wz-gl-edcard" },
           h("b", { text: `${post.parts.length > 1 ? `Card ${i + 1}: ` : ""}${c.type}` }),
+          c.picture && opts.artOnly ? h("div", { class: "wz-gl-note", text: "This one is only a picture. Add its art, and it's drawn as a card with the text and stats you give it here." }) : null,
           h(
             "div",
             { class: "wz-gl-edrow" },
@@ -5165,30 +5656,29 @@ ${NOTES_CSS}
             field("Rarity", pick(i, "rarity", rarityList(c))),
             field("Soul", pick(i, "soul", SOULS))
           ),
-          field("Text", h("textarea", { rows: 2, maxLength: 600, text: cur(i).desc || "", onchange: (ev) => {
-            set(i, "desc", ev.target.value.trim());
-            render();
-          } })),
-          field(c.picture && !opts.artOnly ? "Picture (full card PNG)" : "Art (PNG)", pic2)
+          h("div", { class: "wz-gl-edf" }, h("span", { text: "Text" }), markupBox({ value: cur(i).desc, names: galleryNames, auto: () => post.parts.filter((x) => x !== c).map((x) => x.name), onInput: (t) => set(i, "desc", t.trim()) })),
+          field(flat ? "Picture (full card PNG)" : "Art (PNG)", pic2)
         );
+        return tiles[i] ? h("div", { class: "wz-gl-edpair" }, tiles[i], box) : box;
       });
+      show();
       return h(
         "div",
         { class: "wz-gl-edit" },
         h("div", { class: "wz-gl-note", text: opts.note || "Your changes show above. Approving sends the author a note saying what changed (and your reason, if you wrote one)." }),
-        post.kind === "set" ? field("Set name", h("input", { type: "text", maxLength: 40, value: ed.title || post.title, onchange: (ev) => {
+        post.kind === "set" ? field("Set name", h("input", { type: "text", maxLength: 40, value: ed.title || post.title, oninput: (ev) => {
           ed.title = ev.target.value.trim();
-          render();
+          changedNow();
         } })) : null,
         cards,
         h(
           "div",
           { class: "wz-gl-bar" },
-          button("Undo my changes", opts.reset || (() => {
+          button(opts.resetLabel || "Undo my changes", opts.reset || (() => {
             rev.edit[post.id] = { parts: post.parts.map(() => ({})), title: "" };
             render();
           })),
-          button("Close", opts.close || (() => {
+          opts.close === false ? null : button("Close", opts.close || (() => {
             delete rev.edit[post.id];
             render();
           }), { title: "Stop changing it (your changes are dropped)" })
@@ -5211,14 +5701,26 @@ ${NOTES_CSS}
       const one = (p) => {
         const raw = uploadPost(p);
         const ed = rev.edit[p.id];
-        const changed5 = !!editsFor(p.id);
-        const post = raw && ed ? { ...raw, title: raw.kind === "set" && ed.title || raw.title, parts: raw.parts.map((c, i) => editedPart(c, ed.parts[i])) } : raw;
+        const asEdited = () => raw && ed ? { ...raw, title: raw.kind === "set" && ed.title || raw.title, parts: raw.parts.map((c, i) => editedPart(c, ed.parts[i])) } : raw;
+        const post = asEdited();
         const reason = h("input", { type: "text", placeholder: "Reason (optional; sent to them as a note they can answer)", maxLength: 300, value: rev.reasons[p.id] || "", oninput: (e) => {
           rev.reasons[p.id] = e.target.value;
         } });
-        const approveBtn = button(rev.busy[p.id] || (changed5 ? "Approve with changes" : "Approve"), () => decide(p.id, true), { primary: true, title: changed5 ? "Add it with your changes; the author gets a note" : p.contest ? "Accept it into the contest" : "Add it to the gallery (one commit on the gallery branch)" });
+        const approveBtn = button("", () => decide(p.id, true), { primary: true, title: p.contest ? "Accept it into the contest" : "Add it to the gallery (one commit on the gallery branch)" });
         const rejectBtn = button("Reject", () => decide(p.id, false), { title: "Don't add it; the author sees it as not approved" });
         approveBtn.disabled = rejectBtn.disabled = !!rev.busy[p.id] || !post;
+        const shown = post ? h("div", { class: `wz-gl-item${p.kind === "set" ? " set" : ""}` }) : null;
+        const live = () => {
+          const x = asEdited();
+          approveBtn.textContent = rev.busy[p.id] || (editsFor(p.id) ? "Approve with changes" : "Approve");
+          if (!shown) return;
+          shown.replaceChildren(...[
+            p.kind === "set" ? h("div", { class: "wz-gl-sethead" }, h("div", { class: "wz-gl-setname", text: x.title })) : null,
+            h("div", { class: "wz-gl-row" }, x.parts.map((c) => hoverable(h("div", { class: "wz-gl-zoom" }, tile(c, x.parts)), c, null)))
+          ].filter(Boolean));
+          requestAnimationFrame(() => fitText(shown));
+        };
+        live();
         return h(
           "div",
           { class: "wz-gl-revpost" },
@@ -5231,12 +5733,7 @@ ${NOTES_CSS}
             h("b", { text: p.author }),
             h("span", { class: "dim", text: ` \xB7 ${new Date(p.postedAt).toLocaleString()} \xB7 #${p.id}` })
           ),
-          post ? h(
-            "div",
-            { class: `wz-gl-item${p.kind === "set" ? " set" : ""}` },
-            p.kind === "set" ? h("div", { class: "wz-gl-sethead" }, h("div", { class: "wz-gl-setname", text: post.title })) : null,
-            h("div", { class: "wz-gl-row" }, post.parts.map((c) => hoverable(h("div", { class: "wz-gl-zoom" }, tile(c, post.parts)), c, null)))
-          ) : h("p", { class: "wz-gl-note", text: "Loading its cards\u2026" }),
+          shown || h("p", { class: "wz-gl-note", text: "Loading its cards\u2026" }),
           h(
             "div",
             { class: "wz-gl-bar wz-gl-revactions" },
@@ -5250,7 +5747,7 @@ ${NOTES_CSS}
             }, { title: "Change its name, text, picture or stats before approving" }) : null
           ),
           themes.uploadRows(p.id, post),
-          isOwner() && raw && ed ? editBox(ed, raw) : null,
+          isOwner() && raw && ed ? editBox(ed, raw, { live }) : null,
           contextBox(p, post)
         );
       };
@@ -5335,7 +5832,7 @@ ${NOTES_CSS}
         if (staffNotes()) sections.push(["notes", "Notes", notes.staffUnread()]);
         sections.push(["log", "Log", 0]);
       }
-      if (isOwner()) sections.push(["contests", "Contests", 0], ["reviewers", "Reviewers", 0], ["switches", "Kill switches", 0], ["boss", "Boss pool", 0], ["edit", "Edit cards", 0]);
+      if (isOwner()) sections.push(["changes", "Post edits", ownEdits.count()], ["contests", "Contests", 0], ["reviewers", "Reviewers", 0], ["switches", "Kill switches", 0], ["boss", "Boss pool", 0], ["edit", "Edit cards", 0]);
       if (!sections.some(([k]) => k === rev.section)) {
         rev.section = sections[0][0];
         if (rev.section === "judging") contests.loadJudging(true);
@@ -5344,7 +5841,7 @@ ${NOTES_CSS}
       const body = rev.section === "themes" ? themes.view(themePost, () => {
         refreshReview(true);
         refreshGallery(true);
-      }, gal.approved) : rev.section === "edit" ? editPosts.view() : rev.section === "boss" ? bossPool.view() : rev.section === "notes" ? notes.staffView() : rev.section === "log" ? logView() : rev.section === "reviewers" ? reviewersView() : rev.section === "switches" ? switchesView() : rev.section === "judging" ? contests.judgingView() : rev.section === "contests" ? contests.manageView() : uploadsView();
+      }, gal.approved) : rev.section === "changes" ? ownEdits.view(() => refreshReview(true)) : rev.section === "edit" ? editPosts.view() : rev.section === "boss" ? bossPool.view() : rev.section === "notes" ? notes.staffView() : rev.section === "log" ? logView() : rev.section === "reviewers" ? reviewersView() : rev.section === "switches" ? switchesView() : rev.section === "judging" ? contests.judgingView() : rev.section === "contests" ? contests.manageView() : uploadsView();
       const count = (n) => n ? h("span", { class: "n", text: String(n) }) : null;
       const menu = h(
         "div",
@@ -5441,6 +5938,8 @@ ${NOTES_CSS}
       theme_approve: "approved a theme on",
       theme_reject: "refused a theme on",
       theme_remove: "took down a theme on",
+      change_accept: "accepted an edit of",
+      change_reject: "didn't accept an edit of",
       score: "scored",
       note_open: "started a note on",
       note_close: "closed the note on",
@@ -5699,7 +6198,7 @@ ${NOTES_CSS}
         h("p", { class: "wz-gl-note", text: "Stop the server answering players, one area at a time. Your key keeps working, so you can switch it back from here. Browsing approved posts still works (they're on GitHub)." }),
         row("gallery", "Card Gallery", "Uploads, votes, totals, notes, contests, and review for every key but yours."),
         row("stats", "Usage Statistics", "Statistics, sending games, Profile and History extras. Games wait on players' devices; Download / Delete My Data still work."),
-        row("watch", "Live matches", "Watching Boss Mode matches: new rooms, watching, the home page list. Live ones are closed."),
+        row("watch", "Live matches", "Watching matches (Boss Mode and Deltacards): the home page list and watching. Boss rooms are closed; two-player matches go on."),
         row("duel", "Multiplayer", "Deltacards matches between players: new rooms, joining, the list. Open rooms and running matches are closed."),
         duelsView(),
         h("div", { class: "wz-gl-bar", style: { marginTop: "8px" } }, note),
@@ -5806,7 +6305,7 @@ ${NOTES_CSS}
       acct.loading = true;
       try {
         const me = await getMe();
-        Object.assign(acct, { loaded: true, account: me.account || null, cooldownUntil: me.cooldownUntil || null, votes: me.votes || {}, posts: me.posts || [], themes: Array.isArray(me.themes) ? me.themes : null, contest: me.contest || null, error: "", at: Date.now() });
+        Object.assign(acct, { loaded: true, account: me.account || null, cooldownUntil: me.cooldownUntil || null, votes: me.votes || {}, posts: me.posts || [], themes: Array.isArray(me.themes) ? me.themes : null, changes: Array.isArray(me.changes) ? me.changes : null, contest: me.contest || null, error: "", at: Date.now() });
         accountChanged(acct.account, acct.cooldownUntil);
         if (acct.account) notes.refreshMine(force);
         pruneUploads(Object.fromEntries(acct.posts.map((p) => [p.id, p.status])), new Set(gal.approved.map((p) => p.id)));
@@ -6382,6 +6881,7 @@ ${NOTES_CSS}
           zoom,
           type,
           name,
+          p.picture ? null : button("Edit text", () => ownEdits.draftText(p, sameSet(), changed4), { title: "Change its text, with colours and card names" }),
           themes.draftRow(p, changed4),
           h("small", { class: "wz-gl-from", text: `${SOURCE_LABEL[p.source] || p.source} \xB7 ${p.editorGroup}${p.note ? " \xB7 " + p.note : ""}`, title: `${p.from} \xB7 ${p.editorGroup}${p.artFrom ? " \xB7 art from " + p.artFrom : ""}${p.note ? " \xB7 " + p.note : ""}` })
         );
@@ -6545,6 +7045,7 @@ ${NOTES_CSS}
         }, { primary: true }) : button("See my posts", () => {
           browse.mineOnly = true;
           browse.likedOnly = false;
+          browse.find = "";
           browse.list = "new";
           browse.page = 0;
           lastUpload = null;
@@ -6620,6 +7121,7 @@ ${NOTES_CSS}
         onRemove: reviewerKey2() && (role() === "owner" || role() === "reviewer") ? removePost : null,
         onDelete: deleteMine,
         themeButton: (e) => themes.ownButton(e),
+        editButton: (e) => ownEdits.ownButton(e),
         // ✉: staff start a note on a post; authors open the note on theirs.
         onNote: staffNotes() ? (e) => noteOn({ id: e.id, title: e.title }) : null,
         noteFor: (e) => e.mine ? notes.mineFor(e.id) : null,
@@ -6643,7 +7145,7 @@ ${NOTES_CSS}
       el: panel,
       isOpen: () => open,
       isReviewer: () => !!reviewerKey2() && role() !== "player",
-      pendingCount: () => !reviewerKey2() ? 0 : isJudge() ? contests.unscored() : rev.list.length + (role() === "owner" ? themes.count() : 0) + (staffNotes() ? notes.staffUnread() : 0),
+      pendingCount: () => !reviewerKey2() ? 0 : isJudge() ? contests.unscored() : rev.list.length + (role() === "owner" ? themes.count() + ownEdits.count() : 0) + (staffNotes() ? notes.staffUnread() : 0),
       // A "new message" popup was clicked: open that note.
       openNote(id) {
         notes.reset();
@@ -6846,7 +7348,7 @@ a { color: #8ec5ff; }
     if (forgetKey() && message) toast(message);
   }
   var openDialog = null;
-  function dialog(title, body) {
+  function dialog2(title, body) {
     closeDialog();
     const close = button("Close", () => closeDialog(), { cls: "wz-site-dclose" });
     const box = h(
@@ -6881,13 +7383,13 @@ a { color: #8ec5ff; }
     toastTimer = setTimeout(() => toastEl.classList.remove("on"), 5e3);
   }
   function openKeyDialog() {
-    dialog("Redeem Key", keyBox({ reviewWhere: "in the top bar" }));
+    dialog2("Redeem Key", keyBox({ reviewWhere: "in the top bar" }));
   }
   function openDeviceDialog() {
-    dialog(DEVICE_TITLE, deviceBox({ notLinked: "Link your account first (Link my account in Browse or Submit), or redeem a code from a linked device." }));
+    dialog2(DEVICE_TITLE, deviceBox({ notLinked: "Link your account first (Link my account in Browse or Submit), or redeem a code from a linked device." }));
   }
   function openHelp() {
-    dialog("Card Gallery", h(
+    dialog2("Card Gallery", h(
       "div",
       { class: "wz-site-help" },
       h("p", { text: "Custom Undercards cards made by players, the same gallery as Wizascript's Card Maker." }),
