@@ -17,6 +17,7 @@
 
 import { PRIVACY_URL } from "@wz/core/privacy.js";
 import "./setup.js"; // must stay first: storage + asset origin for the code below
+import "./card-names.js";
 import { buildGalleryPanel } from "@wz/card-maker/gallery/panel.js";
 import { reviewerKey, reviewerWho, keyBox, keyButton, deviceButton, forgetKey as dropKey, recheckKey, onKeyChange, deviceBox, DEVICE_TITLE } from "@wz/card-maker/gallery/keybox.js";
 import { newNoteAlerts, alertText } from "@wz/card-maker/gallery/notes.js";

@@ -1,4 +1,4 @@
-// Wizascript Card Gallery website 0.1.0-dev25 (gallery code from Wizascript 1.10.0). Built by build.mjs from src/; edit src/, not this file.
+// Wizascript Card Gallery website 0.1.0-dev26 (gallery code from Wizascript 1.10.0). Built by build.mjs from src/; edit src/, not this file.
 (() => {
   // ../wizascript/packages/core/privacy.js
   var PRIVACY_URL = "https://github.com/theWiza2341/Wizascript/blob/main/legal/PRIVACY.md";
@@ -67,6 +67,622 @@
   };
   window.WZ_ASSET_ORIGIN = "https://undercards.net";
 
+  // src/card-names.js
+  window.WZ_CARD_NAMES = [
+    "ACT Button",
+    "Absolute Pack",
+    "Abstract Art",
+    "Action Figures",
+    "Aesthetic Aaron",
+    "Allergic Temmie",
+    "Angel Doll",
+    "Angel of Death",
+    "Anime Sword",
+    "Annoying Dog",
+    "Another Chance",
+    "Apoca Duck",
+    "Arcade Bat",
+    "Arcade Machine",
+    "Arcade Mew Mew",
+    "Arcade Samurai",
+    "Arcane Codes",
+    "Armored Undyne",
+    "Asgore's Truck",
+    "Asriel Dreemurr",
+    "BIG SHOT!!!",
+    "Bag o' Goodies",
+    "Baking Queen",
+    "Ball Dancer",
+    "Ball Person",
+    "Battle Ball",
+    "Berdly Plush",
+    "Berdly Statue",
+    "Big Bob",
+    "Big Bomb",
+    "Big Hat Charles",
+    "Big Mine",
+    "Big Mouth",
+    "Biker Lancer",
+    "Black Knife",
+    "Blitz Quiz",
+    "Blockler B",
+    "Blockler O",
+    "Bloody Tree",
+    "Blowing Rabbick",
+    "Blue House",
+    "Blue Laser",
+    "Blue Rose",
+    "Blue Snail",
+    "Bone Box",
+    "Bone Drawer",
+    "Bone Painting",
+    "Book Register",
+    "Box Splitter",
+    "Boxed Body",
+    "Breaking Love",
+    "Bridge Seed",
+    "Broken Car",
+    "Broken Key",
+    "Broken NEO",
+    "Broken Pillar",
+    "Burger Bush",
+    "Burning Snail",
+    "Business Dude",
+    "Business Snail",
+    "Butler Ralsei",
+    "Buttercup Treat",
+    "CLICK HERE TO DIE",
+    "Cafe Jukebox",
+    "Cafe Table",
+    "Caged Jester",
+    "Caged Kings",
+    "Call for Help",
+    "Call of the Grave",
+    "Candy Dish",
+    "Captain Rouxls",
+    "Carnival Tent",
+    "Cash Register",
+    "Casino Sans",
+    "Casual Guard 1",
+    "Casual Guard 2",
+    "Casual Undyne",
+    "Catty's Dad",
+    "Cell Key",
+    "Ceroba Ketsukane",
+    "Change of Winds",
+    "Chaos Blaster",
+    "Chaos Bomb",
+    "Chaos Duck",
+    "Cheese Block",
+    "Chef Rouxls",
+    "Cherry Tree",
+    "Christmas Tree",
+    "Chujin Tombstone",
+    "Clam Boy",
+    "Clam Girl",
+    "Clean Rabbick",
+    "Clover Head",
+    "Clover Hydra",
+    "Club Chaos",
+    "Coat Rack",
+    "Coffee Man",
+    "Cold Winter",
+    "Control Panel",
+    "Control Wire",
+    "Cooking Poster",
+    "Cool Bone",
+    "Cool Papyrus",
+    "Cool Vulkin",
+    "Cooler Cooler",
+    "Cop Undyne",
+    "Cotton Madness",
+    "Cracked Geode",
+    "Cracked Table",
+    "Crazy Bun",
+    "Create a Machine",
+    "Cross Bomb",
+    "Crystal Cheese",
+    "Crystal Downpour",
+    "Crystal Shard",
+    "Crystal Tombstone",
+    "Cyber Balloon",
+    "Cyber Cage",
+    "Cyber Timer",
+    "Cyber Trash",
+    "Cyber Tree",
+    "Cyber World Sign",
+    "DT Extractor",
+    "Dad Dragon",
+    "Dad Slime",
+    "Dalv's Wardrobe",
+    "Dancer Mettaton",
+    "Dancing Stickman",
+    "Dark Candy Tree",
+    "Dark Ponman",
+    "Dark Throne",
+    "Date Alphys",
+    "Deflated Mascot",
+    "Demon Flowey",
+    "Desk Lamp",
+    "Detachable Hands",
+    "Devil Doll",
+    "Diamond Boy 1",
+    "Diamond Boy 2",
+    "Diamond Chaos",
+    "Diamond Receptionist",
+    "Dimensional Box",
+    "Disco Ball",
+    "Disguised Lancer",
+    "Dog Cone",
+    "Dog Food",
+    "Dog House",
+    "Dog Residue",
+    "Dog Slots",
+    "Dog Treats",
+    "Donation Stump",
+    "Dragon Kid",
+    "Dress Lion",
+    "Duck Off",
+    "Duck of Doom",
+    "Dummy Bot",
+    "Dusty Chest",
+    "Dynamite Stick",
+    "Easy to Draw Bed",
+    "Echo Fish",
+    "Echo Flower",
+    "Eggplant Trashbag",
+    "El Bailador",
+    "El Undercardio",
+    "Elder Puzzler",
+    "Elimination Duck",
+    "Evil Blueprints",
+    "Evil Eye",
+    "Failed Design",
+    "Fake Train",
+    "Fan Rudinn",
+    "Father Alvin",
+    "Feather Storm",
+    "Ficus Licker",
+    "Final Froggit",
+    "Final Gambit!",
+    "Final Pack",
+    "Fire Chimney",
+    "Fire Fountain",
+    "Fire Trap",
+    "Fish Receptionist",
+    "Fishing Rod",
+    "Flame of Love",
+    "Flower Can",
+    "Flower Fingers",
+    "Flower Jar",
+    "Fluid Dance",
+    "Flying Heads",
+    "Food Enjoyer",
+    "Food Stack",
+    "Force of Nature",
+    "Forest Worm",
+    "Fortune Teller",
+    "Fox Bodyguard",
+    "Fox Head",
+    "Friendliness Pellets",
+    "Frisk Laser",
+    "Froggit Trio",
+    "Frost Igloo",
+    "Frozen Energy",
+    "Fuku Fire",
+    "G Follower 1",
+    "G Follower 2",
+    "G Follower 3",
+    "G Machine",
+    "GIGA Balls",
+    "GIGA Baseball",
+    "GIGA Glass",
+    "GIGA Missiles",
+    "GIGA Punch",
+    "GIGA Queen",
+    "Gacha Ball",
+    "Gachapon Machine",
+    "Game Bomb",
+    "Gardener Asgore",
+    "Gaster Blaster",
+    "Gerson Tombstone",
+    "Ghost Tree",
+    "Giant Shrubbery",
+    "Giant Toilet",
+    "Gift Bear",
+    "Gift Bomb",
+    "Giga Froggit",
+    "Girlboss Cactus",
+    "Glad Dummy",
+    "Glowing Shroom",
+    "Golden Flowers",
+    "Golden Hit",
+    "Golden Mascot",
+    "Golden Mirror",
+    "Golden Piano",
+    "Goner Clam",
+    "Goner Kid",
+    "Grand Prize",
+    "Great Door",
+    "Greater Dog",
+    "Green Clover",
+    "Green Fire",
+    "Grilling King",
+    "Hammer of Justice",
+    "Hand Receptionist",
+    "Hanging Plug",
+    "Hanging Spider",
+    "Hard Hat",
+    "Head Hathy",
+    "Heart Chaos",
+    "Heats Flamesman",
+    "Hooded Ralsei",
+    "Hot Dog Harpy",
+    "Hot Dog Vulkin",
+    "Hyper Goner",
+    "Hyperlink Blocked",
+    "Ice Cap",
+    "Ice Crystal",
+    "Ice Drink Wolf",
+    "Ice Prison",
+    "Ice Replica",
+    "Ice Shock",
+    "Ice Wolf",
+    "Ice-E Banner",
+    "Ice-E Mascot",
+    "Iced Butterfly",
+    "Instant Noodles",
+    "Irresistible Deal",
+    "Jar of Worms",
+    "Jogboy Papyrus",
+    "Jumping Frog",
+    "Jumping Rabbit",
+    "Junk for Sale",
+    "Kid Slime",
+    "Killer Cook",
+    "Knight Knight",
+    "Knight's Blade",
+    "Knight's Shield",
+    "Lab Sign",
+    "Lady Garf",
+    "Laggy TV",
+    "Lancer Painting",
+    "Lancer's Bike",
+    "Lancer's Bike Bed",
+    "Large Chest",
+    "Laser Pointere",
+    "Laser Topper",
+    "Last Dream",
+    "Left Tentacle",
+    "Legendary Artifact",
+    "Lemon Bread",
+    "Lesser Dog",
+    "Librarby Sign",
+    "Library Loox",
+    "Lightning Bolt",
+    "Little Mine",
+    "Long Sink",
+    "Lost Alphys",
+    "Lost Asgore",
+    "Lost Noelle",
+    "Lost Papyrus",
+    "Lost Sans",
+    "Lost Toriel",
+    "Lost Undyne",
+    "MTT Fountain",
+    "MTT TV",
+    "Mad Dragon",
+    "Mad Dummy",
+    "Mad Mew Mew",
+    "Magic Crystal",
+    "Magic Dummy",
+    "Magic Lantern",
+    "Mane Ax",
+    "Mantis Dancer",
+    "Maus Cage",
+    "Maus Hand",
+    "Maus Hole",
+    "Memorial Statue",
+    "Memory Head",
+    "Memory Keeper",
+    "Mercenary Hire",
+    "Meta Flowey",
+    "Mettabot Factory",
+    "Mettaton Ex",
+    "Mettaton NEO",
+    "Mew Mew Magic",
+    "Mew Mew Wand",
+    "Milk Looker",
+    "Mines Sign",
+    "Mio Mio San",
+    "Miss Mizzle",
+    "Mister Elegance",
+    "Mister Ruckus",
+    "Mister Society",
+    "Mobility Tracks",
+    "Mocking Dance",
+    "Mom Slime",
+    "Monster Kid",
+    "Monster Poster",
+    "Mr Butterfly",
+    "Ms Pipis",
+    "Muffet's Pet",
+    "Multi Shot",
+    "Mushroom Dance",
+    "Muttler Tombstone",
+    "Mystery Machine",
+    "Nacarat Jester",
+    "Nice Cream Guy",
+    "Normal NPC",
+    "Nurse Mouth",
+    "Omega Flowey",
+    "Orange Laser",
+    "Organ Piano",
+    "Our OMEGA",
+    "Overlord Migosp",
+    "Papyrus Statue",
+    "Petrified Monster",
+    "Pezza Time",
+    "Pile of Bones",
+    "Pile of Dust",
+    "Pink Crystals",
+    "Pink Laser",
+    "Pink's Ghost",
+    "Pipis Cannon",
+    "Pixel Elnina",
+    "Pixel Kris",
+    "Pixel Lancer",
+    "Pixel Lanino",
+    "Pixel Lizard",
+    "Pixel Monster",
+    "Pixel Susie",
+    "Pixel Vase",
+    "Placeholder Kris",
+    "Plague Doctor",
+    "Plated Pipe",
+    "Police Line",
+    "Politician Bear",
+    "Politics Bear",
+    "Pollutant Spores",
+    "Ponman Statue",
+    "Popato Chisps",
+    "Press F1 For HELP",
+    "Prison Bars",
+    "Pumpkin Head",
+    "Punk Hamster",
+    "Purple Mascot",
+    "Puzzle Box",
+    "Queen Painting",
+    "Quick Draw",
+    "Rabbick Hole",
+    "Raincoat Spider",
+    "Ralsei Dummy",
+    "Ranger Rudinn",
+    "Real Knife",
+    "Reaper Bird",
+    "Recycle Bin",
+    "Red Bird",
+    "Red Bush",
+    "Red Buster",
+    "Red Flower",
+    "Red House",
+    "Red Snail",
+    "Red Wagon",
+    "Red Wisp",
+    "Reporter MTT",
+    "Rescue Helicopter",
+    "Right Tentacle",
+    "River Boat",
+    "River Person",
+    "Roaring Fire",
+    "Roaring Knight",
+    "Robot 98",
+    "Rock Chord",
+    "Rock Pet",
+    "Rock Poster",
+    "Rockstar Kris",
+    "Rockstar Ralsei",
+    "Rockstar Susie",
+    "Rope Dog",
+    "Rotating Slash",
+    "Round Devices",
+    "Rouxls Kaard",
+    "Royal Bravery",
+    "Royal Determination",
+    "Royal Guard 1",
+    "Royal Guard 2",
+    "Royal Guard 3",
+    "Royal Guard 4",
+    "Royal Integrity",
+    "Royal Justice",
+    "Royal Kindness",
+    "Royal Loox",
+    "Royal Papyrus",
+    "Royal Patience",
+    "Royal Perseverance",
+    "Royal Signup",
+    "Rude Buster",
+    "Ruins Tree",
+    "Sad Bunbun",
+    "Sad Customer",
+    "Sad Dragon",
+    "Sad Dummy",
+    "Sand Dog",
+    "Sans Deltarune",
+    "Sans Dog",
+    "Sans Milk",
+    "Scarf Lady",
+    "Scarf Mouse",
+    "School Tem",
+    "Script Bomb",
+    "Seat of Gods",
+    "Self Reflection",
+    "Sever Strings",
+    "Shadow Crystal",
+    "Shambling Mass",
+    "Shovels x999",
+    "Shyra Tombstone",
+    "Shyren's Agent",
+    "Sidewalk Froggit",
+    "Silly Strings",
+    "Skateboard Girl",
+    "Small Bird",
+    "Small Plug",
+    "Smolder Cake",
+    "Snail Bucket",
+    "Snail Pen",
+    "Snail Trainer",
+    "Snake Miner",
+    "Snoring Monsters",
+    "Snow Frisk",
+    "Snow Poff",
+    "Snow Warning",
+    "Snowdin Sign",
+    "Snowdrake's Mom",
+    "So Sorry",
+    "Soul Cage",
+    "Soul Drain",
+    "Soulless Kris",
+    "Space Cooler",
+    "Space Stickers",
+    "Spade Chain",
+    "Spade Chaos",
+    "Spade King",
+    "Spamton NEO",
+    "Spamton Painting",
+    "Spamton Poster",
+    "Spamton Shop",
+    "Spider Bakery",
+    "Spider Croissant",
+    "Spider Donut",
+    "Spider Flower",
+    "Spider Reporter",
+    "Spider Sign",
+    "Spider Web",
+    "Spider Workers",
+    "Spike Trap",
+    "Stage Lights",
+    "Star Blazing",
+    "Starwalker Bird",
+    "Steam Vent",
+    "Stoned Lancer",
+    "Strange Machine",
+    "Strike the Earth",
+    "Stuck Tasque",
+    "Stuffed Doll",
+    "Sugar Pot",
+    "Super Pack",
+    "Susie Plush",
+    "Susie Statue",
+    "Suspicious Poff",
+    "Sweet Corn",
+    "Sweet Dance",
+    "Swift Dance",
+    "Sword Emblem",
+    "Sword Tunnel",
+    "TNT Man",
+    "Tall Bloxer",
+    "Tall Miner",
+    "Tasque Manager",
+    "Tasque Painting",
+    "Tasque Singer",
+    "Tea Set",
+    "Teacher Alphys",
+    "Teacher Toriel",
+    "Temmie 2",
+    "Temmie Egg",
+    "Temmie Statue",
+    "Terakota Archer",
+    "Test of Will",
+    "The Barrier",
+    "The Fifth Round",
+    "The Final Round",
+    "The First Round",
+    "The Fourth Round",
+    "The Heroine",
+    "The Manual",
+    "The Mascot",
+    "The Original",
+    "The Reflection",
+    "The Second Round",
+    "The Shufflers",
+    "The Stars",
+    "The Third Round",
+    "The Tropical",
+    "The Vessel",
+    "The Warrior",
+    "Thrashing M",
+    "Throw the Stick",
+    "Time Warp",
+    "Tiny Bookshelf",
+    "Tiny Froggit",
+    "Tiny Tornado",
+    "Titan Fuzzy",
+    "Titan Hand",
+    "Titan Maw",
+    "Titan Serpent",
+    "Titan Spawn",
+    "Too Many Dogs",
+    "Top Chef",
+    "Toriel's Car",
+    "Totemic Carvings",
+    "Totemic Guard",
+    "Tough Body",
+    "Town Hall Guy",
+    "Town Hall Hand",
+    "Toxic Spores",
+    "Toy Block",
+    "Toy Bricks",
+    "Tracking Swords",
+    "Trader Temmie",
+    "Traffic Car",
+    "Traffic Light",
+    "Trash Ball",
+    "Trash Rudinn",
+    "Trash Tornado",
+    "Treat Catcher",
+    "Trial Kris",
+    "Trial Ralsei",
+    "Trial Susie",
+    "Trick Question",
+    "Trolley Problem",
+    "True Self",
+    "True Vessel",
+    "Tuning Fork",
+    "Tutorial Guy",
+    "Ugly Fish",
+    "Ultimate Heal",
+    "Undyne's Spears",
+    "Useless Bird",
+    "Vampire Alvin",
+    "Vending Machine",
+    "Vengeful Virgil",
+    "Void Laser",
+    "Vulkin's Cloud",
+    "Walk Sign",
+    "Wall of Fire",
+    "Watching Man",
+    "Water Cooler",
+    "Water Sausage",
+    "Waterfall Sign",
+    "White Cloak",
+    "White Flower",
+    "Wig Person",
+    "Wild Revolver",
+    "Will to Fight",
+    "Wind Struggler",
+    "Wobbly Thing",
+    "Worm Infusion",
+    "Woshing Soap",
+    "Yarn Ball",
+    "Yellow Snail",
+    "Zap Cannon",
+    "Zenith Martlet",
+    "Zoot Kris",
+    "Zoot Ralsei",
+    "Zoot Susie"
+  ];
+
   // ../wizascript/packages/card-maker/gallery/dom.js
   function h(tag, props = {}, ...kids) {
     const el2 = document.createElement(tag);
@@ -121,123 +737,364 @@
   function escapeHtml(str) {
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-  var CASE_SENSITIVE_COLOR_WORDS = /* @__PURE__ */ new Set(["BASE", "COMMON", "RARE", "EPIC", "LEGENDARY", "TOKEN"]);
-  function applyColorWords(seg, wordColors) {
-    const allKeys = Object.keys(wordColors).filter(Boolean);
-    const caseSensitiveKeys = allKeys.filter((k) => CASE_SENSITIVE_COLOR_WORDS.has(k));
-    const caseInsensitiveKeys = allKeys.filter((k) => !CASE_SENSITIVE_COLOR_WORDS.has(k));
-    if (caseSensitiveKeys.length) {
-      const pattern = caseSensitiveKeys.sort((a, b) => b.length - a.length).map(escapeRegExp).join("|");
-      const regex = new RegExp(`(^|[^\\p{L}\\p{N}_])(${pattern})(?=([^\\p{L}\\p{N}_]|$))`, "gu");
-      seg = seg.replace(regex, (match, pre, word) => {
-        const c = wordColors[word];
-        return c ? `${pre}<span style="color:${c};">${word}</span>` : match;
-      });
-    }
-    if (caseInsensitiveKeys.length) {
-      const pattern = caseInsensitiveKeys.sort((a, b) => b.length - a.length).map(escapeRegExp).join("|");
-      const regex = new RegExp(`(^|[^\\p{L}\\p{N}_])(${pattern})(?=([^\\p{L}\\p{N}_]|$))`, "giu");
-      seg = seg.replace(regex, (match, pre, word) => {
-        const c = wordColors[word] || wordColors[word.toUpperCase()] || wordColors[word.toLowerCase()];
-        return c ? `${pre}<span style="color:${c};">${word}</span>` : match;
-      });
-    }
-    return seg;
+
+  // ../wizascript/packages/deltacards/uc-artifacts.js
+  var TEXT = "1 Health, 2 Draw, 3 Swarm, 4 Power, 5 Froggits, 6 ChainMail, 7 Experience, 8 Reinforcement, 9 Ambition, 10 Prosperity, 11 Preservation, 12 Science, 14 NetskieHat, 15 Cat Bomb, 16 Arcane Scepter, 17 Spike Band, 18 Power Band, 19 Insider Info, 20 Silver Watch, 24 Torn Notebook, 25 Genocide, 26 Parachutism, 27 Doom, 28 Collection, 29 Wiggle, 30 AbsorbAx, 31 Noodles, 32 Seedlings, 33 Save, 34 Dark Fountain, 35 Criticals, 36 Evil Plan, 37 True Justice, 38 Economics, 39 Reverberation, 40 Blue Ribbon, 43 Ultimate Fusion, 44 Hail, 45 Freedom, 46 FREE KROMER, 47 Endgame, 48 Dealmaker, 49 Puppet Scarf, 50 Thorn Ring, 51 Elite Soldiers, 52 Seam's Seap, 53 Glamburger, 54 Generous Gifts, 55 Toy Knife, 56 Tough Glove, 57 Ballet Shoes, 58 Burnt Pan, 59 Empty Gun, 60 Worn Dagger, 61 Brave Ax, 62 Underground Army, 63 Imminent Showdown, 64 Unstable Serum, 65 Dark World, 66 Gachapon, 67 Constricting Darkness, 68 The Roaring, 69 DARK ZONE, 70 Odd Controller, 71 Gold Widow, 72 Stick, 73 Electro Guitar, 74 Pixel Camera, 75 Petal Feather, 76 Doki Meter, 77 Power of Friendship, 78 Susie's Apron, 79 Shattered Rose, 80 The Forbidden Path, 81 Chasing Spears, 82 Ambushing Spears, 83 You're All Fired, 84 Undying Soul, 85 Respite, 86 The Mantle, 87 Strife, 88 Tempest, 89 Black Shards, 90 The Final Tragedy, 91 Blade Prophecy, 92 Roots Prophecy, 93 Lancer Prophecy, 94 Heroes Prophecy, 95 The Dragon";
+  var LIST = TEXT.split(", ").map((x) => {
+    const at2 = x.indexOf(" ");
+    return [Number(x.slice(0, at2)), x.slice(at2 + 1)];
+  });
+  var UC_ARTIFACT_NAMES = new Map(LIST);
+  var UC_ARTIFACTS = new Map(LIST.map(([id, n]) => [n.toLowerCase(), id]));
+
+  // ../wizascript/packages/deltacards/text-pieces.js
+  var list = (s) => s.split(", ");
+  var KEYWORDS = list("Turn start, Turn end, Magic, Dust, Charge, Haste, Armor, Disarmed, Candy, Fatigue, Turbo, Support, Paralyze, Silence, Transparency, Invulnerable, Taunt, Dodge, Burn, Synergy, Shock, Delay, Generated, Need, Loop, Program, Switch, Catch, Bullseye, Wanted, Erase, Darkspawn, Flowery Power, Mold Spore, Prophecy Murals, Quest, Goal, Reward, Cycle, Kill, Overflow");
+  var TRIBES = {
+    Tem: "TEMMIE",
+    Temmie: "TEMMIE",
+    Dog: "DOG",
+    Amalgamate: "AMALGAMATE",
+    "G Follower": "G_FOLLOWER",
+    "Lost Soul": "LOST_SOUL",
+    Frog: "FROGGIT",
+    Mold: "MOLD",
+    Snail: "SNAIL",
+    Bomb: "BOMB",
+    Plant: "PLANT",
+    "Royal Guard": "ROYAL_GUARD",
+    "Chaos Weapon": "CHAOS_WEAPON",
+    Piece: "PIECE",
+    Arachnid: "ARACHNID",
+    "Royal Invention": "ROYAL_INVENTION",
+    Plug: "PLUG",
+    "Thrashing Part": "THRASHING_PART",
+    Bargain: "BARGAIN",
+    Dance: "DANCE",
+    "Giga Attack": "GIGA_ATTACK",
+    Round: "ROUND",
+    Pack: "PACK"
+  };
+  var SOULS = list("DETERMINATION, PATIENCE, BRAVERY, INTEGRITY, PERSEVERANCE, KINDNESS, JUSTICE");
+  var RARITIES = list("BASE, COMMON, RARE, EPIC, LEGENDARY, TOKEN");
+  var CODES = { Goal: "QUEST_GOAL", Reward: "QUEST_REWARD", Paralyzed: "PARALYZE", Silenced: "SILENCE" };
+  var codeOf = (w) => CODES[w] || w.toUpperCase().replace(/[ -]/g, "_");
+  var escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  var plainName = (s) => String(s ?? "").replace(/[\u200b-\u200d\u2060\ufeff]/g, "").replace(/^[\s_{]+|[\s_}]+$/g, "");
+  var nameKey = (s) => plainName(s).toLowerCase();
+  function singulars(name) {
+    const k = nameKey(name);
+    const out = [k];
+    const cut = (end, to) => {
+      if (k.length > end.length + 1 && k.endsWith(end)) out.push(k.slice(0, -end.length) + to);
+    };
+    cut("ies", "y");
+    cut("ves", "f");
+    cut("ves", "fe");
+    cut("men", "man");
+    cut("es", "");
+    cut("s", "");
+    return out;
   }
-  function applyStatFormatting(seg, wordColors) {
-    const statPattern = /(?<!\d)([+-]?)(\d+)\/([+-]?)(\d+)(?:\/([+-]?)(\d+))?(?=[^\d/]|$)/g;
-    return seg.replace(statPattern, (match, s1, a, s2, b, s3, c) => {
-      if (c !== void 0) {
-        return `${s1}<span style="color:${wordColors.cost}">${a}</span>/${s2}<span style="color:${wordColors.ATK}">${b}</span>/${s3}<span style="color:${wordColors.HP}">${c}</span>`;
+  var MANY = (n) => /[^aeiou]y$/i.test(n) ? `${escRe(n.slice(0, -1))}(?:y|ys|ies)` : /[^f]fe?$/i.test(n) ? `${escRe(n.replace(/fe?$/i, ""))}(?:fe?s?|ves)` : /(?:s|x|z|ch|sh)$/i.test(n) ? `${escRe(n)}(?:e?s)?` : /man$/.test(n) ? `${escRe(n.slice(0, -2))}(?:ans?|en)` : `${escRe(n)}s?`;
+  var manyOf = (n) => /[^aeiou]y$/i.test(n) ? `${n.slice(0, -1)}ies` : /(?:s|x|z|ch|sh)$/i.test(n) ? `${n}es` : `${n}s`;
+  function split(pieces, re, make) {
+    const out = [];
+    for (const p of pieces) {
+      if (p.t !== "text" || p.left) {
+        out.push(p);
+        continue;
       }
-      return `${s1}<span style="color:${wordColors.ATK}">${a}</span>/${s2}<span style="color:${wordColors.HP}">${b}</span>`;
-    });
+      let last = 0;
+      re.lastIndex = 0;
+      for (const m of p.s.matchAll(re)) {
+        const x = make(m);
+        if (!x) continue;
+        const at2 = m.index + m[1].length;
+        if (at2 > last) out.push({ t: "text", s: p.s.slice(last, at2) });
+        out.push(x);
+        last = m.index + m[0].length;
+      }
+      if (last < p.s.length) out.push({ t: "text", s: p.s.slice(last) });
+    }
+    return out;
+  }
+  var START = "(^|[^\\p{L}\\p{N}_])";
+  var END = "(?![\\p{L}\\p{N}_])";
+  var any = (words2) => [...words2].sort((a, b) => b.length - a.length).map((w) => escRe(w).replace(/ /g, "\\s")).join("|");
+  var words = /* @__PURE__ */ new Map();
+  var wordsRe = null;
+  var addWord = (map, w, x) => {
+    if (!map.has(w)) map.set(w, x);
+  };
+  for (const k of [...KEYWORDS, "Paralyzed", "Silenced"]) {
+    addWord(words, k, { kind: "kw", key: codeOf(k) });
+    addWord(words, k.replace(/ [a-z]/g, (x) => x.toUpperCase()), { kind: "kw", key: codeOf(k) });
+  }
+  for (const [n, key2] of Object.entries(TRIBES)) {
+    addWord(words, n, { kind: "tribe", key: key2 });
+    addWord(words, `${n}s`, { kind: "tribe", key: key2, many: true });
+  }
+  function wordsOf(own) {
+    if (!own || !((own.keywords || []).length + (own.tribes || []).length)) {
+      wordsRe = wordsRe || new RegExp(`${START}(${any(words.keys())})${END}`, "gu");
+      return [words, wordsRe];
+    }
+    const all = /* @__PURE__ */ new Map();
+    for (const n of own.keywords || []) if (n) addWord(all, plainName(n), { kind: "kw", own: plainName(n) });
+    for (const n of own.tribes || []) if (n) {
+      addWord(all, plainName(n), { kind: "tribe", own: plainName(n) });
+      addWord(all, `${plainName(n)}s`, { kind: "tribe", own: plainName(n) });
+    }
+    for (const [w, x] of words) addWord(all, w, x);
+    return [all, new RegExp(`${START}(${any(all.keys())})${END}`, "gu")];
+  }
+  var STAT = { atk: "ATK", hp: "HP", dmg: "DMG", kr: "KR", g: "G", cost: "cost" };
+  var EXACT = /* @__PURE__ */ new Set(["SWITCH", ...RARITIES]);
+  var COLOR_RE = new RegExp(`${START}(${[...EXACT, ...SOULS, "DT", "COST"].join("|")})${END}`, "giu");
+  var STAT_RE = /(^|[^\p{L}_])(ATK|HP|DMG|KR|G(?!['’]\p{L}|\.? ?Blaster))(?![\p{L}\p{N}_])/giu;
+  var STATS_RE = /(^|[^\d/])([+-]?\d+\/[+-]?\d+(?:\/[+-]?\d+)?)(?![\d/])/g;
+  function namesRe(names) {
+    if (!names.size) return null;
+    const by = /* @__PURE__ */ new Map();
+    for (const [n, as] of names) if (!by.has(nameKey(n))) by.set(nameKey(n), as);
+    return [by, new RegExp(`${START}(${[...names.keys()].sort((a, b) => b.length - a.length).map(MANY).join("|")})${END}`, "gu")];
+  }
+  function readText(text, ctx = {}) {
+    const held = [];
+    const hold = (x) => `${held.push(x) - 1}`;
+    const names = /* @__PURE__ */ new Map();
+    for (const n of ctx.names || []) {
+      const o = typeof n === "string" ? { name: n } : n;
+      const s = plainName(o && o.name);
+      if (s && !names.has(s)) names.set(s, o.underline ? "thing" : "card");
+    }
+    const cards2 = new Set([...names].filter(([, as]) => as === "card").map(([n]) => nameKey(n)));
+    const things = new Set([...names].filter(([, as]) => as === "thing").map(([n]) => nameKey(n)));
+    const all = String(text ?? "");
+    for (const n of ctx.game || []) if (all.includes(n.slice(0, -2)) && !names.has(n)) names.set(n, "card");
+    const byName = namesRe(names);
+    const [allWords, wordRe] = wordsOf(ctx.own);
+    function plain(s, marked) {
+      let l = [{ t: "text", s }];
+      if (!marked) {
+        if (byName) l = split(l, byName[1], (m) => ({ t: "name", s: m[2], as: singulars(m[2]).map((k) => byName[0].get(k)).find(Boolean) || "card" }));
+        l = split(l, wordRe, (m) => ({ t: "word", s: m[2], ...allWords.get(m[2].replace(/\s/g, " ")) }));
+      }
+      l = split(l, COLOR_RE, (m) => {
+        const w = m[2];
+        const up = w.toUpperCase();
+        if (EXACT.has(up)) return w === up ? { t: up === "SWITCH" ? "soul" : "rarity", s: w, key: up } : null;
+        return up === "DT" ? { t: "rarity", s: w, key: "DETERMINATION" } : up === "COST" ? { t: "stat", s: w, key: "cost" } : { t: "soul", s: w, key: up };
+      });
+      l = split(l, STAT_RE, (m) => ({ t: "stat", s: m[2], key: STAT[m[2].toLowerCase()] }));
+      return split(l, STATS_RE, (m) => ({ t: "stats", v: m[2].split("/") }));
+    }
+    function inline(s) {
+      const out = [];
+      let last = 0;
+      const add = (x, marked) => {
+        for (const [i, p] of x.split(/(\u0001\d+\u0002|\n)/).entries()) if (i % 2) out.push(p === "\n" ? { t: "br" } : held[Number(p.slice(1, -1))]);
+        else if (p) out.push(...plain(p, marked));
+      };
+      for (const m of s.matchAll(/\{([^{}\u0001\u0002\n]+?)\}|_([^\n]+?)_/g)) {
+        if (m.index > last) add(s.slice(last, m.index));
+        if (m[1] !== void 0) {
+          const n = plainName(m[1]);
+          out.push({ t: "name", s: m[1].trim(), as: singulars(n).some((k) => things.has(k) || UC_ARTIFACTS.has(k) && !cards2.has(k)) ? "thing" : "card" });
+        } else {
+          const word = allWords.get(m[2].trim());
+          const at2 = out.length;
+          if (word) out.push({ t: "word", s: m[2], ...word });
+          else {
+            add(m[2], true);
+            out.push({ t: "under", in: out.splice(at2) });
+          }
+        }
+        last = m.index + m[0].length;
+      }
+      if (last < s.length) add(s.slice(last));
+      return out;
+    }
+    let side = 0;
+    const read = (s, asIs) => {
+      let t = holdCodes(s, (c) => hold(readCode(c, ctx, read)));
+      if (asIs) return t.split(/(\u0001\d+\u0002)/).filter(Boolean).map((p) => p[0] === "" ? held[Number(p.slice(1, -1))] : { t: "text", s: p });
+      t = t.replace(/\\([A-Za-z0-9-]+|[^\sA-Za-z0-9\u0001\u0002])/g, (m, w) => hold({ t: "text", s: w, left: true }));
+      t = t.replace(/\{(#?[A-Za-z0-9]+)[;|]([^{}]*)\}/g, (m, color, x) => hold({ t: "color", color, in: inline(x) }));
+      t = t.replace(/\[\[([^\]]+)\]\]/g, (m, x) => hold({ t: "switch", side: side++ % 2, in: inline(x) }));
+      return inline(t);
+    };
+    return join(read(all.replace(/\r\n?|<br ?\/?>/gi, "\n").replace(/[\u0001\u0002]/g, "")));
+  }
+  function join(l) {
+    const out = [];
+    for (const p of l) {
+      const b = out[out.length - 1];
+      if (p.t === "text" && b && b.t === "text" && !p.left && !b.left) b.s += p.s;
+      else out.push(p.in ? { ...p, in: join(p.in) } : p);
+    }
+    return out;
+  }
+  var said = (c) => c.toLowerCase().replace(/_/g, " ").replace(/^./, (x) => x.toUpperCase());
+  var TRIBE_WORD = Object.fromEntries(Object.entries(TRIBES).reverse().map(([n, c]) => [c, n]));
+  function readCode(raw, ctx, read) {
+    const m = /^\{\{([A-Za-z_]+)(?::([\s\S]*))?\}\}$/.exec(raw);
+    if (!m) return { t: "code", code: raw };
+    const key2 = m[1].toUpperCase();
+    if (key2 === "STATS") return { t: "stats", v: String(m[2] || "").split("|"), code: raw };
+    if (key2 === "SWITCH_LEFT" || key2 === "SWITCH_RIGHT") return { t: "switch", side: key2 === "SWITCH_LEFT" ? 0 : 1, in: read(String(m[2] || "").replace(/^[^|]*\|/, "")) };
+    const args = String(m[2] || "").split("|");
+    const over = args.find((x2) => x2.startsWith("override="));
+    const s = over && (over.split("=")[1] || "");
+    const [a, b] = args.filter((x2) => !x2.startsWith("override="));
+    const many = Number(b) > 1;
+    const x = { code: raw };
+    const known = (as, id) => {
+      const n = s || ctx.nameOf && ctx.nameOf(Number(id), as) || as === "thing" && UC_ARTIFACT_NAMES.get(Number(id));
+      return { t: "name", as, s: n ? many && !s ? manyOf(n) : n : as === "card" ? "a card" : "an artifact", lost: !n, ...x };
+    };
+    if (key2 === "KW") {
+      const own = /^WZ_/.test(a || "");
+      return { t: "word", kind: "kw", key: a, s: s || said((a || "").replace(/^WZ_|^QUEST_(?=.)/, "")), ...own ? { own: said(a.slice(3)) } : {}, ...x };
+    }
+    if (key2 === "TRIBE") return { t: "word", kind: "tribe", key: a, many, s: s || (TRIBE_WORD[a] || said(a || "")) + (many ? "s" : ""), ...x };
+    if (key2 === "CARD") return known("card", a);
+    if (key2 === "ARTIFACT" || key2 === "QUEST") return known("thing", a);
+    if (key2 === "ENCHANT") return { t: "name", as: "thing", s: s || said((a || "").replace(/^GALLERY_/, "")), ...x };
+    if (key2 === "SOUL") return { t: "soul", key: a, s: s || a || "", ...x };
+    if (key2 === "RARITY") return { t: "rarity", key: a, s: s || a || "", ...x };
+    const stat = { ATK: "ATK", HP: "HP", DMG: "DMG", KR: "KR", GOLD: "G", COST: "cost" }[key2];
+    if (stat) return { t: "stat", key: stat, s: s || stat, n: a || "", ...x };
+    if (key2 === "STYLE") return { t: "style", style: a, in: read(args.slice(1).join("|"), true), ...x };
+    return { t: "code", code: raw };
+  }
+  function holdCodes(text, fn) {
+    let out = "";
+    let from2 = 0;
+    let i;
+    while ((i = text.indexOf("{{", from2)) >= 0) {
+      let depth = 1;
+      let j = i + 2;
+      while (j < text.length && depth) {
+        if (text.startsWith("{{", j)) {
+          depth++;
+          j += 2;
+        } else if (text.startsWith("}}", j)) {
+          depth--;
+          j += 2;
+        } else j++;
+      }
+      if (depth) break;
+      out += text.slice(from2, i) + fn(text.slice(i, j));
+      from2 = j;
+    }
+    return out + text.slice(from2);
+  }
+  function typedText(pieces, nameCode = () => null) {
+    const one = (p) => {
+      switch (p.t) {
+        case "text":
+          return p.left ? `\\${p.s}` : p.s;
+        case "br":
+          return "\n";
+        case "name":
+          return nameCode(p) || (p.lost ? p.s : p.as === "thing" ? `_${p.s}_` : `{${p.s}}`);
+        case "under": {
+          const inside = typedText(p.in, nameCode);
+          return nameCode({ t: "name", as: "thing", s: inside }) || `_${inside}_`;
+        }
+        case "word":
+          return p.own || !words.has(p.s) ? `_${p.s}_` : p.s;
+        case "stats":
+          return p.v.join("/");
+        case "stat":
+          return `${p.n ? `${p.n} ` : ""}${p.s}`;
+        case "switch":
+          return `[[${typedText(p.in, nameCode)}]]`;
+        case "color":
+          return `{${p.color};${typedText(p.in, nameCode)}}`;
+        case "style":
+          return typedText(p.in, nameCode);
+        case "code":
+          return "";
+        default:
+          return p.s;
+      }
+    };
+    return pieces.map(one).join("");
+  }
+
+  // ../wizascript/packages/deltacards/card-text.js
+  var from = null;
+  var several = [];
+  function gameNames(W) {
+    let l = null;
+    try {
+      l = W.allCards;
+    } catch (e) {
+    }
+    if (!Array.isArray(l) || !l.length) return [];
+    if (from !== l || several.of !== l.length) {
+      from = l;
+      several = [...new Set(l.filter((c) => !((c && (c.fixedId || c.id)) >= 15e5)).map((c) => plainName(c && c.name)).filter((n) => /\S\s+\S/.test(n) && n.length >= 5 && !/[<>{}[\]_\\]/.test(n)))];
+      several.of = l.length;
+    }
+    return several;
   }
 
   // ../wizascript/packages/card-maker/gallery/format.js
-  var KEYWORDS = ["Flowery Power", "Turn start", "Turn end", "Turn Start", "Turn End", "Magic", "Dust", "Charge", "Haste", "Armor", "Disarmed", "Candy", "Fatigue", "Turbo", "Support", "Paralyze", "Silence", "Transparency", "Invulnerable", "Taunt", "Dodge", "Burn", "Synergy", "Shock", "Delay", "Generated", "Need", "Loop", "Program", "Switch", "Catch", "Bullseye", "Wanted", "Erase", "Darkspawn", "Goal", "Reward", "Quest", "Cycle", "Kill", "Overflow"];
-  var TRIBES = ["Tem", "Temmie", "Dog", "Amalgamate", "G Follower", "Lost Soul", "Frog", "Mold", "Snail", "Bomb", "Plant", "Royal Guard", "Chaos Weapon", "Piece", "Arachnid", "Royal Invention", "Plug", "Thrashing Part", "Bargain", "Dance", "Giga Attack", "Round", "Pack"];
-  var TRIBE_WORDS = TRIBES.concat(TRIBES.map((t) => t + "s"));
-  var UNDERLINE = [...new Set(KEYWORDS.concat(TRIBE_WORDS))].sort((a, b) => b.length - a.length);
-  var UNDERLINE_RE = new RegExp(`(^|[^\\p{L}\\p{N}_])(${UNDERLINE.map((w) => escapeRegExp(w).replace(/ /g, "\\s")).join("|")})(?=[^\\p{L}\\p{N}_]|$)`, "gu");
-  var COLORS = { ...BASE_WORD_COLORS };
-  var REF = COLORS.PATIENCE || "#41fcff";
+  var TRIBES2 = Object.keys(TRIBES);
+  var SWITCH_NAME = `<span style="color:transparent;text-shadow:none;background:linear-gradient(90deg,${BASE_WORD_COLORS.PATIENCE} 50%,${BASE_WORD_COLORS.DETERMINATION} 50%);-webkit-background-clip:text;background-clip:text;">SWITCH</span>`;
+  var SWITCH_BOX = "padding:0 .2em;border-radius:.3em;-webkit-box-decoration-break:clone;box-decoration-break:clone;";
   var SWITCH_BG = ["rgba(0, 255, 255, 0.4)", "rgba(255, 0, 0, 0.4)"];
-  var SWITCH_NAME = `<span style="color:transparent;background:linear-gradient(90deg,${COLORS.PATIENCE} 50%,${COLORS.DETERMINATION} 50%);-webkit-background-clip:text;background-clip:text;">SWITCH</span>`;
-  var U = (s) => `<span style="text-decoration:underline;">${s}</span>`;
-  var gameNames = null;
-  var gameNamesFrom = null;
+  var CLASS_LOOK = { underlined: "text-decoration:underline;", yellow: `color:${BASE_WORD_COLORS.G};`, "atk-color": `color:${BASE_WORD_COLORS.ATK};`, "hp-color": `color:${BASE_WORD_COLORS.HP};`, "dmg-color": `color:${BASE_WORD_COLORS.DMG};`, "cost-color": `color:${BASE_WORD_COLORS.cost};` };
   function gameCardNames() {
-    let list = null;
-    try {
-      list = (typeof unsafeWindow !== "undefined" ? unsafeWindow : globalThis).allCards;
-    } catch (e) {
-      list = null;
+    if (typeof globalThis !== "undefined" && Array.isArray(globalThis.WZ_CARD_NAMES)) return globalThis.WZ_CARD_NAMES;
+    return gameNames(typeof unsafeWindow !== "undefined" ? unsafeWindow : globalThis);
+  }
+  var span = (style2, html2, cls) => `<span${cls ? ` class="${cls}"` : ""} style="${style2}">${html2}</span>`;
+  var under = (html2, cls) => span("text-decoration:underline;", html2, cls);
+  var colored = (c, html2) => c ? span(`color:${c};`, html2) : html2;
+  function stats(v) {
+    const c = ["cost", "ATK", "HP"].slice(3 - v.length);
+    return v.map((x, i) => String(x).replace(/^([+-]?)(.*)$/s, (m, sign, n) => `${sign}${colored(BASE_WORD_COLORS[c[i]], escapeHtml(n))}`)).join("/");
+  }
+  function piece(p) {
+    switch (p.t) {
+      case "text":
+        return escapeHtml(p.s);
+      case "br":
+        return "<br>";
+      case "name":
+        return p.lost ? escapeHtml(p.s) : p.as === "thing" ? under(escapeHtml(p.s), "uc-card-ref") : span(`color:${BASE_WORD_COLORS.PATIENCE};`, escapeHtml(p.s), "uc-card-ref");
+      case "under":
+        return under(html(p.in));
+      case "word":
+        return under(escapeHtml(p.s));
+      case "soul":
+        return p.key === "SWITCH" ? SWITCH_NAME : colored(BASE_WORD_COLORS[p.key], escapeHtml(p.s));
+      case "rarity":
+        return colored(BASE_WORD_COLORS[p.key], escapeHtml(p.s));
+      case "stat":
+        return `${p.n ? `${escapeHtml(p.n)} ` : ""}${colored(BASE_WORD_COLORS[p.key], escapeHtml(p.s))}`;
+      case "stats":
+        return stats(p.v);
+      case "switch":
+        return span(`${SWITCH_BOX}background-color:${SWITCH_BG[p.side ? 1 : 0]};`, html(p.in));
+      case "color":
+        return span(`color:${/^#?[A-Za-z0-9]+$/.test(p.color) ? p.color : "inherit"}`, html(p.in));
+      case "style": {
+        const look = CLASS_LOOK[p.style] || (BASE_WORD_COLORS[p.style] ? `color:${BASE_WORD_COLORS[p.style]};` : "");
+        return look ? span(look, html(p.in)) : html(p.in);
+      }
+      default:
+        return "";
     }
-    if (!Array.isArray(list) || !list.length) return [];
-    if (gameNamesFrom === list) return gameNames;
-    gameNamesFrom = list;
-    gameNames = [...new Set(list.map((c) => String(c && c.name || "").replace(/[​-‍⁠﻿]/g, "").trim()).filter((n) => /\S\s+\S/.test(n) && n.length >= 5 && !/[<>{}[\]_\\]/.test(n)))];
-    return gameNames;
   }
-  var refHtml = (text, underline) => underline ? `<span class="uc-card-ref" style="text-decoration:underline;">${text}</span>` : `<span class="uc-card-ref" style="color:${REF};">${text}</span>`;
-  var nameOf = (n) => typeof n === "string" ? n : n && n.name ? String(n.name) : "";
-  function highlightNames(seg, names, put) {
-    const list = names.map((n) => ({ name: nameOf(n), underline: typeof n === "object" && !!n.underline })).filter((n) => n.name);
-    if (!list.length) return seg;
-    const byName = /* @__PURE__ */ new Map();
-    for (const n of list) {
-      const k = escapeHtml(n.name).toLowerCase();
-      if (!byName.has(k)) byName.set(k, n);
-    }
-    const sorted = [...byName.values()].map((n) => n.name).sort((a, b) => b.length - a.length);
-    const re = new RegExp(`(^|[^\\p{L}\\p{N}_])(${sorted.map((n) => escapeRegExp(escapeHtml(n))).join("|")})(s?)(?=[^\\p{L}\\p{N}_]|$)`, "gu");
-    return seg.replace(re, (m, pre, name, plural3) => {
-      const n = byName.get(name.toLowerCase());
-      return pre + put(refHtml(name + plural3, n && n.underline));
-    });
-  }
-  function plain(text, names, opts = {}) {
-    const hold = [];
-    const put = (html) => `<wzh ${hold.push(html) - 1}>`;
-    let seg = escapeHtml(text);
-    const steps = [
-      (s) => opts.refs === false ? s : highlightNames(s, names, put),
-      (s) => opts.underline === false ? s : s.replace(UNDERLINE_RE, (m, pre, w) => pre + U(w)),
-      (s) => s.replace(/(^|[^\p{L}\p{N}_])SWITCH(?=[^\p{L}\p{N}_]|$)/gu, (m, pre) => pre + put(SWITCH_NAME)),
-      (s) => applyColorWords(s, COLORS),
-      (s) => applyStatFormatting(s, COLORS)
-    ];
-    for (const step of steps) seg = seg.split(/(<[^>]+>)/).map((part, i) => i % 2 ? part : step(part)).join("");
-    return seg.replace(/<wzh (\d+)>/g, (m, i) => hold[Number(i)] || "");
-  }
-  function inline(text, names) {
-    const out = [];
-    const re = /\{([^{}]+?)\}|_(.+?)_/g;
-    let last = 0, m;
-    while ((m = re.exec(text)) !== null) {
-      if (m.index > last) out.push(plain(text.slice(last, m.index), names));
-      if (m[1] !== void 0) out.push(refHtml(escapeHtml(m[1].trim()), false));
-      else out.push(U(plain(m[2], names, { refs: false, underline: false })));
-      last = m.index + m[0].length;
-    }
-    if (last < text.length) out.push(plain(text.slice(last), names));
-    return out.join("");
-  }
+  var html = (pieces) => pieces.map(piece).join("");
   function formatText(desc, names = []) {
-    if (!desc) return "";
-    const hold = [];
-    const put = (html2) => `\0${hold.push(html2) - 1}`;
-    let t = String(desc).replace(/\\([A-Za-z0-9-]+|[^\sA-Za-z0-9])/g, (m, w) => put(escapeHtml(w))).replace(/\{\{stats:([^}]*)\}\}/gi, (m, a) => a.split("|").join("/")).replace(/\{\{[^}]*\}\}/g, "");
-    const refs = names.filter((n) => nameOf(n)).concat(gameCardNames());
-    t = t.replace(/\{(#?[A-Za-z0-9]+)[;|]([^{}]*)\}/g, (m, c, inner) => put(`<span style="color:${/^#?[A-Za-z0-9]+$/.test(c) ? c : "inherit"}">${inline(inner, refs)}</span>`));
-    let sw = 0;
-    t = t.replace(/\[\[([^\]]+)\]\]/g, (m, inner) => put(`<span style="background-color:${SWITCH_BG[sw++ % 2]};">${inline(inner, refs)}</span>`));
-    const html = t.split("\n").map((line) => {
-      const parts = line.split(/(\u0000\d+\u0001)/);
-      return parts.map((p, i) => i % 2 ? p : inline(p, refs)).join("");
-    }).join("<br>");
-    return html.replace(/\u0000(\d+)\u0001/g, (m, i) => hold[Number(i)] || "");
+    return desc ? html(readText(desc, { names, game: gameCardNames() })) : "";
   }
 
   // ../wizascript/packages/card-maker/gallery/powers.js
@@ -262,6 +1119,7 @@
     { word: "Shock", icon: "shock" },
     { word: "Bullseye", icon: "bullseye" }
   ];
+  var ORDER = ["charge", "haste", "taunt", "kr", "candy", "armor", "transparency", "disarmed", "invulnerable", "wanted", "darkspawn", "dodge", "loop", "bullseye", "program", "shock", "support"];
   var BY_WORD = new Map(POWERS.map((p) => [p.word.toLowerCase(), p]));
   function plainText(desc) {
     return String(desc || "").replace(/\{\{stats:([^}]*)\}\}/gi, (m, a) => a.split("|").join("/")).replace(/\{\{[^}]*\}\}/g, "").replace(/\{#?[A-Za-z0-9]+[;|]([^{}]*)\}/g, "$1").replace(/\{([^{}]+)\}/g, "$1").replace(/\[\[([^\]]+)\]\]/g, "$1").replace(/_(.+?)_/g, "$1").replace(/\\(.)/g, "$1");
@@ -271,9 +1129,9 @@
     if (!s) return [];
     if (/^can[’']?t attack$/i.test(s)) return [{ ...BY_WORD.get("disarmed") }];
     const out = [];
-    for (const piece2 of s.split(/\s*(?:,|\band\b)\s*/)) {
-      if (!piece2) continue;
-      const m = /^([A-Z][A-Za-z]*)(?:\s*\((\d+)\))?$/.exec(piece2.trim());
+    for (const piece3 of s.split(/\s*(?:,|\band\b)\s*/)) {
+      if (!piece3) continue;
+      const m = /^([A-Z][A-Za-z]*)(?:\s*\((\d+)\))?$/.exec(piece3.trim());
       const p = m && BY_WORD.get(m[1].toLowerCase());
       if (!p || m[1][0] !== p.word[0]) return null;
       out.push({ ...p, count: p.counter && m[2] ? Number(m[2]) : null });
@@ -291,7 +1149,6 @@
         found2.push(p);
       }
     };
-    if (/DETERMINATION$/i.test(part.rarity || "")) add({ icon: "determination", game: "Determination" });
     const head = text.split(":")[0];
     const hasColon = text.includes(":");
     const sentences = head.split(/[.\n]/);
@@ -303,9 +1160,13 @@
     }
     const heads = [...text.matchAll(/(?:^|[.\n:]\s*)([A-Z][^.:\n]{0,80}):/g)].map((m) => m[1].split(/\s*(?:,|\band\b)\s*/).map((w) => w.trim()));
     for (const t of TRIGGERS) if (heads.some((ws) => ws.includes(t.word))) add({ ...t });
+    for (const ws of heads) if (ws.length > 1) for (const w of ws) {
+      const p = BY_WORD.get(w.toLowerCase());
+      if (p && !p.counter && p.word === w) add({ ...p });
+    }
     const program = heads.flat().map((w) => /^Program \((\d+)\)$/.exec(w)).find(Boolean);
     if (program) add({ ...BY_WORD.get("program"), count: Number(program[1]) });
-    return found2;
+    return found2.sort((a, b) => ORDER.indexOf(a.icon) - ORDER.indexOf(b.icon));
   }
   function powerSources(p, { uce, uc }) {
     const game = p.game || p.icon.charAt(0).toUpperCase() + p.icon.slice(1);
@@ -452,14 +1313,14 @@
         for (let y = y0; y <= y1; y++) if (ink[y * w + x]) return true;
         return false;
       };
-      const words = [];
+      const words2 = [];
       let ws = -1, empty = 0;
       for (let x = box.x0; x <= box.x1 + gap; x++) {
         if (x <= box.x1 && colHas(x)) {
           if (ws < 0) ws = x;
           empty = 0;
         } else if (ws >= 0 && (++empty >= gap || x > box.x1)) {
-          words.push([ws, x - empty]);
+          words2.push([ws, x - empty]);
           ws = -1;
           empty = 0;
         }
@@ -476,7 +1337,7 @@
         most = n;
         base = y;
       }
-      return { y0, y1, base, words };
+      return { y0, y1, base, words: words2 };
     });
     const gaps = [];
     lines.forEach((ln) => {
@@ -666,9 +1527,9 @@
     const serial = 22362;
     const pages = [];
     let seq = 0;
-    const page2 = (list2, granule2, flags) => {
+    const page2 = (list3, granule2, flags) => {
       const lacing = [];
-      for (const p of list2) {
+      for (const p of list3) {
         let n = p.length;
         while (n >= 255) {
           lacing.push(255);
@@ -677,7 +1538,7 @@
         lacing.push(n);
       }
       const head = 27 + lacing.length;
-      const out2 = new Uint8Array(head + list2.reduce((n, p) => n + p.length, 0));
+      const out2 = new Uint8Array(head + list3.reduce((n, p) => n + p.length, 0));
       const d = new DataView(out2.buffer);
       out2.set([79, 103, 103, 83, 0, flags]);
       d.setUint32(6, granule2 >>> 0, true);
@@ -687,7 +1548,7 @@
       out2[26] = lacing.length;
       out2.set(lacing, 27);
       let at3 = head;
-      for (const p of list2) {
+      for (const p of list3) {
         out2.set(p, at3);
         at3 += p.length;
       }
@@ -709,18 +1570,18 @@
     tags.set(new TextEncoder().encode("Wizascript"), 12);
     page2([id], 0, 2);
     page2([tags], 0, 0);
-    let list = [], segments = 0, granule = 0;
+    let list2 = [], segments = 0, granule = 0;
     packets.forEach((p, i) => {
       const s = Math.floor(p.bytes.length / 255) + 1;
-      if (segments + s > 255 || list.length >= 50) {
-        page2(list, granule, 0);
-        list = [];
+      if (segments + s > 255 || list2.length >= 50) {
+        page2(list2, granule, 0);
+        list2 = [];
         segments = 0;
       }
-      list.push(p.bytes);
+      list2.push(p.bytes);
       segments += s;
       granule += p.frames;
-      if (i === packets.length - 1) page2(list, Math.min(granule, preSkip + frames2), 4);
+      if (i === packets.length - 1) page2(list2, Math.min(granule, preSkip + frames2), 4);
     });
     const out = new Uint8Array(pages.reduce((n, p) => n + p.length, 0));
     let at2 = 0;
@@ -782,7 +1643,7 @@
     for (let i = 0; i < n; i++) d.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true);
     return out;
   }
-  async function piece(buf, start, seconds, rate, channels) {
+  async function piece2(buf, start, seconds, rate, channels) {
     const c = new OfflineAudioContext(channels, Math.max(1, Math.round(seconds * rate)), rate);
     const s = c.createBufferSource();
     s.buffer = buf;
@@ -801,12 +1662,12 @@
     seconds = Math.min(THEME_SECONDS, seconds, buf.duration - start);
     let bytes2 = null;
     try {
-      bytes2 = await encodeOpus(await piece(buf, start, seconds, RATE, Math.min(2, buf.numberOfChannels)));
+      bytes2 = await encodeOpus(await piece2(buf, start, seconds, RATE, Math.min(2, buf.numberOfChannels)));
     } catch (e) {
       console.warn("[Wizascript] No Opus here, the theme is saved as WAV.", e);
     }
     const type = bytes2 ? "audio/ogg" : "audio/wav";
-    if (!bytes2) bytes2 = wav(await piece(buf, start, seconds, 24e3, 1));
+    if (!bytes2) bytes2 = wav(await piece2(buf, start, seconds, 24e3, 1));
     return { data: toData(bytes2, type), name: String(name || "theme").slice(0, 80), seconds: Math.round(seconds * 10) / 10 };
   }
   async function decode(file) {
@@ -968,22 +1829,22 @@
     const head = el("div", { className: "wz-th-head" });
     const wave = el("div", { className: "wz-th-wave" }, canvas, win, head);
     const num = (id, label) => el("input", { id, type: "number", step: "0.1", min: "0", ariaLabel: label });
-    const from = num("wz-th-from", "Start in seconds"), size = num("wz-th-len", "Length in seconds");
-    const said = el("span", { className: "note" });
+    const from2 = num("wz-th-from", "Start in seconds"), size = num("wz-th-len", "Length in seconds");
+    const said2 = el("span", { className: "note" });
     const play = el("button", { id: "wz-th-play", textContent: "\u25B6 Listen" });
     const use = el("button", { className: "go", id: "wz-th-use", textContent: "Use this part" });
     box.replaceChildren(
       el("b", { className: "t", textContent: "Card theme" }),
       el("div", { className: "note", textContent: D > THEME_SECONDS ? `A theme can be up to ${THEME_SECONDS} seconds. Drag the yellow window over the part you want.` : "Drag the edges if you want it shorter." }),
       wave,
-      el("div", { className: "wz-th-row" }, el("label", {}, "Start", from, "s"), el("label", {}, "Length", size, "s"), said),
+      el("div", { className: "wz-th-row" }, el("label", {}, "Start", from2, "s"), el("label", {}, "Length", size, "s"), said2),
       el("div", { className: "wz-th-row" }, play, el("button", { textContent: "Cancel", id: "wz-th-cancel", onclick: () => close(null) }), use)
     );
     const draw2 = () => {
       win.style.left = `${start / D * 100}%`;
       win.style.width = `${len / D * 100}%`;
-      said.textContent = `${clock(start)} to ${clock(start + len)} of ${clock(D)}`;
-      if (document.activeElement !== from) from.value = start.toFixed(1);
+      said2.textContent = `${clock(start)} to ${clock(start + len)} of ${clock(D)}`;
+      if (document.activeElement !== from2) from2.value = start.toFixed(1);
       if (document.activeElement !== size) size.value = len.toFixed(1);
     };
     const set = (s, l) => {
@@ -1016,7 +1877,7 @@
       silence();
       ctx = ctx || new AudioContext();
       await ctx.resume();
-      const cut = await piece(buf, start, len, ctx.sampleRate, Math.min(2, buf.numberOfChannels));
+      const cut = await piece2(buf, start, len, ctx.sampleRate, Math.min(2, buf.numberOfChannels));
       if (!back.isConnected) return;
       silence();
       src = ctx.createBufferSource();
@@ -1038,15 +1899,15 @@
       if (src) stop();
       else listen();
     });
-    from.addEventListener("input", () => {
+    from2.addEventListener("input", () => {
       stop();
-      if (from.value !== "") set(Number(from.value), len);
+      if (from2.value !== "") set(Number(from2.value), len);
     });
     size.addEventListener("input", () => {
       stop();
       if (size.value !== "") set(start, Number(size.value));
     });
-    for (const i of [from, size]) i.addEventListener("blur", draw2);
+    for (const i of [from2, size]) i.addEventListener("blur", draw2);
     wave.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       stop();
@@ -1087,6 +1948,138 @@
     draw2();
     return result;
   }
+
+  // ../wizascript/packages/deltacards/content.js
+  var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var STANDARD_SOULS = ["DETERMINATION", "BRAVERY", "JUSTICE", "KINDNESS", "PATIENCE", "INTEGRITY", "PERSEVERANCE"];
+  var SOUL_KEY = /^WZS[0-9A-F]{32}$/;
+  var soulId = (key2) => SOUL_KEY.test(key2) ? key2.slice(3).toLowerCase().replace(/^(.{8})(.{4})(.{4})(.{4})/, "$1-$2-$3-$4-") : null;
+  var hex = (c) => /^#[0-9a-f]{6}$/i.test(String(c)) ? String(c).toLowerCase() : "#ffffff";
+  var SOUL_NAMES = new RegExp(`^\\s*(?:(?:\\{\\{SOUL:\\w+\\}\\}|${STANDARD_SOULS.join("|")})(?:\\s+|$)){2,}`);
+  var dropSoulNames = (t) => String(t ?? "").replace(SOUL_NAMES, "");
+  var soulsNamed = (t) => {
+    const m = SOUL_NAMES.exec(String(t ?? ""));
+    return m ? m[0].match(new RegExp(STANDARD_SOULS.join("|"), "g")) : [];
+  };
+  var BY_NAME = /_by_name$|card_name|has_artifact$|artifact_of_player$|slot_has_enchantment$/;
+  function eachNamed(x, f) {
+    if (Array.isArray(x)) {
+      for (const v of x) eachNamed(v, f);
+      return;
+    }
+    if (!x || typeof x !== "object") return;
+    if (BY_NAME.test(x.node || "")) for (const o of [x, x.name]) {
+      const k = o === x ? "name" : "value";
+      if (o && typeof o === "object" && typeof o[k] === "string") {
+        const to = f(x, o[k]);
+        if (typeof to === "string") o[k] = to;
+      }
+    }
+    for (const v of Object.values(x)) eachNamed(v, f);
+  }
+  var numericId = (uuid) => 1e9 + [...String(uuid).replace(/-/g, "")].reduce((n, d) => (n * 16 + parseInt(d, 16)) % 1e9, 0);
+  var isIcon = (u) => /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(String(u || ""));
+  var CODE = /^[A-Z][A-Z0-9_]*$/;
+  var cleanText = (t) => String(t ?? "").slice(0, 2e3).replace(/{{([^{}]*)}}/g, (m, c) => /^SWITCH_/.test(c) ? m.replace(/["`\\]/g, "") : `{{${c.split("|").map((x) => /^override=/.test(x) ? `override=${x.slice(9).replace(/["`\\=<>]|&(?! )/g, "")}` : x.replace(/['"`\\()=;&<>]/g, "")).join("|")}}}`);
+  var cleanName = (t, max = 60) => String(t ?? "").replace(/[<>"{}]/g, "").trim().slice(0, max);
+  var whole = (n, lo, hi, other) => Number.isInteger(n) ? Math.max(lo, Math.min(hi, n)) : other;
+  function cleanDef(d) {
+    const o = Object.assign({}, d);
+    const list2 = (a) => Array.isArray(a) ? a.filter((x) => typeof x === "string" && CODE.test(x)) : [];
+    o.name = cleanName(d.name) || "Unnamed";
+    if ("description" in d) o.description = cleanText(d.description).replace(/[<>]/g, "");
+    if ("rarity" in d) o.rarity = ["BASE", "COMMON", "RARE", "EPIC", "LEGENDARY", "DETERMINATION", "TOKEN"].includes(d.rarity) ? d.rarity : "COMMON";
+    if ("tribes" in d) o.tribes = list2(d.tribes);
+    if ("keywords" in d) o.keywords = list2(d.keywords);
+    if ("statuses" in d) o.statuses = Object.fromEntries(Object.entries(d.statuses || {}).filter(([k, n]) => CODE.test(k) && Number.isInteger(n)));
+    for (const [k, max] of [["cost", 99], ["attack", 999], ["hp", 999]]) if (k in d) o[k] = whole(d[k], 0, max, 0);
+    const souls = (a) => [...new Set((Array.isArray(a) ? a : []).filter((x) => STANDARD_SOULS.includes(x) || UUID.test(x)))].slice(0, 40);
+    if (d.soulId != null) o.soulId = souls([d.soulId])[0] || null;
+    if ("wzSouls" in d) {
+      const l = souls(d.wzSouls);
+      if (l.length > 1) {
+        o.wzSouls = l;
+        o.soulId = l[0];
+        if (o.description) o.description = dropSoulNames(o.description);
+      } else {
+        delete o.wzSouls;
+        o.soulId = l[0] || o.soulId || null;
+      }
+    }
+    if ("wzSoul" in d) {
+      if (d.wzSoul && typeof d.wzSoul === "object") o.wzSoul = { color: hex(d.wzSoul.color), spells: souls(d.wzSoul.spells) };
+      else delete o.wzSoul;
+    }
+    if ("wzGallery" in d && !/^[0-9a-z]{3,8}-\d{1,2}$/.test(String(d.wzGallery))) delete o.wzGallery;
+    if (d.wzExtension != null) {
+      if (CODE.test(d.wzExtension)) o.wzExtension = d.wzExtension;
+      else delete o.wzExtension;
+    }
+    if ("wzCustomTribes" in d) o.wzCustomTribes = (Array.isArray(d.wzCustomTribes) ? d.wzCustomTribes : []).slice(0, 8).filter(Boolean).map((t) => ({ name: cleanName(t.name, 24), icon: isIcon(t.icon) ? t.icon : null }));
+    if ("wzKeywords" in d) o.wzKeywords = (Array.isArray(d.wzKeywords) ? d.wzKeywords : []).slice(0, 8).filter(Boolean).map((k) => Object.assign({}, k, { name: cleanName(k.name, 40), text: cleanText(k.text).replace(/[<>]/g, ""), icon: isIcon(k.icon) ? k.icon : null, x: Number.isInteger(k.x) ? whole(k.x, 0, 99) : null }));
+    if (d.image && d.image.source === "existing" && !/^[\w .,'!&()-]+$/.test(String(d.image.name || ""))) o.image = null;
+    return o;
+  }
+  var GALLERY_RAW = "https://raw.githubusercontent.com/theWiza2341/Wizascript/gallery/";
+  var POOL_SRC = "https://raw.githubusercontent.com/theWiza2341/Wizascript/boss/gallery-boss/";
+  var reading = { wait: 1500 };
+  async function readFile(url, parse) {
+    const box = await (async () => caches.open("wizascript-gallery"))().catch(() => null);
+    const copy3 = async () => {
+      try {
+        const had = box && await box.match(url);
+        return had ? parse(await had.text()) : null;
+      } catch (e) {
+        return null;
+      }
+    };
+    const news = (async () => {
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 1e4);
+      try {
+        const r = await fetch(url, { cache: "no-cache", signal: stop.signal });
+        if (!r.ok) throw new Error(`${r.status} for ${url}`);
+        const text = await r.text();
+        const got2 = parse(text);
+        if (box) box.put(url, new Response(text)).catch(() => {
+        });
+        return got2;
+      } finally {
+        clearTimeout(timer);
+      }
+    })();
+    let why = null;
+    const first = await Promise.race([news.catch((e) => {
+      why = e;
+      return null;
+    }), new Promise((ok) => setTimeout(ok, reading.wait, null))]);
+    if (first) return first;
+    const old = await copy3();
+    if (why) console.warn("[Wizascript] A gallery file was not read.", why);
+    return old || news;
+  }
+  var POOL_COPY = "underscript.plugin.Wizascript.deltacards.decks.pool";
+  var poolGot = null;
+  var usable = (v) => !!(v && v.format === 1 && Array.isArray(v.cards) && Array.isArray(v.artifacts));
+  var tidy = (v) => {
+    if (!usable(v)) throw new Error("unknown format");
+    for (const c of v.cards) if (c.souls && c.souls.length > 1) c.text = dropSoulNames(c.text);
+    return v;
+  };
+  function readPool(fresh) {
+    if (!poolGot || fresh) {
+      try {
+        localStorage.removeItem(POOL_COPY);
+      } catch (e) {
+      }
+      const mine2 = poolGot = readFile(`${POOL_SRC}view.json`, (t) => tidy(JSON.parse(t))).catch(() => {
+        if (poolGot === mine2) poolGot = null;
+        return null;
+      });
+    }
+    return poolGot;
+  }
+  var isPoolSoul = (key2) => /^WZS7100000000/.test(String(key2 || ""));
 
   // ../wizascript/packages/card-maker/gallery/render.js
   var CARD_W = 176;
@@ -1136,9 +2129,9 @@
     return checking;
   }
   function powerIcons(p) {
-    const list = powersFor(p);
-    if (!list.length) return null;
-    return h("div", { class: "wz-gl-powers" }, list.map((pw, i) => {
+    const list2 = powersFor(p);
+    if (!list2.length) return null;
+    return h("div", { class: "wz-gl-powers" }, list2.map((pw, i) => {
       const tries = powerSources(pw, { uce: UCE, uc: UC });
       if (!UC) tries.reverse();
       const img = h("img", { alt: "", title: pw.word || "" });
@@ -1182,7 +2175,9 @@
     return img;
   }
   function tile(p, parts = null) {
-    const names = (parts || []).filter((x) => x !== p && x && x.name).map((x) => x.type === "Artifact" ? { name: String(x.name), underline: true } : String(x.name));
+    const names = (parts || []).filter((x) => x !== p && x && x.name).map((x) => x.type === "Artifact" || x.type === "Enchantment" ? { name: String(x.name), underline: true } : String(x.name));
+    const named = p.type === "Spell" && !p.soul && !(p.souls || []).length ? soulsNamed(p.desc) : [];
+    const souls = named.length ? named : p.souls || [], desc = named.length ? dropSoulNames(p.desc) : p.desc;
     if (p.picture && p.type === "Artifact") return artPicTile(h, p.picture);
     if (p.picture) return h("div", { class: "wz-gl-card wz-gl-pic" }, pic({ src: p.picture, alt: "" }));
     if (p.type === "Artifact") {
@@ -1204,7 +2199,7 @@
       );
     }
     const kind = p.type === "Enchantment" ? "enchant" : p.type.toLowerCase();
-    const name = h("div", { class: "wz-gl-name" }, p.type === "Spell" && (p.souls || []).length ? h("span", { text: p.name || "(no name)", style: blend(p.souls) }) : p.type === "Spell" && isSwitchSoul(p.soul) ? h("span", {}, h("b", { class: "wz-gl-switch", text: p.name || "(no name)" })) : h("span", { text: p.name || "(no name)", style: { color: p.type === "Spell" ? soulColor(p.soul) : "" } }));
+    const name = h("div", { class: "wz-gl-name" }, p.type === "Spell" && souls.length ? h("span", { class: souls.length > 1 ? "many" : "", text: p.name || "(no name)", style: blend(souls) }) : p.type === "Spell" && isSwitchSoul(p.soul) ? h("span", {}, h("b", { class: "wz-gl-switch", text: p.name || "(no name)" })) : h("span", { text: p.name || "(no name)", style: { color: p.type === "Spell" ? soulColor(p.soul) : "" } }));
     const tribes = h("div", { class: "wz-gl-tribes" }, (p.tribes || []).map((t, i) => h("img", { src: t.icon, title: t.name || "", alt: "", style: { right: i * 17 + "px" } })));
     let rarity = null;
     if (p.type !== "Enchantment") {
@@ -1227,13 +2222,13 @@
       tribes,
       p.type === "Monster" ? powerIcons(p) : null,
       themeSpot(p),
-      h("div", { class: "wz-gl-text" }, h("div", { html: formatText(p.desc, names) })),
+      h("div", { class: "wz-gl-text" }, h("div", { html: formatText(desc, names) })),
       p.type === "Monster" ? h("div", { class: "wz-gl-atk", text: String(p.atk ?? "") }) : null,
       rarity,
       p.type === "Monster" ? h("div", { class: "wz-gl-hp", text: String(p.hp ?? "") }) : null
     );
   }
-  var FIT_STEPS = 12;
+  var FIT_STEPS = 10;
   var fitCache = /* @__PURE__ */ new Map();
   var measureHost = null;
   function host() {
@@ -1284,7 +2279,7 @@
       host().appendChild(c);
       r = {};
       const n = c.querySelector(".wz-gl-name");
-      if (n) r.name = shrink(n, n.firstElementChild || n, 14, 25, n);
+      if (n) r.name = shrink(n, n.firstElementChild || n, 12, 25, n);
       const t = c.querySelector(".wz-gl-text > div");
       if (t) r.text = shrink(t, t, 12, card.classList.contains("t-enchant") ? 184 : 81);
       if (isArt) {
@@ -1332,7 +2327,7 @@
 .wz-gl-card, .wz-gl-artifact { font-family: ${CARD_FONT}; }
 /* Like the game (Bootstrap): sizes include padding and borders, inside or outside the window. */
 .wz-gl-card, .wz-gl-card *, .wz-gl-artifact, .wz-gl-artifact * { box-sizing: border-box; }
-.wz-gl-card { position: relative; width: ${CARD_W}px; height: ${CARD_H}px; color: #fff; font-size: 12px; line-height: 1.42857; text-align: center; overflow: hidden; flex: none; }
+.wz-gl-card { position: relative; width: ${CARD_W}px; height: ${CARD_H}px; color: #fff; font-size: 12px; line-height: 1.42857; text-align: center; overflow: hidden; flex: none; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
 .wz-gl-card > * { position: absolute; }
 .wz-gl-bg { left: 8px; top: 8px; width: 160px; height: 230px; background: #000; }
 .wz-gl-art { left: 8px; top: 36px; width: 160px; height: 90px; image-rendering: pixelated; }
@@ -1350,8 +2345,9 @@
 .t-monster .v2 { left: 49px; top: 210px; width: 2px; height: 30px; }
 .t-monster .v3 { left: 125px; top: 210px; width: 2px; height: 30px; }
 .t-enchant .l2 { left: 6px; top: 52px; width: 164px; height: 2px; }
-.wz-gl-name { left: 8px; top: 9px; width: 116px; height: 24px; line-height: 24px; font-size: 14px; padding: 0 5px; overflow: hidden; text-align: left; z-index: 5; }
+.wz-gl-name { left: 8px; top: 9px; width: 116px; height: 24px; line-height: 24px; font-size: 12px; padding: 0 5px; overflow: hidden; text-align: left; z-index: 5; }
 .wz-gl-name > span { display: block; min-height: 100%; overflow-wrap: normal; }
+.wz-gl-name > .many { width: fit-content; text-shadow: none; }
 .wz-gl-switch { font-weight: inherit; color: transparent; text-shadow: none; background: linear-gradient(90deg, ${SPECIAL.PATIENCE} 50%, ${SPECIAL.DETERMINATION} 50%); -webkit-background-clip: text; background-clip: text; }
 .t-enchant .wz-gl-name { width: 160px; }
 .wz-gl-cost { left: 128px; top: 9px; width: 40px; height: 24px; line-height: 24px; font-size: 20px; color: #00d0ff; z-index: 5; }
@@ -1450,21 +2446,21 @@
   function closeDialogs() {
     const BD = getPageWindow().BootstrapDialog;
     if (!BD) return false;
-    let any = false;
+    let any2 = false;
     try {
       if (BD.dialogs) Object.values(BD.dialogs).forEach((d) => {
         if (d && typeof d.close === "function" && (!d.isOpened || d.isOpened())) {
           d.close();
-          any = true;
+          any2 = true;
         }
       });
       else if (typeof BD.closeAll === "function") {
         BD.closeAll();
-        any = true;
+        any2 = true;
       }
     } catch (e) {
     }
-    return any;
+    return any2;
   }
   function openVoid(message, select) {
     const w = getPageWindow();
@@ -1742,7 +2738,7 @@
       i.src = src;
     });
   }
-  var readFile = (f, how) => new Promise((ok) => {
+  var readFile2 = (f, how) => new Promise((ok) => {
     const r = new FileReader();
     r.onload = () => ok(r.result);
     r[how](f);
@@ -1764,7 +2760,7 @@
     return { src: c.toDataURL("image/png"), from: `${iw}x${ih}` };
   }
   var rarityKey = (type, r) => !r ? null : type === "Artifact" || r.includes("_") ? r : "BASE_" + r;
-  async function partFromRaw(raw, { source, from, editorGroup }) {
+  async function partFromRaw(raw, { source, from: from2, editorGroup }) {
     const [w, h2] = ART[raw.type] || ART.Monster;
     let art = null;
     let note = "";
@@ -1790,7 +2786,7 @@
       artFrom: art ? art.from : "",
       note,
       source,
-      from,
+      from: from2,
       editorGroup,
       group: null
     };
@@ -1874,7 +2870,7 @@
     }
     return { name: json.name || "Group", parts };
   }
-  async function picturesFromPng(dataUrl, { from, editorGroup }) {
+  async function picturesFromPng(dataUrl, { from: from2, editorGroup }) {
     const r = extractPicture(await loadImg(dataUrl));
     const single = r.parts.length === 1;
     const out = [];
@@ -1889,7 +2885,7 @@
         c.getContext("2d").drawImage(await loadImg(p.src), 8, top2, aw, ah, 0, 0, aw, ah);
         art = c.toDataURL();
       }
-      out.push({ type: p.type, name: single ? editorGroup : "", picture: p.src, art, artFrom: p.from, note: "picture only", source: "picture", from, editorGroup, group: null });
+      out.push({ type: p.type, name: single ? editorGroup : "", picture: p.src, art, artFrom: p.from, note: "picture only", source: "picture", from: from2, editorGroup, group: null });
     }
     return out;
   }
@@ -1925,10 +2921,10 @@
       for (let y = y0; y <= y1; y++) if (on[y * w + x]) return true;
       return false;
     };
-    const runs = (from, to, has, gap = 3) => {
+    const runs = (from2, to, has, gap = 3) => {
       const out2 = [];
       let s = -1, empty = 0;
-      for (let i = from; i <= to; i++) {
+      for (let i = from2; i <= to; i++) {
         if (has(i)) {
           if (s < 0) s = i;
           empty = 0;
@@ -1956,18 +2952,18 @@
       return r >= 1.3 && r <= 1.65 && bh >= 120;
     };
     const leaves = [];
-    function split(b, depth) {
+    function split2(b, depth) {
       b = trim(b);
       const { w: bw, h: bh } = dims(b);
       if (bw * bh < 1200) return;
       if (depth > 0 && (cardShaped(b) || depth > 4)) return leaves.push(b);
       const rws = runs(b.y0, b.y1, (y) => rowHas(y, b.x0, b.x1));
-      if (rws.length > 1) return rws.forEach(([a, z]) => split({ ...b, y0: a, y1: z }, depth + 1));
+      if (rws.length > 1) return rws.forEach(([a, z]) => split2({ ...b, y0: a, y1: z }, depth + 1));
       const cls = runs(b.x0, b.x1, (x) => colHas(x, b.y0, b.y1));
-      if (cls.length > 1) return cls.forEach(([a, z]) => split({ ...b, x0: a, x1: z }, depth + 1));
+      if (cls.length > 1) return cls.forEach(([a, z]) => split2({ ...b, x0: a, x1: z }, depth + 1));
       leaves.push(b);
     }
-    split({ x0: 0, y0: 0, x1: w - 1, y1: h2 - 1 }, 0);
+    split2({ x0: 0, y0: 0, x1: w - 1, y1: h2 - 1 }, 0);
     for (let again = true; again; ) {
       again = false;
       leaves.sort((a, b) => a.y0 - b.y0 || a.x0 - b.x0);
@@ -2128,180 +3124,35 @@
     return out;
   }
 
-  // ../wizascript/packages/deltacards/content.js
-  var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-  var STANDARD_SOULS = ["DETERMINATION", "BRAVERY", "JUSTICE", "KINDNESS", "PATIENCE", "INTEGRITY", "PERSEVERANCE"];
-  var SOUL_KEY = /^WZS[0-9A-F]{32}$/;
-  var soulId = (key2) => SOUL_KEY.test(key2) ? key2.slice(3).toLowerCase().replace(/^(.{8})(.{4})(.{4})(.{4})/, "$1-$2-$3-$4-") : null;
-  var hex = (c) => /^#[0-9a-f]{6}$/i.test(String(c)) ? String(c).toLowerCase() : "#ffffff";
-  var SOUL_NAMES = new RegExp(`^\\s*(?:(?:\\{\\{SOUL:\\w+\\}\\}|${STANDARD_SOULS.join("|")})(?:\\s+|$)){2,}`);
-  var dropSoulNames = (t) => String(t ?? "").replace(SOUL_NAMES, "");
-  var BY_NAME = /_by_name$|card_name|has_artifact$|artifact_of_player$|slot_has_enchantment$/;
-  function eachNamed(x, f) {
-    if (Array.isArray(x)) {
-      for (const v of x) eachNamed(v, f);
-      return;
-    }
-    if (!x || typeof x !== "object") return;
-    if (BY_NAME.test(x.node || "")) for (const o of [x, x.name]) {
-      const k = o === x ? "name" : "value";
-      if (o && typeof o === "object" && typeof o[k] === "string") {
-        const to = f(x, o[k]);
-        if (typeof to === "string") o[k] = to;
-      }
-    }
-    for (const v of Object.values(x)) eachNamed(v, f);
-  }
-  var isIcon = (u) => /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(String(u || ""));
-  var CODE = /^[A-Z][A-Z0-9_]*$/;
-  var cleanText = (t) => String(t ?? "").slice(0, 2e3).replace(/{{([^{}]*)}}/g, (m, c) => /^SWITCH_/.test(c) ? m.replace(/["`\\]/g, "") : `{{${c.replace(/['"`\\()=;&<>]/g, "")}}}`);
-  var cleanName = (t, max = 60) => String(t ?? "").replace(/[<>"{}]/g, "").trim().slice(0, max);
-  var whole = (n, lo, hi, other) => Number.isInteger(n) ? Math.max(lo, Math.min(hi, n)) : other;
-  function cleanDef(d) {
-    const o = Object.assign({}, d);
-    const list = (a) => Array.isArray(a) ? a.filter((x) => typeof x === "string" && CODE.test(x)) : [];
-    o.name = cleanName(d.name) || "Unnamed";
-    if ("description" in d) o.description = cleanText(d.description).replace(/[<>]/g, "");
-    if ("rarity" in d) o.rarity = ["BASE", "COMMON", "RARE", "EPIC", "LEGENDARY", "DETERMINATION", "TOKEN"].includes(d.rarity) ? d.rarity : "COMMON";
-    if ("tribes" in d) o.tribes = list(d.tribes);
-    if ("keywords" in d) o.keywords = list(d.keywords);
-    if ("statuses" in d) o.statuses = Object.fromEntries(Object.entries(d.statuses || {}).filter(([k, n]) => CODE.test(k) && Number.isInteger(n)));
-    for (const [k, max] of [["cost", 99], ["attack", 999], ["hp", 999]]) if (k in d) o[k] = whole(d[k], 0, max, 0);
-    const souls = (a) => [...new Set((Array.isArray(a) ? a : []).filter((x) => STANDARD_SOULS.includes(x) || UUID.test(x)))].slice(0, 40);
-    if (d.soulId != null) o.soulId = souls([d.soulId])[0] || null;
-    if ("wzSouls" in d) {
-      const l = souls(d.wzSouls);
-      if (l.length > 1) {
-        o.wzSouls = l;
-        o.soulId = l[0];
-        if (o.description) o.description = dropSoulNames(o.description);
-      } else {
-        delete o.wzSouls;
-        o.soulId = l[0] || o.soulId || null;
-      }
-    }
-    if ("wzSoul" in d) {
-      if (d.wzSoul && typeof d.wzSoul === "object") o.wzSoul = { color: hex(d.wzSoul.color), spells: souls(d.wzSoul.spells) };
-      else delete o.wzSoul;
-    }
-    if ("wzGallery" in d && !/^[0-9a-z]{3,8}-\d{1,2}$/.test(String(d.wzGallery))) delete o.wzGallery;
-    if (d.wzExtension != null) {
-      if (CODE.test(d.wzExtension)) o.wzExtension = d.wzExtension;
-      else delete o.wzExtension;
-    }
-    if ("wzCustomTribes" in d) o.wzCustomTribes = (Array.isArray(d.wzCustomTribes) ? d.wzCustomTribes : []).slice(0, 8).filter(Boolean).map((t) => ({ name: cleanName(t.name, 24), icon: isIcon(t.icon) ? t.icon : null }));
-    if ("wzKeywords" in d) o.wzKeywords = (Array.isArray(d.wzKeywords) ? d.wzKeywords : []).slice(0, 8).filter(Boolean).map((k) => Object.assign({}, k, { name: cleanName(k.name, 40), text: cleanText(k.text).replace(/[<>]/g, ""), icon: isIcon(k.icon) ? k.icon : null, x: Number.isInteger(k.x) ? whole(k.x, 0, 99) : null }));
-    if (d.image && d.image.source === "existing" && !/^[\w .,'!&()-]+$/.test(String(d.image.name || ""))) o.image = null;
-    return o;
-  }
-  var POOL_SRC = "https://raw.githubusercontent.com/theWiza2341/Wizascript/boss/gallery-boss/";
-  var POOL_VIEW = POOL_SRC + "view.json";
-  var POOL_COPY = "underscript.plugin.Wizascript.deltacards.decks.pool";
-  var poolGot = null;
-  var usable = (v) => !!(v && v.format === 1 && Array.isArray(v.cards) && Array.isArray(v.artifacts));
-  var tidy = (v) => {
-    for (const c of v.cards || []) if (c.souls && c.souls.length > 1) c.text = dropSoulNames(c.text);
-    return v;
-  };
-  function readPool() {
-    if (!poolGot) poolGot = (async () => {
-      try {
-        const stop = new AbortController();
-        setTimeout(() => stop.abort(), 6e3);
-        const r = await fetch(`${POOL_VIEW}?t=${Math.floor(Date.now() / 6e4)}`, { signal: stop.signal });
-        if (!r.ok) throw new Error(String(r.status));
-        const t = await r.text();
-        const v = JSON.parse(t);
-        if (!usable(v)) throw new Error("unknown format");
-        try {
-          localStorage.setItem(POOL_COPY, t);
-        } catch (e) {
-        }
-        return tidy(v);
-      } catch (e) {
-        console.warn("[Wizascript] The gallery cards for Deltacards decks were not read.", e);
-        poolGot = null;
-        try {
-          const v = JSON.parse(localStorage.getItem(POOL_COPY));
-          return usable(v) ? tidy(v) : null;
-        } catch (x) {
-          return null;
-        }
-      }
-    })();
-    return poolGot;
-  }
-  var isPoolSoul = (key2) => /^WZS7100000000/.test(String(key2 || ""));
-
   // ../wizascript/packages/deltacards/collection.js
-  var KEY2 = "underscript.plugin.Wizascript.deltacards.collection";
-  var RAW = "https://raw.githubusercontent.com/theWiza2341/Wizascript/gallery/";
+  var KEY2 = "underscript.plugin.Wizascript.deltacards.blacklist";
+  var OLD_KEY = "underscript.plugin.Wizascript.deltacards.collection";
   var POST = /^[0-9a-z]{3,8}$/;
-  function readCollection() {
+  var REF = /^[0-9a-z]{3,8}-\d{1,2}$/;
+  function stored() {
     try {
-      const c = JSON.parse(localStorage.getItem(KEY2)) || {};
-      return { all: c.all === true, posts: Object.fromEntries(Object.entries(c.posts || {}).filter(([id]) => POST.test(id))) };
+      return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem(KEY2)) || {}).filter(([ref]) => REF.test(ref)));
     } catch (e) {
-      return { all: false, posts: {} };
+      return {};
     }
   }
-  function writeCollection(c) {
-    localStorage.setItem(KEY2, JSON.stringify(c));
+  var readBlacklist = () => new Set(Object.keys(stored()));
+  function setBlacklisted(refs, on) {
+    const b = stored();
+    for (const ref of [].concat(refs)) if (!on) delete b[ref];
+    else if (REF.test(ref)) b[ref] = b[ref] || Date.now();
+    localStorage.setItem(KEY2, JSON.stringify(b));
+    localStorage.removeItem(OLD_KEY);
   }
-  function setAdded(ids, on) {
-    const c = readCollection();
-    for (const id of [].concat(ids)) if (on) c.posts[id] = c.posts[id] || Date.now();
-    else delete c.posts[id];
-    writeCollection(c);
-  }
-  function setAll(on) {
-    writeCollection({ ...readCollection(), all: !!on });
-  }
-  var store2 = async () => {
-    try {
-      return await caches.open("wizascript-gallery");
-    } catch (e) {
-      return null;
-    }
-  };
   var got = null;
   var at = 0;
   function galleryIndex(force) {
     if (!got || force || Date.now() - at > 6e4) {
       at = Date.now();
-      const mine2 = got = (async () => {
-        const box = await store2();
-        const copy3 = `${RAW}index.json`;
-        let text = null;
-        try {
-          const stop = new AbortController();
-          const timer = setTimeout(() => stop.abort(), 8e3);
-          try {
-            const r = await fetch(`${copy3}?t=${Math.floor(Date.now() / 6e4)}`, { signal: stop.signal });
-            if (!r.ok) throw new Error(String(r.status));
-            text = await r.text();
-            readIndex(text);
-          } finally {
-            clearTimeout(timer);
-          }
-          if (box) box.put(copy3, new Response(text)).catch(() => {
-          });
-        } catch (e) {
-          console.warn("[Wizascript] The Card Gallery was not read.", e);
-          text = null;
-          if (got === mine2) got = null;
-          try {
-            const had = box && await box.match(copy3);
-            if (had) text = await had.text();
-          } catch (x) {
-          }
-        }
-        try {
-          return text ? readIndex(text) : null;
-        } catch (e) {
-          return null;
-        }
-      })();
+      const mine2 = got = readFile(`${GALLERY_RAW}index.json`, readIndex).catch(() => {
+        if (got === mine2) got = null;
+        return null;
+      });
     }
     return got;
   }
@@ -2333,7 +3184,7 @@
       const p = index && index.posts.get(post);
       const gone = !!(index && index.gone.has(post));
       const m = marksOf(p && p.parts[n], { rarity: level(rarity), kind });
-      out.push({ id, post, n, kind, add: m.add && !gone, random: m.random && !gone });
+      out.push({ id, ref: `${post}-${n}`, post, n, kind, add: m.add && !gone, random: m.random && !gone && kind === "card" });
     };
     for (const c of view.cards) put(c.id, c.art, "card", c.rarity);
     for (const a of view.artifacts) put(a.id, a.art, a.quest ? "quest" : "artifact", a.rarity);
@@ -2351,11 +3202,19 @@
   }
   var galleryId = (post, id) => hash(`${post}/${id}`).replace(/^(.{8})(.{4}).(.{3}).(.{3})(.{12})$/, "$1-$2-4$3-8$4-$5");
   var hasBlocks = (post) => !!post && typeof post.blocks === "string" && post.parts.some((p) => p.dc && p.dc.id && p.dc.add);
-  var canAdd = (post, items) => hasBlocks(post) || items.some((i) => i.post === post.id && i.add && i.kind !== "quest");
-  function postsIn(decks, items, index) {
-    const used = new Set(decks.flatMap((d) => [...(d.cards || []).map((c) => c && typeof c === "object" ? c.id : c), ...d.artifacts || [], d.soul, soulId(d.soul)]));
-    const out = new Set(items.filter((i) => used.has(i.id)).map((i) => i.post));
-    for (const p of index ? index.posts.values() : []) if (typeof p.blocks === "string" && p.parts.some((x) => x.dc && x.dc.id && used.has(galleryId(p.id, x.dc.id)))) out.add(p.id);
+  function galleryCards(view, index) {
+    const out = poolItems(view, index).filter((i) => (i.add || i.random) && i.kind !== "quest");
+    for (const p of index ? index.posts.values() : []) if (hasBlocks(p)) p.parts.forEach((x, n) => {
+      const dc = x.dc;
+      const kind = /(^|_)SOUL$/.test(x.rarity || "") ? "soul" : x.type === "Artifact" ? "artifact" : "card";
+      if (dc && dc.id && (dc.add || dc.random || kind === "soul")) out.push({ id: galleryId(p.id, dc.id), ref: `${p.id}-${n}`, post: p.id, n, kind, add: !!dc.add, random: !!dc.random && (x.type === "Monster" || x.type === "Spell") });
+    });
+    return out;
+  }
+  function usedIn(decks, cards2) {
+    const out = /* @__PURE__ */ new Map();
+    const ref = new Map(cards2.map((c) => [c.id, c.ref]));
+    for (const d of decks) for (const r of new Set([...(d.cards || []).map((c) => c && typeof c === "object" ? c.id : c), ...d.artifacts || [], d.soul, soulId(d.soul)].map((id) => ref.get(id)).filter(Boolean))) out.set(r, (out.get(r) || 0) + 1);
     return out;
   }
 
@@ -2375,10 +3234,19 @@
       for (const e of p.blocks.entities) all.set(e.contentId, e);
       Object.assign(pictures2, p.blocks.pictures);
     }
-    const cards = parts.map((p) => p.blocks ? p.blocks.id : null), used = new Set([...all.values()].filter((e) => !cards.includes(e.contentId)).map((e) => ((e.definition || {}).image || {}).assetId));
-    return { cards, texts: parts.map((p) => p.blocks ? p.blocks.text : null), entities: [...all.values()], pictures: Object.fromEntries(Object.entries(pictures2).filter(([id]) => used.has(id))) };
+    const cards2 = parts.map((p) => p.blocks ? p.blocks.id : null), used = new Set([...all.values()].filter((e) => !cards2.includes(e.contentId)).map((e) => ((e.definition || {}).image || {}).assetId));
+    return { cards: cards2, texts: parts.map((p) => p.blocks ? p.blocks.text : null), entities: [...all.values()], pictures: Object.fromEntries(Object.entries(pictures2).filter(([id]) => used.has(id))) };
   }
-  var unmarked = (t) => String(t || "").replace(/\{#?[A-Za-z0-9]+[;|]([^{}]*)\}/g, "$1").replace(/\{([^{}]*)\}/g, "$1").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/_([^_\n]+)_/g, "$1").replace(/\\(?=[A-Za-z0-9-])/g, "");
+  function postText(post, i, ids, kinds) {
+    const others = post.parts.map((p, n) => ({ name: plainName(p.name), underline: p.type === "Artifact" || p.type === "Enchantment", n })).filter((o) => o.n !== i && o.name);
+    const code = (p) => {
+      if (p.code) return null;
+      const forms = singulars(p.s), o = others.find((x) => forms.includes(nameKey(x.name)) && ids[x.n] && x.underline === (p.as === "thing"));
+      if (!o || kinds.get(ids[o.n]) === "enchantment") return null;
+      return `{{${o.underline ? "ARTIFACT" : "CARD"}:${numericId(ids[o.n])}|1|override=${p.s}}}`;
+    };
+    return typedText(readText(post.parts[i].desc, { names: others }), code);
+  }
   function postPack(post, blocks) {
     const ids = blocks.cards || [], pictures2 = { ...blocks.pictures };
     const num = (v, was) => Number.isInteger(v) ? v : was;
@@ -2392,11 +3260,12 @@
       eachNamed(c, (node, n) => renamed.get(n.trim().toLowerCase()));
       return c;
     };
+    const kinds = new Map((blocks.entities || []).map((e) => [e.contentId, e.kind]));
     const entities = (blocks.entities || []).map((e) => {
       const d = { ...e.definition }, i = ids.indexOf(e.contentId), p = i >= 0 ? post.parts[i] : null;
       if (p) {
         d.name = p.name;
-        if (p.desc !== (blocks.texts || [])[i]) d.description = unmarked(p.desc);
+        d.description = postText(post, i, ids, kinds);
         if ("cost" in d) d.cost = num(p.cost, d.cost);
         if ("attack" in d) d.attack = num(p.atk, d.attack);
         if ("hp" in d) d.hp = num(p.hp, d.hp);
@@ -2434,7 +3303,7 @@
   };
 
   // ../wizascript/packages/card-maker/gallery/api.js
-  var GALLERY_RAW = "https://raw.githubusercontent.com/theWiza2341/Wizascript/gallery/";
+  var GALLERY_RAW2 = "https://raw.githubusercontent.com/theWiza2341/Wizascript/gallery/";
   var UPLOAD_MAX_ENTRIES = 10;
   var UPLOAD_MAX_PICTURES = 40;
   var UPLOAD_MAX_BYTES = 1.4 * 1024 * 1024;
@@ -2481,7 +3350,7 @@
   var getContests = () => call("GET", "/v1/contests");
   var reviewPending = (key2) => admin("GET", "/v1/admin/pending", key2);
   var reviewPost = (key2, id) => admin("GET", `/v1/admin/post?id=${encodeURIComponent(id)}`, key2);
-  var postBlocks = (path) => request("GET", GALLERY_RAW + path);
+  var postBlocks = (path) => request("GET", GALLERY_RAW2 + path);
   var reviewPlayMany = (key2, posts) => admin("POST", "/v1/admin/play", key2, { posts });
   var reviewPlay = (key2, id, play) => admin("POST", "/v1/admin/play", key2, { id, play });
   var reviewDecide = (key2, id, approve, reason, edits, play) => admin("POST", "/v1/admin/decide", key2, { id, approve: !!approve, reason: reason || "", ...edits ? { edits } : {}, ...play ? { play } : {} });
@@ -2505,7 +3374,7 @@
   var myNoteReply = (id, text) => authed("POST", "/v1/thread/reply", { id, text });
   var myNoteClose = (id) => authed("POST", "/v1/thread/close", { id });
   var NOTE_MAX = 500;
-  var artUrl = (p) => typeof p === "string" && /^art\/[a-z0-9-]{1,40}\.png$/.test(p) ? GALLERY_RAW + p : "";
+  var artUrl = (p) => typeof p === "string" && /^art\/[a-z0-9-]{1,40}\.png$/.test(p) ? GALLERY_RAW2 + p : "";
   var validId = (p) => p && /^[0-9a-z]{3,8}$/.test(p.id);
   function withArt(p) {
     return {
@@ -2529,15 +3398,15 @@
   }
   var withThemes = (themes) => (p) => ({ ...p, parts: p.parts.map(({ theme: _, ...c }, i) => themes[`${p.id}-${i}`] && canHaveTheme(c.type, c.rarity) ? { ...c, theme: themes[`${p.id}-${i}`] } : c) });
   async function getIndex() {
-    const [idx, themes] = await Promise.all([request("GET", `${GALLERY_RAW}index.json?t=${Math.floor(Date.now() / 6e4)}`), getThemes()]);
+    const [idx, themes] = await Promise.all([request("GET", `${GALLERY_RAW2}index.json?t=${Math.floor(Date.now() / 6e4)}`), getThemes()]);
     return (idx && Array.isArray(idx.posts) ? idx.posts : []).filter(validId).map(withArt).map(withThemes(themes));
   }
   async function getKept() {
-    const x = await request("GET", `${GALLERY_RAW}index.json?t=${Math.floor(Date.now() / 6e4)}`);
+    const x = await request("GET", `${GALLERY_RAW2}index.json?t=${Math.floor(Date.now() / 6e4)}`);
     return (x && Array.isArray(x.kept) ? x.kept : []).filter(validId).map(withArt);
   }
   async function getContestsFile() {
-    const [f, themes] = await Promise.all([request("GET", `${GALLERY_RAW}contests.json?t=${Math.floor(Date.now() / 6e4)}`), getThemes()]);
+    const [f, themes] = await Promise.all([request("GET", `${GALLERY_RAW2}contests.json?t=${Math.floor(Date.now() / 6e4)}`), getThemes()]);
     return (f && Array.isArray(f.contests) ? f.contests : []).filter((c) => c && /^c[0-9a-z]{1,8}$/.test(c.id)).map((c) => ({
       ...c,
       entries: (Array.isArray(c.entries) ? c.entries : []).filter(validId).map(withArt).map(withThemes(themes))
@@ -2781,8 +3650,8 @@
         if (!cur || cur.id !== id) return;
         cur.thread = r.thread;
         cur.messages = r.messages;
-        const list = side === "staff" ? [...staff.open || [], ...staff.closed || []] : mine2.list || [];
-        list.filter((t) => t.id === id).forEach((t) => {
+        const list2 = side === "staff" ? [...staff.open || [], ...staff.closed || []] : mine2.list || [];
+        list2.filter((t) => t.id === id).forEach((t) => {
           t.unread = false;
         });
       } catch (e) {
@@ -2967,9 +3836,9 @@
         button("\u21BB Refresh", () => refreshStaff(true))
       );
       if (staff.error) return h("div", {}, head, h("div", { class: "wz-gl-issues", text: staff.error }));
-      const list = staff.archive ? staff.closed : staff.open;
-      if (!list) return h("div", {}, head, h("p", { class: "wz-gl-note", text: "Loading\u2026" }));
-      const sorted = staff.archive ? list : list.slice().sort((a, b) => b.unread - a.unread || b.lastAt - a.lastAt);
+      const list2 = staff.archive ? staff.closed : staff.open;
+      if (!list2) return h("div", {}, head, h("p", { class: "wz-gl-note", text: "Loading\u2026" }));
+      const sorted = staff.archive ? list2 : list2.slice().sort((a, b) => b.unread - a.unread || b.lastAt - a.lastAt);
       const note = h("p", { class: "wz-gl-note", text: staff.archive ? "Closed notes, newest first." : "Notes with each post's author. Start one with Note\u2026 on an upload, \u2709 on a post in Browse, or \u2709 in the Log." });
       if (!sorted.length) return h("div", {}, head, note, h("p", { class: "wz-gl-note", text: staff.archive ? "Nothing closed yet." : "No open notes." }));
       return h("div", {}, head, note, h("div", { class: "wz-nt-list" }, sorted.map((t) => row(t, "staff"))));
@@ -3312,19 +4181,19 @@
     }));
     return server2.concat(waiting);
   }
-  function filtered(entries2, { mineOnly, likedOnly, playOnly, find }, can) {
-    const words = plainWords(find).split(" ").filter(Boolean);
-    return entries2.filter((e) => (!mineOnly || e.mine) && (!likedOnly || e.vote === 1) && (!playOnly || !can || can(e)) && (!words.length || found(e, words)));
+  function filtered(entries2, { mineOnly, likedOnly, playOnly, blackOnly, find }, collect) {
+    const words2 = plainWords(find).split(" ").filter(Boolean);
+    return entries2.filter((e) => (!mineOnly || e.mine) && (!likedOnly || e.vote === 1) && (!playOnly || !collect || collect.can(e)) && (!blackOnly || !collect || collect.isBlack(e)) && (!words2.length || found(e, words2)));
   }
   var plainWords = (t) => String(t || "").replace(/\{\{stats:([^}]*)\}\}/gi, (m, a) => a.split("|").join("/")).replace(/\{#?[A-Za-z0-9]+[;|]([^{}]*)\}/g, "$1").replace(/[{}[\]_\\]/g, "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
   var texts = /* @__PURE__ */ new WeakMap();
-  function found(e, words) {
+  function found(e, words2) {
     let t = texts.get(e.parts);
     if (t === void 0) {
       t = plainWords([e.kind === "set" ? e.title : "", e.author, ...e.parts.flatMap((p) => [p.name, p.desc, ...(p.tribes || []).map((x) => x.name)])].join(" \n "));
       texts.set(e.parts, t);
     }
-    return words.every((w) => t.includes(w));
+    return words2.every((w) => t.includes(w));
   }
   function listFor(entries2, key2) {
     if (key2 === "new") return entries2.slice().sort((a, b) => a.days - b.days || b.score - a.score);
@@ -3333,9 +4202,9 @@
   }
   function browseView(ctx) {
     const { state: state2 } = ctx;
-    const can = ctx.collect && ctx.collect.on ? ctx.collect.can : null;
-    const list = listFor(filtered(ctx.entries, state2, can), state2.list);
-    const ranks = state2.find && state2.list !== "new" ? new Map(listFor(filtered(ctx.entries, { ...state2, find: "" }, can), state2.list).map((e, i) => [e.key, i + 1])) : null;
+    const collect = ctx.collect && ctx.collect.on ? ctx.collect : null;
+    const list2 = listFor(filtered(ctx.entries, state2, collect), state2.list);
+    const ranks = state2.find && state2.list !== "new" ? new Map(listFor(filtered(ctx.entries, { ...state2, find: "" }, collect), state2.list).map((e, i) => [e.key, i + 1])) : null;
     const dir = state2.dir;
     state2.dir = null;
     const area = h("div", { class: "wz-gl-pagearea" });
@@ -3351,8 +4220,8 @@
       ctx.onRefresh ? h("button", { type: "button", class: "wz-gl-refresh", title: "Load the latest posts and votes", text: "\u21BB", onclick: () => ctx.onRefresh() }) : null,
       pagerEl
     );
-    const el2 = h("div", { class: "wz-gl-browse" }, h("div", { class: "wz-gl-listbar" }, segBar(ctx, dir), filterButtons(ctx)), ctx.collect ? ctx.collect.sure() : null, area, foot);
-    const items = list.map((e, i) => item(ctx, e, ranks ? ranks.get(e.key) : i + 1, state2.list));
+    const el2 = h("div", { class: "wz-gl-browse" }, h("div", { class: "wz-gl-listbar" }, segBar(ctx, dir), filterButtons(ctx)), collect ? collect.bulk(list2, !!(state2.find || state2.mineOnly || state2.likedOnly || state2.playOnly || state2.blackOnly)) : null, area, foot);
+    const items = list2.map((e, i) => item(ctx, e, ranks ? ranks.get(e.key) : i + 1, state2.list));
     let pages = [[]];
     let animate = dir;
     function layout() {
@@ -3369,7 +4238,7 @@
       const grid = h("div", { class: "wz-gl-grid" });
       area.replaceChildren(grid);
       if (!items.length) {
-        area.replaceChildren(h("div", { class: "wz-gl-empty wz-gl-dt", text: ctx.emptyText ? ctx.emptyText : state2.find ? `* Nothing found for "${state2.find}"${state2.list === "week" || state2.list === "month" ? " in this list. Try All Time" : ""}.` : state2.mineOnly && !ctx.entries.some((e) => e.mine) ? "* You haven't uploaded anything yet." : state2.likedOnly ? "* Nothing you've liked here yet." : "* Nothing here yet." }));
+        area.replaceChildren(h("div", { class: "wz-gl-empty wz-gl-dt", text: ctx.emptyText ? ctx.emptyText : state2.find ? `* Nothing found for "${state2.find}"${state2.list === "week" || state2.list === "month" ? " in this list. Try All Time" : ""}.` : state2.mineOnly && !ctx.entries.some((e) => e.mine) ? "* You haven't uploaded anything yet." : state2.likedOnly ? "* Nothing you've liked here yet." : state2.blackOnly ? "* Nothing on your Blacklist here." : "* Nothing here yet." }));
         pages = [[]];
         return show();
       }
@@ -3495,7 +4364,7 @@
       box,
       toggle("mineOnly", "My posts", "Only what you've uploaded"),
       toggle("likedOnly", "Liked", "Only what you've liked"),
-      ctx.collect && ctx.collect.on ? [toggle("playOnly", "Playable", "Only cards you can add to your custom cards"), ctx.collect.allButton()] : null
+      ctx.collect && ctx.collect.on ? [toggle("playOnly", "Playable", "Only cards you can put in Deltacards decks or meet in matches"), toggle("blackOnly", `Blacklisted (${ctx.collect.count()})`, "Only cards on your Blacklist")] : null
     );
   }
   function segBar(ctx, dir) {
@@ -3550,7 +4419,10 @@
       "div",
       { class: `wz-gl-item${isSet ? " set" : ""}`, "data-key": e.key },
       isSet ? h("div", { class: "wz-gl-sethead" }, h("div", { class: "wz-gl-setname", text: e.title || "(no name)", title: e.title || "" }), tag) : null,
-      h("div", { class: "wz-gl-row" }, e.parts.map((p, i) => attachShare(ctx.hoverable(h("div", { class: "wz-gl-zoom" }, tile(p, e.parts)), p, e), e, i))),
+      h("div", { class: "wz-gl-row" }, e.parts.map((p, i) => {
+        const node = attachShare(ctx.hoverable(h("div", { class: "wz-gl-zoom" }, tile(p, e.parts)), p, e), e, i);
+        return ctx.collect ? ctx.collect.card(e, i, node) : node;
+      })),
       h(
         "div",
         { class: "wz-gl-votes" },
@@ -3561,7 +4433,7 @@
           h("span", { class: `wz-gl-score${e.score > 0 ? " pos" : e.score < 0 ? " neg" : ""}`, text: String(e.score) }),
           h("button", { type: "button", class: `wz-gl-vote down${e.vote === -1 ? " on" : ""}`, title: "Dislike", text: "\u25BC", onclick: () => vote(-1) })
         ] : null,
-        ctx.collect ? ctx.collect.addButton(e) : null,
+        ctx.collect ? ctx.collect.postButton(e) : null,
         ctx.onRemove && e.status === "approved" ? removeButton(ctx, e) : null,
         noteButton(ctx, e),
         ctx.themeButton ? ctx.themeButton(e) : null,
@@ -3579,7 +4451,7 @@
   function ownButton(ctx, e) {
     const run = ctx.onDelete;
     if (e.status === "pending") return removeButton(ctx, e, { label: "Cancel", confirm: "Cancel upload?", title: "Take this upload back before it's reviewed", run });
-    if (e.status === "approved" && !e.contest) return removeButton(ctx, e, { label: "Delete", confirm: "Delete for everyone?", title: e.blocks ? "Take it out of the gallery. Players who added its cards keep them" : "Take your post out of the gallery (its votes go with it)", run });
+    if (e.status === "approved" && !e.contest) return removeButton(ctx, e, { label: "Delete", confirm: "Delete for everyone?", title: e.blocks ? "Take it out of the gallery. Players can still use its cards" : "Take your post out of the gallery (its votes go with it)", run });
     if (e.status === "rejected") return removeButton(ctx, e, { label: "Delete", confirm: "Delete for good?", title: "Delete this post: it wasn't approved, so it's only taking up space", run });
     return null;
   }
@@ -3893,9 +4765,9 @@
     }
     function view() {
       pagers = [];
-      const list = shownList();
-      if (!list) return h("p", { class: "wz-gl-note", text: cs.error ? `Couldn't load the contests: ${cs.error}` : "Loading the contests\u2026" });
-      if (!list.length) {
+      const list2 = shownList();
+      if (!list2) return h("p", { class: "wz-gl-note", text: cs.error ? `Couldn't load the contests: ${cs.error}` : "Loading the contests\u2026" });
+      if (!list2.length) {
         return h(
           "div",
           { class: "wz-gl-cv" },
@@ -3904,9 +4776,9 @@
         );
       }
       const cur = shownActive();
-      const archived = list.filter((c2) => c2.status === "archived").sort((a, b) => b.closesAt - a.closesAt);
-      if (!cs.pick || !list.some((c2) => c2.id === cs.pick)) cs.pick = cur ? cur.id : archived[0].id;
-      const c = list.find((x) => x.id === cs.pick);
+      const archived = list2.filter((c2) => c2.status === "archived").sort((a, b) => b.closesAt - a.closesAt);
+      if (!cs.pick || !list2.some((c2) => c2.id === cs.pick)) cs.pick = cur ? cur.id : archived[0].id;
+      const c = list2.find((x) => x.id === cs.pick);
       const body = c.status === "archived" ? archiveView(c) : runningView(c);
       return h("div", { class: "wz-gl-cv wz-gl-cvp" }, nav2(cur, archived), body);
     }
@@ -4058,12 +4930,12 @@
       }
       ctx.render();
     }
-    async function saveTop(list) {
+    async function saveTop(list2) {
       try {
-        await manageContest(ctx.reviewerKey(), { action: "top3", id: js.id, posts: list });
-        js.top = list.slice();
-        js.data.contest.top3 = list.slice();
-        ctx.say(list.length ? "Top places saved." : "Top places cleared: places come from the scores.");
+        await manageContest(ctx.reviewerKey(), { action: "top3", id: js.id, posts: list2 });
+        js.top = list2.slice();
+        js.data.contest.top3 = list2.slice();
+        ctx.say(list2.length ? "Top places saved." : "Top places cleared: places come from the scores.");
       } catch (err) {
         ctx.say(`Couldn't save the top places: ${ctx.errText(err)}`);
       }
@@ -4534,8 +5406,8 @@
 .wz-gl-play select { background: #000; color: #fff; border: 1px solid #777; }
 .wz-gl-play .ok { color: #9cff9c; } .wz-gl-play .no { color: #ff9c9c; }
 `;
-  var MARKS = [["add", "Players can add it"], ["random", "Random effects can make it"], ["queue", "Allowed in the queue"]];
-  var SOULS = ["DETERMINATION", "BRAVERY", "JUSTICE", "KINDNESS", "PATIENCE", "INTEGRITY", "PERSEVERANCE"];
+  var MARKS = [["add", "Players can put it in decks"], ["random", "Random effects can make it"], ["queue", "Allowed in the queue"]];
+  var SOULS2 = ["DETERMINATION", "BRAVERY", "JUSTICE", "KINDNESS", "PATIENCE", "INTEGRITY", "PERSEVERANCE"];
   var DECK = "wizascript.tryDeck";
   var HERE = /(^|\.)undercards\.net$/.test(location.hostname);
   var startMarks = (p) => ({ add: !/(^|_)(TOKEN|SOUL)$/.test(p.rarity || ""), random: !/(^|_)(TOKEN|SOUL|LEGENDARY|DETERMINATION)$/.test(p.rarity || "") && p.type !== "Artifact" && p.type !== "Enchantment", queue: false });
@@ -4613,7 +5485,7 @@
                 localStorage.setItem(DECK, deck);
               } catch (x) {
               }
-            } }, SOULS.map((s) => h("option", { value: s, selected: s === deck, text: s[0] + s.slice(1).toLowerCase() }))),
+            } }, SOULS2.map((s) => h("option", { value: s, selected: s === deck, text: s[0] + s.slice(1).toLowerCase() }))),
             button("\u25B6 Try it", () => tryIt(post), { title: "Play it against a CPU in a new tab. Nothing is added to your own cards." })
           ] : null
         ),
@@ -4771,7 +5643,7 @@
           if (st.show === "todo" && !(on && state2 !== "built")) return;
           const hay = `${p.name} ${post.author} ${p.desc || ""}`.toLowerCase();
           const usable2 = USABLE(p);
-          const stats = p.type === "Monster" ? `${p.cost ?? "?"}G ${p.atk ?? "?"}/${p.hp ?? "?"}` : p.type === "Spell" ? `${p.cost ?? "?"}G spell` : p.type.toLowerCase();
+          const stats2 = p.type === "Monster" ? `${p.cost ?? "?"}G ${p.atk ?? "?"}/${p.hp ?? "?"}` : p.type === "Spell" ? `${p.cost ?? "?"}G spell` : p.type.toLowerCase();
           const rar = String(p.rarity || "").replace(/^[A-Z]+_/, "");
           rows.push(h(
             "div",
@@ -4781,7 +5653,7 @@
             h(
               "div",
               { class: "t" },
-              h("div", {}, h("b", { text: p.name }), h("span", { class: "dim", text: ` \xB7 ${stats} \xB7 ${rar || "?"} \xB7 by ${post.author}` })),
+              h("div", {}, h("b", { text: p.name }), h("span", { class: "dim", text: ` \xB7 ${stats2} \xB7 ${rar || "?"} \xB7 by ${post.author}` })),
               h("div", { class: "d", text: p.desc || "" })
             ),
             st.kinds.has(k) && !(p.dc && p.dc.id) ? h("span", { class: "m", onclick: (e) => e.stopPropagation() }, MARKS.map(([m, t]) => h("label", { title: t }, h("input", { type: "checkbox", "aria-label": `${p.name}: ${t}`, disabled: st.saving, checked: (st.marks[k] || savedMarks(p, k))[m], onchange: (e) => {
@@ -4808,7 +5680,7 @@
       return h(
         "div",
         { class: "wz-gl-boss" },
-        h("p", { class: "wz-gl-note", text: `Tick the cards a Boss Mode fight may use (${st.tags.size} ticked of ${total}; ${[...st.tags].filter((k) => st.built && st.built.get(k) === st.sigs[k]).length} built). Tick a DT card's quest and any enchantment or token it uses too. Only you see this; ticking changes nothing in matches until the cards are built and published. Players, Random, Queue: players can add it, random effects can make it, allowed in the queue. None: only for the Wiza fight.` }),
+        h("p", { class: "wz-gl-note", text: `Tick the cards a Boss Mode fight may use (${st.tags.size} ticked of ${total}; ${[...st.tags].filter((k) => st.built && st.built.get(k) === st.sigs[k]).length} built). Tick a DT card's quest and any enchantment or token it uses too. Only you see this; ticking changes nothing in matches until the cards are built and published. Players, Random, Queue: players can put it in decks, random effects can make it, allowed in the queue. None: only for the Wiza fight.` }),
         Object.keys(st.marks).length ? h("div", { class: "wz-gl-boss-bar" }, button(st.saving ? "Saving\u2026" : `Save marks of ${Object.keys(st.marks).length} card${Object.keys(st.marks).length === 1 ? "" : "s"}`, saveMarks, { primary: true }), button("Undo", () => {
           st.marks = {};
           ctx.render();
@@ -4869,7 +5741,7 @@
     return b;
   }
   function createThemes(ctx) {
-    let list = [];
+    let list2 = [];
     const got2 = {}, busy = {}, reasons = {};
     function draftRow(p, changed4) {
       if (!themeable(p)) {
@@ -4977,7 +5849,7 @@
       try {
         const r = await reviewThemeDecide(ctx.adminKey(), t.id, action, reasons[t.id]);
         stopTheme();
-        list = list.filter((x) => x.id !== t.id);
+        list2 = list2.filter((x) => x.id !== t.id);
         delete got2[t.id];
         ctx.say(action === "reject" ? `Refused the theme "${t.name}".` : r.published === true ? `Approved the theme "${t.name}". Everyone hears it within a few minutes.` : r.published === false ? `Approved "${t.name}". GitHub didn't answer, so it's published within half an hour.` : `Approved "${t.name}". It goes public once its card is approved.`);
         ctx.changed();
@@ -4993,7 +5865,7 @@
       return h("div", { class: "wz-gl-throw", "data-theme-id": t.id }, playButton("rev" + t.id, () => listen(t)), h("span", { class: "nm", text: `\u266A ${t.name}`, title: t.name }), h("span", { class: "dim", text: `${t.seconds} s` }), ctx.isOwner() ? [yes, no] : h("span", { class: "dim", text: "(the owner decides themes)" }));
     }
     function uploadRows(postId, post) {
-      const rows = list.filter((t) => t.post === postId);
+      const rows = list2.filter((t) => t.post === postId);
       return rows.length ? h("div", { class: "wz-gl-thlist", style: { gap: "4px", margin: "4px 0" } }, rows.map((t) => h("div", { class: "wz-gl-throw" }, post && post.parts.length > 1 ? h("b", { text: (post.parts[t.part] || {}).name || "" }) : null, controls(t)))) : null;
     }
     async function takeDown({ post, part, card }) {
@@ -5019,9 +5891,9 @@
       ))) : null;
     }
     function view(postOf, refresh, approved) {
-      const head = h("div", { class: "wz-gl-bar" }, h("b", { text: `${list.length} theme${list.length === 1 ? "" : "s"} waiting` }), h("span", { class: "wz-gl-grow" }), button("\u21BB Refresh", refresh, { title: "Look for new themes" }));
-      const note = h("p", { class: "wz-gl-note", text: list.length ? "Listen to each one before approving it: everyone hears it in Browse and in Deltacards matches. A card is approved separately, in Uploads." : "No themes to check. New ones show here and under their upload." });
-      return h("div", {}, head, note, h("div", { class: "wz-gl-thlist" }, list.map((t) => {
+      const head = h("div", { class: "wz-gl-bar" }, h("b", { text: `${list2.length} theme${list2.length === 1 ? "" : "s"} waiting` }), h("span", { class: "wz-gl-grow" }), button("\u21BB Refresh", refresh, { title: "Look for new themes" }));
+      const note = h("p", { class: "wz-gl-note", text: list2.length ? "Listen to each one before approving it: everyone hears it in Browse and in Deltacards matches. A card is approved separately, in Uploads." : "No themes to check. New ones show here and under their upload." });
+      return h("div", {}, head, note, h("div", { class: "wz-gl-thlist" }, list2.map((t) => {
         const post = postOf(t.post), c = post && post.parts[t.part];
         return h("div", { class: "wz-gl-thone" }, c ? h("div", { class: "wz-gl-zoom" }, tile({ ...c, theme: null }, post.parts)) : null, h(
           "div",
@@ -5035,12 +5907,12 @@
       })), ctx.isOwner() ? liveList(approved) : null);
     }
     return { draftRow, ownButton: ownButton2, uploadRows, view, setWaiting(l) {
-      list = Array.isArray(l) ? l : [];
+      list2 = Array.isArray(l) ? l : [];
     }, cardApproved(id) {
-      list.forEach((t) => {
+      list2.forEach((t) => {
         if (t.post === id) t.inGallery = true;
       });
-    }, count: () => list.length, stop: stopTheme };
+    }, count: () => list2.length, stop: stopTheme };
   }
 
   // ../wizascript/packages/card-maker/gallery/edit-posts.js
@@ -5234,7 +6106,7 @@
         }
         ctx.render();
       };
-      return h("div", {}, h("p", { class: "wz-gl-note", text: "Deleted by their author. Players who added them can still use them:" }), st.kept.map((p) => h(
+      return h("div", {}, h("p", { class: "wz-gl-note", text: "Deleted by their author. Players can still use them:" }), st.kept.map((p) => h(
         "div",
         { class: "wz-gl-bar" },
         h("b", { text: p.title }),
@@ -5249,22 +6121,22 @@
     function postView2(post) {
       const ed = st.edit[post.id];
       const saveBtn = ed ? button(st.busy || "Save changes", () => save(post), { primary: true }) : null;
-      const cards = h("div", { class: "wz-gl-ep-cards" });
+      const cards2 = h("div", { class: "wz-gl-ep-cards" });
       const live = () => {
         if (ed) {
           saveBtn.disabled = !!st.busy || !ctx.editsFrom(ed, post);
           return;
         }
         const now = post.parts;
-        cards.replaceChildren(...now.map((c) => h("div", { class: "wz-gl-zoom" }, tile(c, now))));
-        requestAnimationFrame(() => fitText(cards));
+        cards2.replaceChildren(...now.map((c) => h("div", { class: "wz-gl-zoom" }, tile(c, now))));
+        requestAnimationFrame(() => fitText(cards2));
       };
       live();
       return h(
         "div",
         { class: "wz-gl-revpost" },
         h("div", { class: "wz-gl-revmeta" }, h("b", { text: post.title || "(no name)" }), h("span", { class: "dim", text: ` \xB7 by ${post.author} \xB7 #${post.id}` })),
-        ed ? null : cards,
+        ed ? null : cards2,
         ed ? ctx.editBox(ed, post, { artOnly: true, live, reset: () => blankEdit(post), close: () => {
           delete st.edit[post.id];
           ctx.render();
@@ -5292,8 +6164,8 @@
     function view() {
       ctx.ensureGallery();
       const posts = ctx.approved();
-      const cards = posts.flatMap((p) => p.parts || []);
-      const flat = cards.filter((c) => c.picture).length;
+      const cards2 = posts.flatMap((p) => p.parts || []);
+      const flat = cards2.filter((c) => c.picture).length;
       const q = st.find.trim().toLowerCase();
       const hit = posts.filter((p) => st.edit[p.id] || (q || st.only) && (!st.only || p.parts.some((c) => c.picture)) && (!q || p.id === q || `${p.title} ${p.author} ${p.parts.map((c) => `${c.name} ${c.desc || ""}`).join(" ")}`.toLowerCase().includes(q)));
       const pick = h("input", { type: "file", accept: ".json,application/json", style: { display: "none" }, onchange: (e) => {
@@ -5309,7 +6181,7 @@
       return h(
         "div",
         { class: "wz-gl-ep" },
-        h("p", { class: "wz-gl-note", text: `${plural2(cards.length, "card")} in the gallery, ${flat ? `${flat} of them only a picture (no text or stats to read)` : "all with their text and stats"}.` }),
+        h("p", { class: "wz-gl-note", text: `${plural2(cards2.length, "card")} in the gallery, ${flat ? `${flat} of them only a picture (no text or stats to read)` : "all with their text and stats"}.` }),
         h(
           "div",
           { class: "wz-gl-bar" },
@@ -5358,7 +6230,7 @@
   function dialog(title, onClose, keep = () => false) {
     const box = h("div", { class: "wz-gl-thbox wide", role: "dialog", "aria-label": title });
     const back = h("div", { class: "wz-gl-thback" }, box);
-    let from = null;
+    let from2 = null;
     const esc2 = (e) => {
       if (e.key === "Escape" && !keep()) close();
     };
@@ -5369,10 +6241,10 @@
     };
     document.addEventListener("keydown", esc2);
     back.addEventListener("mousedown", (e) => {
-      from = e.target;
+      from2 = e.target;
     });
     back.addEventListener("click", (e) => {
-      if (e.target === back && from === back && !keep()) close();
+      if (e.target === back && from2 === back && !keep()) close();
     });
     for (const ev of ["keydown", "keyup", "keypress"]) back.addEventListener(ev, (x) => {
       if (ev === "keydown") esc2(x);
@@ -5480,7 +6352,7 @@
       );
       box.querySelector("button").focus();
     }
-    let list = [];
+    let list2 = [];
     const got2 = {}, busy = {}, reason = {}, adjust = {};
     let blocks = null;
     const loadBlocks = () => {
@@ -5517,7 +6389,7 @@
       try {
         await reviewChangeDecide(ctx.adminKey(), x.id, approve, r.at, reason[x.id], own && JSON.stringify(own) !== JSON.stringify(ctx.editsFrom(toForm(r.post, r.edits), r.post)) ? own : null);
         if (approve) ctx.accepted(x.id, (own || r.edits).parts || []);
-        list = list.filter((y) => y !== x);
+        list2 = list2.filter((y) => y !== x);
         delete got2[x.id];
         delete adjust[x.id];
         delete reason[x.id];
@@ -5551,17 +6423,17 @@
         r.post.parts.forEach((c, i) => whats[i].replaceChildren(...!now.parts[i] ? [h("span", { class: "dim", text: "No change" })] : [
           ...diff(c, ctx.editedPart(c, now.parts[i])),
           now.parts[i].art ? h("div", {}, h("b", { text: "New art" })) : null,
-          c.dc && c.dc.id && now.parts[i].desc !== void 0 ? h("div", { class: "wz-gl-blockwarn", text: "\u26A0 This card is played with its own blocks. A new text doesn't change what it does." }) : blocks && blocks.has(`${x.id}:${i}`) && (ed || g.sigs && g.sigs[i]) ? h("div", { class: "wz-gl-blockwarn", text: "\u26A0 This card has block code, written for how it is now. If you accept, check its blocks." }) : null
+          c.dc && c.dc.id && now.parts[i].desc !== void 0 ? h("div", { class: "wz-gl-blockwarn", text: "\u26A0 This card is played with its own blocks. A new text doesn't change what it does." }) : blocks && blocks.has(`${x.id}:${i}`) && (ed || g.sigs && g.sigs[i]) ? h("div", { class: "wz-gl-blockwarn", text: "\u26A0 This card is played in matches. Its name, text and numbers change there too. What it does only changes when it's made again." }) : null
         ].filter(Boolean)));
       };
       const draw2 = () => {
-        const now = edits(), after = r.post.parts.map((c, i) => ctx.editedPart(c, now.parts[i])), cards = ed ? ctx.onCards(ed, r.post, { artOnly: true, live, zoom: 1.1 }) : after.map((c) => h("div", { class: "wz-gl-zoom" }, tile(c, after)));
+        const now = edits(), after = r.post.parts.map((c, i) => ctx.editedPart(c, now.parts[i])), cards2 = ed ? ctx.onCards(ed, r.post, { artOnly: true, live, zoom: 1.1 }) : after.map((c) => h("div", { class: "wz-gl-zoom" }, tile(c, after)));
         pairs.replaceChildren(title, ...r.post.parts.map((c, i) => !ed && !now.parts[i] ? null : h(
           "div",
           { class: "wz-gl-pair" },
           h("div", { class: "side" }, h("div", { class: "wz-gl-zoom" }, tile(c, r.post.parts)), "Now"),
           h("span", { class: "arrow", text: "\u2192" }),
-          h("div", { class: "side" }, cards[i], ed ? "After (click it to change it)" : "After"),
+          h("div", { class: "side" }, cards2[i], ed ? "After (click it to change it)" : "After"),
           whats[i]
         )).filter(Boolean));
         live();
@@ -5604,13 +6476,13 @@
       return h(
         "div",
         {},
-        h("div", { class: "wz-gl-bar" }, h("b", { text: `${list.length} edit${list.length === 1 ? "" : "s"} waiting` }), h("span", { class: "wz-gl-grow" }), button("\u21BB Refresh", refresh)),
+        h("div", { class: "wz-gl-bar" }, h("b", { text: `${list2.length} edit${list2.length === 1 ? "" : "s"} waiting` }), h("span", { class: "wz-gl-grow" }), button("\u21BB Refresh", refresh)),
         h("p", { class: "wz-gl-note", text: "Edits authors want on posts that are in the gallery. Nothing changes until you accept." }),
-        h("div", { class: "wz-gl-revposts" }, list.map(one))
+        h("div", { class: "wz-gl-revposts" }, list2.map(one))
       );
     }
-    return { ownButton: ownButton2, draftCard, view, count: () => list.length, setWaiting(l) {
-      list = Array.isArray(l) ? l : [];
+    return { ownButton: ownButton2, draftCard, view, count: () => list2.length, setWaiting(l) {
+      list2 = Array.isArray(l) ? l : [];
     } };
   }
 
@@ -5618,7 +6490,7 @@
   var PREFIX2 = "underscript.plugin.Wizascript.deltacards.decks.";
   var KEY3 = PREFIX2 + "saved";
   var ME = PREFIX2 + "me";
-  var OLD_KEY = "wzDcDecks.v1";
+  var OLD_KEY2 = "wzDcDecks.v1";
   function user(W) {
     const id = Number(W.selfId);
     if (Number.isInteger(id) && id > 0) {
@@ -5629,7 +6501,7 @@
   }
   function readStore() {
     try {
-      return JSON.parse(localStorage.getItem(KEY3) || localStorage.getItem(OLD_KEY)) || {};
+      return JSON.parse(localStorage.getItem(KEY3) || localStorage.getItem(OLD_KEY2)) || {};
     } catch (e) {
       return {};
     }
@@ -5655,84 +6527,89 @@
 
   // ../wizascript/packages/card-maker/gallery/collect.js
   var COLLECT_CSS = `
-.wz-gl-add { background: none; border: 1px solid #41fcff88; color: #41fcff; font-size: 11px; line-height: 15px; padding: 0 5px; margin-left: 4px; cursor: pointer; white-space: nowrap; }
-.wz-gl-add:hover:not(:disabled) { border-color: #fff; color: #fff; }
-.wz-gl-add.on { border-color: #3ee05a88; color: #9cff9c; }
-.wz-gl-add:disabled { cursor: default; opacity: .75; }
-.wz-gl-sure { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; border: 2px solid #ffd84a; background: #1d1806; padding: 8px 12px; margin-bottom: 8px; font-size: 13px; line-height: 1.4; flex: none; }
+.wz-gl-col { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.wz-gl-black { background: none; border: 1px solid #777; color: #bbb; font-size: 11px; line-height: 15px; padding: 0 5px; margin-left: 4px; cursor: pointer; white-space: nowrap; }
+.wz-gl-black:hover { border-color: #fff; color: #fff; }
+.wz-gl-black.on { border-color: #ff5b5b; color: #ff8585; }
+.wz-gl-col > .wz-gl-black { margin: 0; }
+.wz-gl-out { position: relative; }
+.wz-gl-out > * { opacity: .5; }
+.wz-gl-out::after { content: ""; position: absolute; left: 0; right: 0; top: 52%; height: 32%; background: url(/images/cardAssets/silence.png) center / contain no-repeat; pointer-events: none; }
+.wz-gl-out.mid::after { top: 34%; }
+.wz-gl-bulk { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 13px; line-height: 1.4; flex: none; }
 `;
+  var cards = (n) => `${n} card${n === 1 ? "" : "s"}`;
   function createCollect(ctx) {
-    const st = { items: null, used: /* @__PURE__ */ new Set(), loading: false, sure: false };
+    const st = { posts: null, used: /* @__PURE__ */ new Map(), loading: false };
     async function load2(force) {
-      if (!ctx.on || st.loading || st.items && !force) return;
+      if (!ctx.on || st.loading || st.posts && !force) return;
       st.loading = true;
       try {
         const [view, index] = await Promise.all([readPool(), galleryIndex(force)]);
-        st.items = poolItems(view, index);
-        st.used = postsIn(savedDecks(ctx.page()), st.items, index);
+        const all = galleryCards(view, index);
+        const posts = /* @__PURE__ */ new Map();
+        for (const c of all) {
+          if (!posts.has(c.post)) posts.set(c.post, /* @__PURE__ */ new Set());
+          posts.get(c.post).add(c.n);
+        }
+        st.posts = posts;
+        st.used = usedIn(savedDecks(ctx.page()), all);
       } catch (e) {
-        console.warn("[Wizascript] Which cards can be added isn't known.", e);
+        console.warn("[Wizascript] Which cards can be played isn't known.", e);
       }
       st.loading = false;
       ctx.render();
     }
-    const can = (e) => !!st.items && e.status === "approved" && canAdd(e, st.items);
-    const added = (c, id) => c.all || id in c.posts || st.used.has(id);
-    function addButton(e) {
+    const refs = (e) => st.posts && e.status === "approved" && st.posts.has(e.id) ? [...st.posts.get(e.id)].filter((n) => n < e.parts.length).map((n) => `${e.id}-${n}`) : [];
+    const can = (e) => refs(e).length > 0;
+    const isBlack = (e, black = readBlacklist()) => refs(e).some((r) => black.has(r));
+    function put(list2, on, name) {
+      setBlacklisted(list2, on);
+      const decks = on ? Math.max(0, ...list2.map((r) => st.used.get(r) || 0)) : 0;
+      const one = list2.length === 1;
+      ctx.say(!on ? `${name || cards(list2.length)} ${one ? "is" : "are"} off your Blacklist.` : `${name || cards(list2.length)} ${one ? "is" : "are"} on your Blacklist: not in your decks, and random effects don't make ${one ? "it" : "them"}.${decks ? ` ${decks === 1 ? "One of your decks has" : `${decks} of your decks have`} ${one ? "it" : "some of them"}.` : ""}`);
+      ctx.render();
+    }
+    const toggle = (list2, on, name, label, title) => h("button", { type: "button", class: `wz-gl-black${on ? " on" : ""}`, "aria-pressed": on ? "true" : "false", text: label, title, onclick: () => put(list2, !on, name) });
+    function card(e, n, node) {
+      if (!ctx.on) return node;
+      load2();
+      const ref = `${e.id}-${n}`;
+      if (!refs(e).includes(ref)) return node;
+      const on = readBlacklist().has(ref);
+      const p = e.parts[n];
+      const shown = on ? h("div", { class: `wz-gl-out${p.type === "Artifact" || p.picture ? " mid" : ""}` }, node) : node;
+      return e.parts.length < 2 ? shown : h("div", { class: "wz-gl-col" }, shown, toggle([ref], on, `"${p.name}"`, on ? "Blacklisted" : "Blacklist", on ? "Take it off your Blacklist" : "Don't play with this card"));
+    }
+    function postButton(e) {
       if (!ctx.on) return null;
       load2();
-      if (!can(e)) return null;
-      const c = readCollection(), on = added(c, e.id), inDeck = st.used.has(e.id), stuck = on && (c.all || inDeck), many = e.parts.length > 1;
-      return h("button", {
-        type: "button",
-        class: `wz-gl-add${on ? " on" : ""}`,
-        disabled: stuck,
-        text: on ? "\u2713 Added" : "+ Add",
-        title: stuck ? inDeck ? "One of your Deltacards decks uses it" : "Add ALL is on" : on ? "Take it out of your custom cards" : `Add ${many ? "these cards" : "this card"} to your custom cards, for Deltacards decks`,
-        onclick: () => {
-          setAdded(e.id, !on);
-          ctx.say(on ? `Took "${e.title}" out of your custom cards.` : `Added "${e.title}" to your custom cards.`);
-          ctx.render();
-        }
-      });
+      const list2 = refs(e);
+      if (!list2.length) return null;
+      const black = readBlacklist();
+      const on = list2.every((r) => black.has(r));
+      const set = e.parts.length > 1;
+      if (set && list2.length < 2) return null;
+      return toggle(list2, on, set ? null : `"${e.title || e.parts[0].name}"`, set ? on ? "Set blacklisted" : "Blacklist set" : on ? "Blacklisted" : "Blacklist", on ? `Take ${set ? "them" : "it"} off your Blacklist` : `Don't play with ${set ? "these cards" : "this card"}`);
     }
-    function allButton() {
-      if (!ctx.on) return null;
-      const on = readCollection().all;
-      return h("button", {
-        type: "button",
-        class: `wz-gl-filter${on ? " on" : ""}`,
-        "aria-pressed": on ? "true" : "false",
-        title: on ? "Every playable gallery card is one of your custom cards. Click to turn it off" : "Every gallery card that can be played, also later ones",
-        onclick: () => {
-          st.sure = !st.sure;
-          ctx.render();
-        }
-      }, h("span", { class: "box", text: on ? "\u2713" : "" }), "Add ALL as New Custom Cards");
-    }
-    function sure() {
-      if (!ctx.on || !st.sure) return null;
-      const on = readCollection().all;
-      const go2 = () => {
-        setAll(!on);
-        st.sure = false;
-        ctx.say(on ? "Add ALL is off. The cards you added yourself, or use in a deck, stay." : "Every playable gallery card is now one of your custom cards.");
-        ctx.render();
-      };
+    function bulk(entries2, narrowed) {
+      if (!ctx.on || !narrowed || !st.posts) return null;
+      const list2 = entries2.flatMap(refs);
+      if (!list2.length) return null;
+      const black = readBlacklist();
+      const off = list2.filter((r) => !black.has(r));
+      const on = list2.filter((r) => black.has(r));
       return h(
         "div",
-        { class: "wz-gl-sure", role: "alertdialog" },
-        h("span", { text: on ? "Turn Add ALL off? Only the cards you added yourself, or use in a deck, stay." : "Are you sure? Every playable gallery card joins your custom cards, new ones too, and random effects can make them." }),
-        button("Yes", go2, { primary: true }),
-        button("No", () => {
-          st.sure = false;
-          ctx.render();
-        })
+        { class: "wz-gl-bulk" },
+        h("span", { text: `${cards(list2.length)} you can play with here${on.length ? `, ${on.length} blacklisted` : ""}:` }),
+        off.length ? button(`Blacklist ${off.length === 1 ? "it" : `all ${off.length}`}`, () => put(off, true)) : null,
+        on.length ? button(`Take ${on.length === 1 ? "it" : `all ${on.length}`} off`, () => put(on, false)) : null
       );
     }
-    return { on: ctx.on, can, addButton, allButton, sure, load: load2, refresh: () => {
-      if (st.items) load2(true);
-    }, isAdded: (e) => can(e) && added(readCollection(), e.id) };
+    return { on: ctx.on, can, isBlack, count: () => readBlacklist().size, card, postButton, bulk, load: load2, refresh: () => {
+      if (st.posts) load2(true);
+    } };
   }
 
   // ../wizascript/packages/card-maker/gallery/markup.js
@@ -5745,7 +6622,7 @@
       return [];
     }
   };
-  var SKIP = new Set([...KEYWORDS, ...TRIBES, ...TRIBES.map((t) => t + "s"), ...Object.keys(BASE_WORD_COLORS), "SWITCH", "Artifact", "Spell", "Monster", "Enchantment", "Card", "Deck", "Hand", "Turn", "Soul", "Gold"].map((x) => x.toLowerCase()));
+  var SKIP = new Set([...KEYWORDS, ...TRIBES2, ...TRIBES2.map((t) => t + "s"), ...Object.keys(BASE_WORD_COLORS), "SWITCH", "Artifact", "Spell", "Monster", "Enchantment", "Card", "Deck", "Hand", "Turn", "Soul", "Gold"].map((x) => x.toLowerCase()));
   function possibleNames(text, known, auto = []) {
     const skip = new Set(auto.map((n) => clean(n).toLowerCase()));
     const byName = /* @__PURE__ */ new Map();
@@ -5812,7 +6689,7 @@
 .wz-gl-settitle:hover { outline: 1px solid rgba(255, 255, 255, .5); }
 .wz-gl-settitle input { background: #000 !important; color: #ffd84a !important; border: 1px solid #fff; font: inherit; text-align: center; width: 320px; max-width: 80vw; height: 24px; box-sizing: border-box; }
 `;
-  var SOULS2 = ["KINDNESS", "DETERMINATION", "PATIENCE", "BRAVERY", "INTEGRITY", "PERSEVERANCE", "JUSTICE", "SWITCH"];
+  var SOULS3 = ["KINDNESS", "DETERMINATION", "PATIENCE", "BRAVERY", "INTEGRITY", "PERSEVERANCE", "JUSTICE", "SWITCH"];
   var LEVELS = ["TOKEN", "BASE", "COMMON", "RARE", "EPIC", "LEGENDARY", "DETERMINATION"];
   var SETS = ["BASE", "DELTARUNE", "UTY"];
   var MAX_ART = 150 * 1024;
@@ -5862,7 +6739,7 @@
   function cardEditors(ed, post, opts) {
     const now = (i) => opts.editedPart(post.parts[i], ed.parts[i]);
     const all = () => post.parts.map((_, i) => now(i));
-    const list = post.parts.map((_, i) => one(i));
+    const list2 = post.parts.map((_, i) => one(i));
     function set(i, k, v) {
       const e = ed.parts[i], was = post.parts[i][k];
       if (v === was || (v === null || v === "") && (was === void 0 || was === null || was === "")) delete e[k];
@@ -5916,7 +6793,7 @@
         if (!active) return;
         active = null;
         hideBubble();
-        list.forEach((x) => {
+        list2.forEach((x) => {
           if (x === el2 || !x.querySelector(".wz-gl-in")) x.wzDraw();
         });
       }
@@ -6014,7 +6891,7 @@
       }
       function soulBubble(field) {
         const cur = () => String(now(i).soul || "").toUpperCase();
-        const items = [["", h("span", { text: "NONE" })], ...SOULS2.map((s) => [s, s === "SWITCH" ? switchName() : h("span", { style: { color: SPECIAL[s] }, text: s })])];
+        const items = [["", h("span", { text: "NONE" })], ...SOULS3.map((s) => [s, s === "SWITCH" ? switchName() : h("span", { style: { color: SPECIAL[s] }, text: s })])];
         const row = h("div", { class: "row" }, items.map(([s, x]) => h("span", { "data-pick": s || "NONE", class: cur() === s ? "on" : "", onclick: () => {
           set(i, "soul", s || null);
           field.style.color = s === "SWITCH" ? "#fff" : SPECIAL[s] || "";
@@ -6113,7 +6990,7 @@
       draw2();
       return el2;
     }
-    return list;
+    return list2;
   }
   function setTitle(ed, post, live) {
     const el2 = h("div", { class: "wz-gl-settitle", title: "Click to change the set's name", tabIndex: 0 });
@@ -6164,7 +7041,7 @@
   // ../wizascript/packages/card-maker/gallery/panel.js
   var STYLE_ID = "wizascript-cardgallery-style";
   var TYPES2 = ["Monster", "Spell", "Enchantment", "Artifact"];
-  var COLORS2 = ["#e6b422", "#4aa3df", "#e05a5a", "#5cc46a", "#b07de0", "#e08a3c", "#3cc8c0", "#d65ca8"];
+  var COLORS = ["#e6b422", "#4aa3df", "#e05a5a", "#5cc46a", "#b07de0", "#e08a3c", "#3cc8c0", "#d65ca8"];
   var TYPE_COLOR = { Monster: "#f0003c", Spell: "#41fcff", Enchantment: "#fca500", Artifact: "gold" };
   var SOURCE_LABEL = { feildmaster: "feildmaster's editor", sernon: "UC Editor", picture: "picture", deltacards: "Deltacards Editor" };
   var SIZES = [["small", "Small", 0.75, "Small cards"], ["medium", "Medium", 1, "Full-size cards"], ["large", "Large", 0, "Zoom cards to fill the width"]];
@@ -6296,7 +7173,7 @@
 .wz-gl-item.set { padding: 3px 4px 2px; border: 1px solid #444; border-radius: 4px; background: #141414; }
 .wz-gl-setname { font-size: 11px; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .wz-gl-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; align-items: flex-end; }
-.wz-gl-row > .wz-gl-zoom { margin: 0; cursor: default; }
+.wz-gl-row .wz-gl-zoom { margin: 0; cursor: default; }
 .wz-gl-votes { display: flex; gap: 4px; align-items: center; }
 .wz-gl-votes .wz-cm-btn { height: 18px; min-width: 20px; padding: 0 4px; font-size: 10px; line-height: 16px; }
 .wz-gl-score { display: inline-block; min-width: 24px; text-align: center; font-weight: bold; }
@@ -6320,7 +7197,7 @@ ${NOTES_CSS}
     s.textContent = CSS3;
     (document.head || document.documentElement).appendChild(s);
   }
-  var setColor = (set) => COLORS2[(set.letter.charCodeAt(0) - 65) % COLORS2.length];
+  var setColor = (set) => COLORS[(set.letter.charCodeAt(0) - 65) % COLORS.length];
   var sameCard = (p, source, group, raw) => p.source === source && p.editorGroup === group && p.name === (raw.name || "") && p.type === raw.type;
   var privacyLine = (text) => h(
     "div",
@@ -6338,7 +7215,7 @@ ${NOTES_CSS}
       delete draft2.browseProto;
       saveDraft();
     }
-    const browse = { list: "new", page: 0, dir: null, mineOnly: false, likedOnly: false, playOnly: false, find: "" };
+    const browse = { list: "new", page: 0, dir: null, mineOnly: false, likedOnly: false, playOnly: false, blackOnly: false, find: "" };
     if (draft2.proto) {
       delete draft2.proto;
       saveDraft();
@@ -6548,16 +7425,16 @@ ${NOTES_CSS}
     const uploadList = () => rev.list;
     const uploadPost = (p) => rev.posts[p.id];
     function uploadsView() {
-      const list = uploadList();
+      const list2 = uploadList();
       const head = h(
         "div",
         { class: "wz-gl-bar" },
-        h("b", { text: rev.loading && !rev.at ? "Loading uploads\u2026" : `${list.length} upload${list.length === 1 ? "" : "s"} waiting` }),
+        h("b", { text: rev.loading && !rev.at ? "Loading uploads\u2026" : `${list2.length} upload${list2.length === 1 ? "" : "s"} waiting` }),
         h("span", { class: "wz-gl-grow" }),
         button("\u21BB Refresh", () => refreshReview(true), { title: "Look for new uploads" })
       );
       if (rev.error) return h("div", {}, head, h("div", { class: "wz-gl-issues", text: rev.error }));
-      if (!list.length && rev.at) return h("div", {}, head, h("p", { class: "wz-gl-note", text: "Nothing to review. New uploads appear here." }));
+      if (!list2.length && rev.at) return h("div", {}, head, h("p", { class: "wz-gl-note", text: "Nothing to review. New uploads appear here." }));
       const one = (p) => {
         const raw = uploadPost(p);
         const ed = rev.edit[p.id];
@@ -6612,12 +7489,12 @@ ${NOTES_CSS}
         );
       };
       const note = h("p", { class: "wz-gl-note", text: "Each upload is shown exactly as it will look in Browse. Approving adds it to the gallery for everyone (contest entries: to the contest)." });
-      return h("div", {}, head, note, h("div", { class: "wz-gl-revposts" }, list.map(one)));
+      return h("div", {}, head, note, h("div", { class: "wz-gl-revposts" }, list2.map(one)));
     }
     const CTX_LABEL = { approved: "in the gallery", pending: "waiting", rejected: "rejected", removed: "taken down" };
     const CTX_WAS = { approved: "it was in the gallery", pending: "it was waiting", rejected: "it was rejected", removed: "it was taken down" };
     const daysAgo2 = (t) => t ? Math.max(0, Math.floor((Date.now() - t) / 864e5)) : 0;
-    const nameKey = (x) => String(x || "").trim().toLowerCase();
+    const nameKey2 = (x) => String(x || "").trim().toLowerCase();
     function loadContext(id) {
       if (rev.ctx[id]) return;
       rev.ctx[id] = { loading: true };
@@ -6635,15 +7512,15 @@ ${NOTES_CSS}
       if (!c || c.loading) return h("div", { class: "wz-gl-ctx dim", text: "Looking for their other posts\u2026" });
       if (c.error) return h("div", { class: "wz-gl-ctx wz-gl-issues", text: `Their other posts couldn't be loaded: ${c.error}` });
       const d = c.data;
-      const list = d.posts || [];
+      const list2 = d.posts || [];
       const where = d.contest ? `in ${d.contest.title || "this contest"}` : "in the gallery";
       const alts = d.accounts && d.accounts.length > 1 ? ` Accounts: ${d.accounts.join(", ")}.` : "";
-      if (!list.length) return h("div", { class: "wz-gl-ctx dim", text: `No other posts ${where}.${alts}` });
-      const names = new Set([nameKey(p.title), ...(post && post.parts || []).map((x) => nameKey(x.name))].filter(Boolean));
-      const same2 = (o) => names.has(nameKey(o.title)) || (o.parts || []).some((x) => names.has(nameKey(x.name)));
-      const nSame = list.filter(same2).length;
+      if (!list2.length) return h("div", { class: "wz-gl-ctx dim", text: `No other posts ${where}.${alts}` });
+      const names = new Set([nameKey2(p.title), ...(post && post.parts || []).map((x) => nameKey2(x.name))].filter(Boolean));
+      const same2 = (o) => names.has(nameKey2(o.title)) || (o.parts || []).some((x) => names.has(nameKey2(x.name)));
+      const nSame = list2.filter(same2).length;
       const counts = {};
-      list.forEach((o) => {
+      list2.forEach((o) => {
         counts[o.status] = (counts[o.status] || 0) + 1;
       });
       const summary = Object.entries(counts).map(([k, n]) => `${n} ${k === "deleted" ? "deleted" : CTX_LABEL[k] || k}`).join(", ");
@@ -6654,12 +7531,12 @@ ${NOTES_CSS}
           rev.ctxOpen[p.id] = !isOpen;
           render();
         } },
-        h("b", { text: `${isOpen ? "\u25BE" : "\u25B8"} Their other posts ${where}: ${list.length}` }),
+        h("b", { text: `${isOpen ? "\u25BE" : "\u25B8"} Their other posts ${where}: ${list2.length}` }),
         nSame ? h("span", { class: "wz-gl-ctxsame", text: ` \xB7 ${nSame} with a matching name` }) : null,
         h("span", { class: "dim", text: ` (${summary}).${alts}` })
       );
       if (!isOpen) return h("div", { class: "wz-gl-ctx" }, head);
-      const items = list.map((o) => {
+      const items = list2.map((o) => {
         const shown = o.status === "approved" && o.parts ? withArt(o) : o;
         const label = o.status === "deleted" ? `deleted by them (${CTX_WAS[o.deletedFrom] || "earlier"})` : CTX_LABEL[o.status] || o.status;
         const info = { author: o.author, days: daysAgo2(o.postedAt), status: o.status === "rejected" ? "rejected" : "approved", reason: o.reason };
@@ -6979,7 +7856,9 @@ ${NOTES_CSS}
     }
     async function loadDuels() {
       try {
-        rev.duels = (await duelsGet(reviewerKey2())).games;
+        const d = await duelsGet(reviewerKey2());
+        rev.duels = d.games;
+        rev.searching = d.searching || 0;
         rev.duelsError = "";
       } catch (e) {
         rev.duelsError = errText(e);
@@ -6997,7 +7876,7 @@ ${NOTES_CSS}
       render();
     }
     function duelsView() {
-      const list = rev.duels || [];
+      const list2 = rev.duels || [];
       const line = (g) => h(
         "div",
         { class: "wz-gl-bar" },
@@ -7010,7 +7889,8 @@ ${NOTES_CSS}
         "div",
         { class: "wz-gl-rev", style: { padding: "10px" } },
         h("div", { class: "wz-gl-bar" }, h("b", { text: "Rooms and matches" }), h("span", { class: "wz-gl-grow" }), button("Refresh", loadDuels)),
-        rev.duelsError ? h("div", { class: "wz-gl-issues", text: rev.duelsError }) : !rev.duels ? h("p", { class: "wz-gl-note", text: "Loading\u2026" }) : list.length ? h("div", { class: "wz-gl-revlog" }, list.map(line)) : h("p", { class: "wz-gl-note", text: "Nobody is playing right now." })
+        rev.duelsError ? h("div", { class: "wz-gl-issues", text: rev.duelsError }) : !rev.duels ? h("p", { class: "wz-gl-note", text: "Loading\u2026" }) : list2.length ? h("div", { class: "wz-gl-revlog" }, list2.map(line)) : h("p", { class: "wz-gl-note", text: "Nobody is playing right now." }),
+        rev.duels ? h("p", { class: "wz-gl-note", text: `Searching for an opponent (Deltacards PvP): ${rev.searching || "nobody"}` }) : null
       );
     }
     function switchesView() {
@@ -7802,9 +8682,9 @@ ${NOTES_CSS}
       );
     }
     function uploadBox() {
-      const list = entries();
+      const list2 = entries();
       const nCards = draft2.parts.length;
-      const summary = `${list.length} entr${list.length === 1 ? "y" : "ies"} (${nCards} card${nCards === 1 ? "" : "s"})`;
+      const summary = `${list2.length} entr${list2.length === 1 ? "y" : "ies"} (${nCards} card${nCards === 1 ? "" : "s"})`;
       if (!reviewing) {
         const s = targetSlots();
         return h(
@@ -7820,7 +8700,7 @@ ${NOTES_CSS}
         );
       }
       const issues = problems();
-      const rows = list.map((e) => h(
+      const rows = list2.map((e) => h(
         "div",
         { class: "wz-gl-rev" },
         h(
@@ -7906,11 +8786,11 @@ ${NOTES_CSS}
           render();
         }));
       }
-      const cards = posts.reduce((n, e) => n + e.local.parts.length, 0);
+      const cards2 = posts.reduce((n, e) => n + e.local.parts.length, 0);
       return h(
         "div",
         { class: `wz-gl-done${lastUpload.error ? " failed" : ""}` },
-        h("div", {}, h("b", { text: `\u2713 ${lastUpload.contest ? `Entered in ${lastUpload.contest.title}` : "Sent for approval"}: ${posts.length} entr${posts.length === 1 ? "y" : "ies"} (${cards} card${cards === 1 ? "" : "s"})` })),
+        h("div", {}, h("b", { text: `\u2713 ${lastUpload.contest ? `Entered in ${lastUpload.contest.title}` : "Sent for approval"}: ${posts.length} entr${posts.length === 1 ? "y" : "ies"} (${cards2} card${cards2 === 1 ? "" : "s"})` })),
         h("ul", {}, posts.map((e) => h("li", { text: e.kind === "set" ? `${e.title} (set of ${e.local.parts.length})` : `${e.title} (${e.local.parts[0].type})` }))),
         lastUpload.error ? h("div", { class: "wz-gl-issues", text: `The rest weren't sent: ${lastUpload.error} They're still in your draft below.` }) : null,
         h("div", { class: "wz-gl-note", style: { margin: "0 0 6px" }, text: lastUpload.contest ? "They're checked against the contest's rules first. See them under Your entries in the Contest tab." : "They show under My posts as awaiting approval, and in Browse for everyone once approved." }),
@@ -7919,7 +8799,7 @@ ${NOTES_CSS}
           setView("contest");
         }, { primary: true }) : button("See my posts", () => {
           browse.mineOnly = true;
-          browse.likedOnly = false;
+          browse.likedOnly = browse.playOnly = browse.blackOnly = false;
           browse.find = "";
           browse.list = "new";
           browse.page = 0;
@@ -7939,7 +8819,7 @@ ${NOTES_CSS}
       for (const f of files) {
         try {
           const isJson = /\.json$/i.test(f.name) || f.type === "application/json";
-          const text = isJson ? await readFile(f, "readAsText") : null;
+          const text = isJson ? await readFile2(f, "readAsText") : null;
           if (isJson && !isFeildmasterExport(text)) {
             say(`${f.name} isn't an Export file from feildmaster's editor.`);
             continue;
@@ -7956,13 +8836,13 @@ ${NOTES_CSS}
             read = { source: "feildmaster", label: `${f.name} (feildmaster's editor file)`, groups };
             say(!n ? `${f.name}: no cards or artifacts in it.` : nNew ? `${f.name}: ${nNew} new card(s), ticked.${noArt ? ` ${noArt} use his built-in art, which couldn't be loaded yet: add them as PNG pictures instead.` : ""} Untick any you don't want, then Add ticked.` : `${f.name}: all ${n} card(s) are in your draft already.`);
           } else if (/\.uceditor$/i.test(f.name)) {
-            const g = readUcEditorFile(await readFile(f, "readAsText"));
+            const g = readUcEditorFile(await readFile2(f, "readAsText"));
             const fresh = g.parts.filter((r) => !draft2.parts.some((p) => sameCard(p, "sernon", g.name, r)));
             read = { source: "sernon", label: `${f.name} (UC Editor file)`, groups: [{ name: g.name, parts: g.parts.map((r) => ({ ...r, pick: fresh.includes(r) })) }] };
             say(fresh.length ? `${f.name}: ${fresh.length} new card(s), ticked. Untick any you don't want, then Add ticked.` : `${f.name}: all ${g.parts.length} card(s) are in your draft already.`);
           } else {
             const stem = f.name.replace(/\.[^.]+$/, "").replace(/\s*\(\d+\)$/, "").trim();
-            const pics2 = await picturesFromPng(await readFile(f, "readAsDataURL"), { from: f.name, editorGroup: stem });
+            const pics2 = await picturesFromPng(await readFile2(f, "readAsDataURL"), { from: f.name, editorGroup: stem });
             pics2.forEach((p) => {
               p.id = nextId();
               draft2.parts.push(p);
@@ -7978,12 +8858,12 @@ ${NOTES_CSS}
     function browseTab() {
       const own = acct.posts.filter((p) => !p.contest && (p.status === "pending" || p.status === "rejected") && draft2.uploads[p.id]).map((p) => ({ id: p.id, status: p.status, reason: p.reason, postedAt: p.postedAt, kind: draft2.uploads[p.id].kind, title: draft2.uploads[p.id].title, parts: draft2.uploads[p.id].parts }));
       acct.posts.filter((p) => !p.contest && p.status === "approved" && draft2.uploads[p.id] && !gal.approved.some((a) => a.id === p.id)).forEach((p) => own.push({ id: p.id, status: "pending", postedAt: p.postedAt, kind: draft2.uploads[p.id].kind, title: draft2.uploads[p.id].title, parts: draft2.uploads[p.id].parts }));
-      const list = allEntries({ approved: gal.approved.filter((p) => !draft2.gone[p.id]), own, totals: gal.totals, baseVotes: gal.base, current: currentVotes(), account: acct.account });
+      const list2 = allEntries({ approved: gal.approved.filter((p) => !draft2.gone[p.id]), own, totals: gal.totals, baseVotes: gal.base, current: currentVotes(), account: acct.account });
       return browseView({
         state: browse,
         wheelPages: () => !wheelPages || wheelPages(),
         onPage: hideHover,
-        entries: list,
+        entries: list2,
         note: gal.error ? `Couldn't load the gallery: ${gal.error}` : acct.account ? "" : "Link your account to vote.",
         emptyText: gal.loading && !gal.at ? "* Loading the gallery\u2026" : gal.error && !gal.at ? "* Couldn't load the gallery. Try again in a moment." : "",
         hoverable,
@@ -8049,6 +8929,14 @@ ${NOTES_CSS}
       },
       view: () => open ? tab : "editor",
       setView,
+      showBlacklist() {
+        browse.mineOnly = browse.likedOnly = browse.playOnly = false;
+        browse.blackOnly = true;
+        browse.find = "";
+        browse.list = "new";
+        browse.page = 0;
+        setView("browse");
+      },
       // Cards sent from the Deltacards Editor (deltacards/submit.js). One that's in the draft already is replaced where it is.
       addOwn({ title, parts }) {
         const added = parts.map((p) => {
