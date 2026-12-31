@@ -1,4 +1,4 @@
-// Wizascript Card Gallery website 0.1.0-dev26 (gallery code from Wizascript 1.10.0). Built by build.mjs from src/; edit src/, not this file.
+// Wizascript Card Gallery website 0.1.0-dev27 (gallery code from Wizascript 1.10.0). Built by build.mjs from src/; edit src/, not this file.
 (() => {
   // ../wizascript/packages/core/privacy.js
   var PRIVACY_URL = "https://github.com/theWiza2341/Wizascript/blob/main/legal/PRIVACY.md";
@@ -2182,7 +2182,7 @@
     if (p.picture) return h("div", { class: "wz-gl-card wz-gl-pic" }, pic({ src: p.picture, alt: "" }));
     if (p.type === "Artifact") {
       const colour = rarityColor(p.rarity);
-      const icon = pic({ class: "wz-gl-icon", src: p.art || "", alt: "" }, (n) => {
+      const icon2 = pic({ class: "wz-gl-icon", src: p.art || "", alt: "" }, (n) => {
         n.style.visibility = "hidden";
       });
       return h(
@@ -2191,7 +2191,7 @@
         h(
           "div",
           { class: "wz-gl-arthead" },
-          icon,
+          icon2,
           h("div", { class: "wz-gl-artname", style: { color: colour } }, h("span", { text: p.name || "(no name)" }))
         ),
         h("div", { class: "wz-gl-rarity", text: (p.rarity || "").split("_").pop(), style: { color: colour } }),
@@ -3310,7 +3310,8 @@
   var UPLOAD_MAX_THEMES = 1.1 * 1024 * 1024;
   var BLOCKS_MAX = 48e4;
   var PICTURE_MAX_BYTES = 150 * 1024;
-  var sendVotes = (votes) => authed("POST", "/v1/votes", { votes });
+  var sendVotes = (votes, flairs) => authed("POST", "/v1/votes", { votes, ...flairs && Object.keys(flairs).length ? { flairs } : {} });
+  var postFlairs = (id, key2) => key2 ? admin("GET", `/v1/flairs?id=${encodeURIComponent(id)}`, key2) : authed("GET", `/v1/flairs?id=${encodeURIComponent(id)}`);
   var deleteOwnPost = (id) => authed("POST", "/v1/posts/delete", { id });
   var themeAdd = (post, part, t) => authed("POST", "/v1/themes", { post, part, theme: { data: t.data, name: t.name } });
   var themeDelete = (id) => authed("POST", "/v1/themes/delete", { id });
@@ -3505,11 +3506,11 @@
         for (let i = 0; i < ids.length; i += 100) {
           const part = Object.fromEntries(ids.slice(i, i + 100).map((id) => [id, batch[id]]));
           try {
-            const r = await sendVotes(part);
+            const r = await sendVotes(Object.fromEntries(Object.entries(part).map(([id, x]) => [id, x.v])), Object.fromEntries(Object.entries(part).filter(([, x]) => x.f && x.v).map(([id, x]) => [id, x.f])));
             if (onSent) onSent(part, r);
           } catch (e) {
-            Object.entries(part).forEach(([id, v]) => {
-              if (!(id in queue)) queue[id] = v;
+            Object.entries(part).forEach(([id, x]) => {
+              if (!(id in queue)) queue[id] = x;
             });
             if (onError) onError(e);
             return;
@@ -3520,8 +3521,8 @@
       sending = null;
     };
     return {
-      add(id, v) {
-        queue[id] = v;
+      add(id, v, f) {
+        queue[id] = { v, f };
         clearTimeout(timer);
         timer = setTimeout(flush, 2e3);
       },
@@ -4431,7 +4432,8 @@
         canVote ? [
           h("button", { type: "button", class: `wz-gl-vote up${e.vote === 1 ? " on" : ""}`, title: "Like", text: "\u25B2", onclick: () => vote(1) }),
           h("span", { class: `wz-gl-score${e.score > 0 ? " pos" : e.score < 0 ? " neg" : ""}`, text: String(e.score) }),
-          h("button", { type: "button", class: `wz-gl-vote down${e.vote === -1 ? " on" : ""}`, title: "Dislike", text: "\u25BC", onclick: () => vote(-1) })
+          h("button", { type: "button", class: `wz-gl-vote down${e.vote === -1 ? " on" : ""}`, title: "Dislike", text: "\u25BC", onclick: () => vote(-1) }),
+          ctx.flairs ? ctx.flairs.buttons(e) : null
         ] : null,
         ctx.collect ? ctx.collect.postButton(e) : null,
         ctx.onRemove && e.status === "approved" ? removeButton(ctx, e) : null,
@@ -4439,7 +4441,8 @@
         ctx.themeButton ? ctx.themeButton(e) : null,
         ctx.editButton ? ctx.editButton(e) : null,
         ctx.onDelete && e.mine ? ownButton(ctx, e) : null
-      )
+      ),
+      ctx.flairs ? ctx.flairs.box(e) : null
     );
   }
   function noteButton(ctx, e) {
@@ -6612,6 +6615,159 @@
     } };
   }
 
+  // ../wizascript/packages/card-maker/gallery/flairs.js
+  var FLAIR_MAX = 3;
+  var FLAIRS = {
+    up: [["fun", "Looks fun"], ["flavor", "Great flavor"], ["balanced", "Well balanced"], ["fresh", "Fresh idea"], ["combos", "Opens combos"], ["design", "Good design"]],
+    down: [["unfun", "Unfun to face"], ["offtheme", "Off-theme"], ["strong", "Too strong"], ["weak", "Too weak"], ["confusing", "Confusing"], ["similar", "Too similar"]]
+  };
+  var NAMES = new Map([...FLAIRS.up, ...FLAIRS.down]);
+  var FLAIR_CSS = `
+.wz-gl-flbtn { background: none; border: 0; padding: 0 2px; height: 16px; line-height: 0; color: #777; cursor: pointer; }
+.wz-gl-flbtn:hover { color: #fff; }
+.wz-gl-flbtn.on { color: var(--wz-gl-accent); }
+.wz-gl-flbtn svg { width: 13px; height: 13px; fill: currentColor; vertical-align: top; margin-top: 1px; }
+.wz-gl-flair { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 5; box-sizing: border-box; width: 226px; background: #000; border: 2px solid #fff; padding: 7px 8px 8px; font: 12px/16px Arial, sans-serif; color: #ddd; text-align: left; cursor: default; }
+/* over the cards next to it, also while this one is hovered (which makes a layer of its own) */
+.wz-gl-item:has(> .wz-gl-flair) { z-index: 6; }
+.wz-gl-flair .t { display: flex; justify-content: space-between; margin-bottom: 6px; color: #fff; }
+.wz-gl-flair .t i { font-style: normal; color: #999; }
+.wz-gl-flair .g { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.wz-gl-flair .g button { background: #111; border: 1px solid #777; color: #ddd; padding: 4px 2px; font: 12px/15px Arial, sans-serif; cursor: pointer; white-space: nowrap; }
+.wz-gl-flair .g button:hover:not(:disabled) { border-color: #fff; color: #fff; }
+.wz-gl-flair .g button:disabled { opacity: .4; cursor: default; }
+.wz-gl-flair.up .g button.on { background: #0f3a18; border-color: #3ee05a; color: #b9f5c3; }
+.wz-gl-flair.down .g button.on { background: #431313; border-color: #ff4d4d; color: #f5b9b9; }
+.wz-gl-flair .r { display: flex; justify-content: space-between; gap: 6px; }
+.wz-gl-flair .c.up { color: #b9f5c3; } .wz-gl-flair .c.down { color: #f5b9b9; }
+.wz-gl-flair .c b { display: block; font-weight: normal; color: #999; }
+.wz-gl-flair .g.res { gap: 12px; }
+`;
+  var NS = "http://www.w3.org/2000/svg";
+  function icon(d) {
+    const s = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
+    s.setAttribute("viewBox", "0 0 13 13");
+    s.setAttribute("aria-hidden", "true");
+    p.setAttribute("d", d);
+    p.setAttribute("fill-rule", "evenodd");
+    s.append(p);
+    return s;
+  }
+  var TAG2 = "M1 1h5.5L12.5 7 7 12.5 1 6.5zM3.8 2.6a1.2 1.2 0 1 0 .01 0z";
+  var BARS = "M1 1.5h11v2.4H1zM1 5.3h7.5v2.4H1zM1 9.1h4.5v2.4H1z";
+  function createFlairs(ctx) {
+    let open = null;
+    const results = /* @__PURE__ */ new Map();
+    const side = (id) => ctx.votes()[id] === 1 ? "up" : ctx.votes()[id] === -1 ? "down" : null;
+    const inside = (t) => t && t.closest && t.closest(".wz-gl-flair, .wz-gl-flbtn, .wz-gl-vote");
+    const outside = (ev) => {
+      const t = ev.composedPath ? ev.composedPath()[0] : ev.target;
+      if (!inside(t)) close(true);
+    };
+    const esc2 = (ev) => {
+      if (ev.key === "Escape" && open) {
+        ev.stopPropagation();
+        close(true);
+      }
+    };
+    function show(id, kind) {
+      open = { id, kind };
+      ctx.hideHover();
+      document.addEventListener("pointerdown", outside, true);
+      document.addEventListener("keydown", esc2, true);
+    }
+    function close(redraw) {
+      if (!open) return;
+      open = null;
+      document.removeEventListener("pointerdown", outside, true);
+      document.removeEventListener("keydown", esc2, true);
+      if (redraw) document.querySelectorAll(".wz-gl-flair").forEach((x) => x.remove());
+    }
+    function fit2(box) {
+      queueMicrotask(() => {
+        if (!box.isConnected) return;
+        let c = box.parentElement;
+        while (c && c !== document.body && getComputedStyle(c).overflowX === "visible") c = c.parentElement;
+        const b = box.getBoundingClientRect(), o = (c || document.body).getBoundingClientRect(), scale = b.width / box.offsetWidth || 1;
+        const left = Math.max(o.left, 0) + 2, right = Math.min(o.right, innerWidth) - 2, top2 = Math.max(o.top, 0) + 2;
+        const x = b.left < left ? left - b.left : b.right > right ? right - b.right : 0, y = b.top < top2 ? top2 - b.top : 0;
+        if (x || y) box.style.transform = `translate(calc(-50% + ${x / scale}px), ${y / scale}px)`;
+      });
+      return box;
+    }
+    const is = (e, kind) => !!open && open.id === e.id && open.kind === kind;
+    const picks = (e) => e.status === "approved" && !e.mine && !!side(e.id);
+    const sees = (e) => e.status === "approved" && (e.mine || !!ctx.staffKey());
+    async function load2(e) {
+      const had = results.get(e.id);
+      if (had && had.data && Date.now() - had.at < 3e4) return;
+      try {
+        results.set(e.id, { at: Date.now(), data: await postFlairs(e.id, e.mine ? null : ctx.staffKey()) });
+      } catch (x) {
+        results.set(e.id, { at: 0, error: ctx.errText(x) });
+      }
+      if (is(e, "why")) ctx.render();
+    }
+    function picker(e) {
+      const s = side(e.id), mine2 = ctx.flairs()[e.id] || [];
+      return h(
+        "div",
+        { class: `wz-gl-flair ${s}`, role: "group", "aria-label": "Flairs" },
+        h("div", { class: "t" }, h("span", { text: s === "up" ? "What do you like?" : "What's wrong with it?" }), h("i", { text: mine2.length ? `${mine2.length} of ${FLAIR_MAX}` : "optional" })),
+        h("div", { class: "g" }, FLAIRS[s].map(([k, name]) => {
+          const on = mine2.includes(k);
+          return h("button", {
+            type: "button",
+            class: on ? "on" : "",
+            "aria-pressed": String(on),
+            disabled: !on && mine2.length >= FLAIR_MAX,
+            text: name,
+            onclick: () => {
+              ctx.set(e.id, ctx.votes()[e.id], FLAIRS[s].map((x) => x[0]).filter((x) => x === k ? !on : mine2.includes(x)));
+              ctx.render();
+            }
+          });
+        }))
+      );
+    }
+    function why(e) {
+      const r = results.get(e.id), d = r && r.data;
+      const col = (s, title) => h("div", { class: `c ${s}` }, h("b", { text: title }), d[s].length ? d[s].map(([k, n]) => h("div", { class: "r" }, h("span", { text: NAMES.get(k) || k }), h("span", { text: String(n) }))) : h("div", { text: "-" }));
+      return h(
+        "div",
+        { class: "wz-gl-flair why", role: "group", "aria-label": "Why people voted" },
+        h("div", { class: "t" }, h("span", { text: "Why people voted" })),
+        d ? d.up.length || d.down.length ? h("div", { class: "g res" }, col("up", "\u25B2 Top 3"), col("down", "\u25BC Top 3")) : h("div", { text: "Nobody picked a flair yet." }) : h("div", { text: r ? r.error : "Loading\u2026" })
+      );
+    }
+    return {
+      // After a click on ▲ or ▼: v is the vote now (0: taken back).
+      voted(e, v) {
+        close(false);
+        if (v && !e.mine) show(e.id, "pick");
+      },
+      closed: () => close(false),
+      // In the votes row, right of the arrows.
+      buttons(e) {
+        const mine2 = ctx.flairs()[e.id] || [];
+        const toggle = (kind) => () => {
+          const was = is(e, kind);
+          close(false);
+          if (!was) {
+            show(e.id, kind);
+            if (kind === "why") load2(e);
+          }
+          ctx.render();
+        };
+        return [
+          picks(e) ? h("button", { type: "button", class: `wz-gl-flbtn${mine2.length ? " on" : ""}`, title: mine2.length ? `Your flairs: ${mine2.map((k) => NAMES.get(k) || k).join(", ")}` : "Say why you voted that way (optional)", "aria-label": "Your flairs", onclick: toggle("pick") }, icon(TAG2)) : null,
+          sees(e) ? h("button", { type: "button", class: "wz-gl-flbtn why", title: "Why people voted: the top 3 flairs of each side", "aria-label": "Why people voted", onclick: toggle("why") }, icon(BARS)) : null
+        ];
+      },
+      box: (e) => is(e, "pick") && picks(e) ? fit2(picker(e)) : is(e, "why") && sees(e) ? fit2(why(e)) : null
+    };
+  }
+
   // ../wizascript/packages/card-maker/gallery/markup.js
   var clean = (n) => String(n || "").replace(/[​-‍⁠﻿]/g, "").trim();
   var page = (k) => {
@@ -6911,8 +7067,8 @@
           };
           const rows = type === "Artifact" ? [["COMMON", "RARE", "EPIC", "LEGENDARY"]] : SETS.map((s) => LEVELS.map((l) => `${s}_${l}`));
           showBubble(el2, k, () => spot(k) || el2, [h("div", { text: "Choose a Rarity:" }), h("hr"), rows.map((r) => h("div", { class: "row" }, r.map((x) => {
-            const icon = type === "Artifact" ? h("span", { style: { color: rarityColor(x) }, text: x }) : rarityImage(x) || x;
-            return h("span", { "data-pick": x, class: cur === x || type === "Artifact" && cur.split("_").pop() === x ? "on" : "", title: x.replace("_", " "), onclick: () => pick(x) }, icon);
+            const icon2 = type === "Artifact" ? h("span", { style: { color: rarityColor(x) }, text: x }) : rarityImage(x) || x;
+            return h("span", { "data-pick": x, class: cur === x || type === "Artifact" && cur.split("_").pop() === x ? "on" : "", title: x.replace("_", " "), onclick: () => pick(x) }, icon2);
           })))]);
         } else {
           const changed4 = ed.parts[i].art || ed.parts[i].picture;
@@ -7187,7 +7343,7 @@ ${TILE_CSS}
 ${BROWSE_CSS}
 ${CONTEST_CSS}
 ${KEYBOX_CSS}
-${BOSS_POOL_CSS}${THEMES_CSS + EDIT_POSTS_CSS + CARD_EDITOR_CSS + OWN_EDITS_CSS + PLAY_CSS + COLLECT_CSS}
+${BOSS_POOL_CSS}${THEMES_CSS + EDIT_POSTS_CSS + CARD_EDITOR_CSS + OWN_EDITS_CSS + PLAY_CSS + COLLECT_CSS + FLAIR_CSS}
 ${NOTES_CSS}
 `;
   function injectStyle() {
@@ -7231,14 +7387,17 @@ ${NOTES_CSS}
     let lastUpload = null;
     let uploading = false;
     let submitTo = null;
-    const acct = { loaded: false, loading: false, account: null, cooldownUntil: null, votes: {}, posts: [], themes: null, changes: null, contest: null, error: "", at: 0 };
+    const acct = { loaded: false, loading: false, account: null, cooldownUntil: null, votes: {}, flairs: {}, posts: [], themes: null, changes: null, contest: null, error: "", at: 0 };
     let linking = null;
     const gal = { approved: [], totals: {}, base: {}, at: 0, loading: false, error: "" };
     const voteQueue = createVoteQueue({
       onSent(part) {
-        Object.entries(part).forEach(([id, v]) => {
-          if (v) acct.votes[id] = v;
+        Object.entries(part).forEach(([id, x]) => {
+          const f = flairsAfter(id, x);
+          if (x.v) acct.votes[id] = x.v;
           else delete acct.votes[id];
+          if (f.length) acct.flairs[id] = f;
+          else delete acct.flairs[id];
         });
       },
       onError(e) {
@@ -7984,12 +8143,30 @@ ${NOTES_CSS}
     }
     const currentVotes = () => {
       const cur = { ...acct.votes };
-      Object.entries(voteQueue.pending()).forEach(([id, v]) => {
+      Object.entries(voteQueue.pending()).forEach(([id, { v }]) => {
         if (v) cur[id] = v;
         else delete cur[id];
       });
       return cur;
     };
+    const flairsAfter = (id, x) => !x.v ? [] : x.f || acct.votes[id] === x.v && acct.flairs[id] || [];
+    const flairs = createFlairs({
+      votes: () => currentVotes(),
+      staffKey: () => reviewerKey2() && (role() === "owner" || role() === "reviewer") ? reviewerKey2() : null,
+      flairs: () => {
+        const cur = { ...acct.flairs };
+        Object.entries(voteQueue.pending()).forEach(([id, x]) => {
+          cur[id] = flairsAfter(id, x);
+        });
+        return cur;
+      },
+      set: (id, v, f) => voteQueue.add(id, v, f),
+      render: () => {
+        if (open) render();
+      },
+      hideHover: () => hideHover(),
+      errText: (e) => errText(e)
+    });
     const errText = (e) => e instanceof ApiError ? e.message : "Something went wrong.";
     onAccountChange((name) => {
       if (name !== acct.account) {
@@ -8046,7 +8223,7 @@ ${NOTES_CSS}
       acct.loading = true;
       try {
         const me = await getMe();
-        Object.assign(acct, { loaded: true, account: me.account || null, cooldownUntil: me.cooldownUntil || null, votes: me.votes || {}, posts: me.posts || [], themes: Array.isArray(me.themes) ? me.themes : null, changes: Array.isArray(me.changes) ? me.changes : null, contest: me.contest || null, error: "", at: Date.now() });
+        Object.assign(acct, { loaded: true, account: me.account || null, cooldownUntil: me.cooldownUntil || null, votes: me.votes || {}, flairs: me.flairs || {}, posts: me.posts || [], themes: Array.isArray(me.themes) ? me.themes : null, changes: Array.isArray(me.changes) ? me.changes : null, contest: me.contest || null, error: "", at: Date.now() });
         accountChanged(acct.account, acct.cooldownUntil);
         if (acct.account) notes.refreshMine(force);
         pruneUploads(Object.fromEntries(acct.posts.map((p) => [p.id, p.status])), new Set(gal.approved.map((p) => p.id)));
@@ -8365,7 +8542,10 @@ ${NOTES_CSS}
       }, { cls: `${tab === "notes" ? "wz-gl-on" : ""}${n ? " wz-gl-primary" : ""}`, title: "Notes from the gallery staff about your posts" });
     }
     function setView(v) {
-      if (tab === "browse" && v !== "browse") voteQueue.flush();
+      if (tab === "browse" && v !== "browse") {
+        voteQueue.flush();
+        flairs.closed();
+      }
       themes.stop();
       if (v === "editor") {
         open = false;
@@ -8875,6 +9055,7 @@ ${NOTES_CSS}
           collect.refresh();
         },
         collect,
+        flairs,
         onRemove: reviewerKey2() && (role() === "owner" || role() === "reviewer") ? removePost : null,
         onDelete: deleteMine,
         themeButton: (e) => themes.ownButton(e),
@@ -8893,7 +9074,8 @@ ${NOTES_CSS}
             return;
           }
           const cur = currentVotes()[e.id] || 0;
-          voteQueue.add(e.id, cur === dir ? 0 : dir);
+          voteQueue.add(e.id, cur === dir ? 0 : dir, []);
+          flairs.voted(e, cur === dir ? 0 : dir);
           render();
         }
       });
@@ -9191,10 +9373,10 @@ a { color: #8ec5ff; }
       h("p", { class: "dim" }, "Card editors by feildmaster and sernon158, shown with their permission. Made by Wiza; not an official Undercards site.")
     ));
   }
-  var nav = h("nav", { class: "wz-site-nav" }, VIEWS.map(([v, label, icon]) => h(
+  var nav = h("nav", { class: "wz-site-nav" }, VIEWS.map(([v, label, icon2]) => h(
     "button",
     { type: "button", "data-view": v, onclick: () => go(v) },
-    h("span", { class: "ic", text: icon }),
+    h("span", { class: "ic", text: icon2 }),
     h("span", { text: label }),
     v === "review" ? h("span", { class: "count" }) : null
   )));
