@@ -1,4 +1,4 @@
-// Wizascript Card Gallery website 0.1.0-dev28 (gallery code from Wizascript 1.10.2). Built by build.mjs from src/; edit src/, not this file.
+// Wizascript Card Gallery website 0.1.0-dev29 (gallery code from Wizascript 1.10.2). Built by build.mjs from src/; edit src/, not this file.
 (() => {
   // ../../home/claude/wizascript/packages/core/privacy.js
   var PRIVACY_URL = "https://github.com/theWiza2341/Wizascript/blob/main/legal/PRIVACY.md";
@@ -749,7 +749,7 @@
 
   // ../../home/claude/wizascript/packages/deltacards/text-pieces.js
   var list = (s) => s.split(", ");
-  var KEYWORDS = list("Turn start, Turn end, Magic, Dust, Charge, Haste, Armor, Disarmed, Candy, Fatigue, Turbo, Support, Paralyze, Silence, Transparency, Invulnerable, Taunt, Dodge, Burn, Synergy, Shock, Delay, Generated, Need, Loop, Program, Switch, Catch, Bullseye, Wanted, Erase, Darkspawn, Flowery Power, Mold Spore, Prophecy Murals, Quest, Goal, Reward, Cycle, Kill, Overflow");
+  var KEYWORDS = list("Turn start, Turn end, Magic, Dust, Charge, Haste, Armor, Disarmed, Candy, Fatigue, Turbo, Support, Paralyze, Silence, Transparency, Invulnerable, Taunt, Dodge, Burn, Synergy, Shock, Delay, Generated, Need, Loop, Program, Switch, Catch, Bullseye, Wanted, Erase, Darkspawn, Flowery Power, Mold Spore, Fade, Prophecy Murals, Quest, Goal, Reward, Cycle, Kill, Overflow");
   var TRIBES = {
     Tem: "TEMMIE",
     Temmie: "TEMMIE",
@@ -1110,6 +1110,7 @@
     { word: "Dodge", icon: "dodge", counter: true },
     { word: "Loop", icon: "loop", counter: true },
     { word: "Program", icon: "program", counter: true },
+    { word: "Fade", icon: "fade", counter: true },
     { word: "Wanted", icon: "wanted" },
     { word: "Darkspawn", icon: "darkspawn" },
     { word: "KR", icon: "kr", game: "KR" }
@@ -1119,7 +1120,7 @@
     { word: "Shock", icon: "shock" },
     { word: "Bullseye", icon: "bullseye" }
   ];
-  var ORDER = ["charge", "haste", "taunt", "kr", "candy", "armor", "transparency", "disarmed", "invulnerable", "wanted", "darkspawn", "dodge", "loop", "bullseye", "program", "shock", "support"];
+  var ORDER = ["charge", "haste", "taunt", "kr", "candy", "armor", "transparency", "disarmed", "invulnerable", "wanted", "darkspawn", "dodge", "loop", "bullseye", "program", "fade", "shock", "support"];
   var BY_WORD = new Map(POWERS.map((p) => [p.word.toLowerCase(), p]));
   function plainText(desc) {
     return String(desc || "").replace(/\{\{stats:([^}]*)\}\}/gi, (m, a) => a.split("|").join("/")).replace(/\{\{[^}]*\}\}/g, "").replace(/\{#?[A-Za-z0-9]+[;|]([^{}]*)\}/g, "$1").replace(/\{([^{}]+)\}/g, "$1").replace(/\[\[([^\]]+)\]\]/g, "$1").replace(/_(.+?)_/g, "$1").replace(/\\(.)/g, "$1");
@@ -1166,6 +1167,8 @@
     }
     const program = heads.flat().map((w) => /^Program \((\d+)\)$/.exec(w)).find(Boolean);
     if (program) add({ ...BY_WORD.get("program"), count: Number(program[1]) });
+    const fade = /\bFade \((\d+)\):/.exec(text);
+    if (fade) add({ ...BY_WORD.get("fade"), count: Number(fade[1]) });
     return found2.sort((a, b) => ORDER.indexOf(a.icon) - ORDER.indexOf(b.icon));
   }
   function powerSources(p, { uce, uc }) {
